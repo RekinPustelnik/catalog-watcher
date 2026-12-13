@@ -10,6 +10,12 @@
       "url": "https://www.zalando.pl/jeffrey-campbell/",
       "kind": "catalog",
       "alerts": ["new"]
+    },
+    {
+      "label": "Esotiq",
+      "url": "https://www.zalando.pl/kobiety/esotiq/?order=activation_date",
+      "kind": "catalog",
+      "alerts": ["new"]
     }
   ]
 }
