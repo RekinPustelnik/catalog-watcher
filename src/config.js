@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 export const KINDS = ['catalog', 'preowned'];
 export const ALERT_TYPES = ['new', 'price_drop'];
 export const MAX_PAGES = 5;
+export const SORT_NEWEST = 'activation_date'; // Zalando: ?order=activation_date = sortuj od najnowszych
 
 const ZALANDO_HOST = /(^|\.)zalando\.[a-z]{2,3}(\.[a-z]{2})?$/i;
 
@@ -31,6 +32,16 @@ export function normalizeWatch(raw, index) {
     throw new Error(`${where}: "url" musi być adresem https na domenie zalando.*`);
   }
   url.hash = '';
+
+  // Do każdego adresu dopisujemy sortowanie od najnowszych (chyba że adres ma już własne "order"
+  // albo wpis ma "autoSort": false). Pobieramy tylko pierwszą stronę, więc kolejność ma znaczenie.
+  const autoSort = raw.autoSort ?? true;
+  if (typeof autoSort !== 'boolean') {
+    throw new Error(`${where}: "autoSort" musi być true albo false`);
+  }
+  if (autoSort && !url.searchParams.has('order')) {
+    url.searchParams.set('order', SORT_NEWEST);
+  }
 
   const kind = raw.kind ?? 'catalog';
   if (!KINDS.includes(kind)) {

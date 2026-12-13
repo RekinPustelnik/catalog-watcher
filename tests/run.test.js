@@ -10,6 +10,7 @@ import { tile, listingHtml, PREOWNED, silentLog, fakeFetch } from './helpers.js'
 
 const WEBHOOK = 'https://discord.com/api/webhooks/123/secret-token';
 const PREOWNED_URL = 'https://www.zalando.pl/kobiety-obuwie-pre-owned/jeffrey-campbell/';
+const KEY = `${PREOWNED_URL}?order=activation_date`; // adres po normalizacji (dopisane sortowanie)
 
 async function setup(watches = [{ label: 'JC pre-owned', url: PREOWNED_URL, kind: 'preowned' }]) {
   const dir = await mkdtemp(path.join(tmpdir(), 'cw-'));
@@ -51,7 +52,7 @@ test('pełny przebieg: zasiew → bez zmian → nowy produkt + spadek ceny → a
     await run(o1);
     assert.equal(o1._discord.calls.length, 0, 'zasiew nie wysyła alertów');
     const s1 = await readState(paths.statePath);
-    assert.equal(Object.keys(s1.watches[PREOWNED_URL].items).length, 2);
+    assert.equal(Object.keys(s1.watches[KEY].items).length, 2);
 
     // 2) bez zmian
     const before = await readFile(paths.statePath, 'utf8');
@@ -93,14 +94,14 @@ test('blokada (403) nie kasuje stanu i nie wysyła fałszywych alertów', async 
     assert.equal(blocked._discord.calls.length, 0);
 
     const after = await readState(paths.statePath);
-    assert.deepEqual(after.watches[PREOWNED_URL].items, seeded.watches[PREOWNED_URL].items);
-    assert.ok(after.watches[PREOWNED_URL].failingSince);
+    assert.deepEqual(after.watches[KEY].items, seeded.watches[KEY].items);
+    assert.ok(after.watches[KEY].failingSince);
 
     // po odblokowaniu: te same produkty → zero alertów, a failingSince znika
     const ok = opts(paths, listingHtml([PREOWNED.a, PREOWNED.b]));
     await run(ok);
     assert.equal(ok._discord.calls.length, 0);
-    assert.equal((await readState(paths.statePath)).watches[PREOWNED_URL].failingSince, undefined);
+    assert.equal((await readState(paths.statePath)).watches[KEY].failingSince, undefined);
   } finally {
     await rm(paths.dir, { recursive: true, force: true });
   }
@@ -124,7 +125,7 @@ test('strona bez produktów (zmiana układu) to błąd, a nie "wszystko zniknę�
     const o = opts(paths, '<html><head><title>Coś innego</title></head><body>brak kafelków</body></html>');
     const summary = await run(o);
     assert.equal(summary[0].status, 'error');
-    assert.equal(Object.keys((await readState(paths.statePath)).watches[PREOWNED_URL].items).length, 2);
+    assert.equal(Object.keys((await readState(paths.statePath)).watches[KEY].items).length, 2);
   } finally {
     await rm(paths.dir, { recursive: true, force: true });
   }
@@ -207,8 +208,8 @@ test('paginacja: pages=2 pobiera drugą stronę z ?p=2 i łączy wyniki', async 
     const o = opts(paths, [listingHtml([PREOWNED.a]), listingHtml([PREOWNED.b])]);
     await run(o);
     assert.equal(o._page.calls.length, 2);
-    assert.equal(o._page.calls[1], `${PREOWNED_URL}?p=2`);
-    assert.equal(Object.keys((await readState(paths.statePath)).watches[PREOWNED_URL].items).length, 2);
+    assert.equal(o._page.calls[1], `${KEY}&p=2`);
+    assert.equal(Object.keys((await readState(paths.statePath)).watches[KEY].items).length, 2);
   } finally {
     await rm(paths.dir, { recursive: true, force: true });
   }
@@ -260,4 +261,32 @@ test('config: walidacja wpisów watchlisty', async () => {
 test('watchlist.json z repo jest poprawny', async () => {
   const watches = await loadWatchlist(new URL('../watchlist.json', import.meta.url).pathname);
   assert.ok(watches.length >= 1);
+});
+
+test('config: sortowanie od najnowszych jest dopisywane do każdego adresu', () => {
+  const urlOf = (raw) => normalizeWatch(raw, 0).url;
+
+  // brak parametrów i istniejące filtry
+  assert.equal(urlOf({ url: PREOWNED_URL }), KEY);
+  assert.equal(
+    urlOf({ url: 'https://www.zalando.pl/kobiety/esotiq/?cat=1' }),
+    'https://www.zalando.pl/kobiety/esotiq/?cat=1&order=activation_date',
+  );
+
+  // własne "order" w adresie jest respektowane
+  assert.equal(urlOf({ url: `${PREOWNED_URL}?order=sale` }), `${PREOWNED_URL}?order=sale`);
+  assert.equal(urlOf({ url: KEY }), KEY);
+
+  // wyłączenie i walidacja
+  assert.equal(urlOf({ url: PREOWNED_URL, autoSort: false }), PREOWNED_URL);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, autoSort: 'tak' }, 0), /autoSort/);
+});
+
+test('config: ten sam adres z sortowaniem i bez to duplikat', async () => {
+  const paths = await setup([{ url: PREOWNED_URL }, { url: KEY }]);
+  try {
+    await assert.rejects(loadWatchlist(paths.watchlistPath), /Zduplikowany/);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
 });

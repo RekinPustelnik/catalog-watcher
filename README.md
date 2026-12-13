@@ -40,8 +40,9 @@ Uruchamiany **tylko na żądanie** (`workflow_dispatch`), np. z cron-job.org.
 | `alerts` | `["new", "price_drop"]` (domyślnie oba) |
 | `pages` | ile stron pobrać, 1–5 (domyślnie 1; strona 2+ to `?p=2` — to założenie, sprawdź w trybie debug) |
 | `match` | opcjonalnie: produkt trafia na listę tylko, jeśli jego URL zawiera ten tekst |
+| `autoSort` | `false` wyłącza automatyczne sortowanie (patrz niżej); domyślnie `true` |
 
-**Sortowanie:** pobierana jest tylko pierwsza strona, więc lista powinna być posortowana od najnowszych (w pre-owned to domyślne). W dużym katalogu wybierz na Zalando Sortuj → Nowości i skopiuj adres z paska.
+**Sortowanie:** pobierana jest tylko pierwsza strona, więc lista musi być posortowana od najnowszych. Do każdego adresu z watchlisty skrypt sam dopisuje `order=activation_date` (Sortuj → Nowości), więc w `watchlist.json` wklejasz zwykły link. Jeśli adres ma już własny parametr `order`, zostaje bez zmian. Gdyby Zalando nie przyjęło tego parametru na jakiejś stronie, ustaw w tym wpisie `"autoSort": false`. W logu każdego runu widać adres po tej zmianie.
 
 ## Jak to działa
 
