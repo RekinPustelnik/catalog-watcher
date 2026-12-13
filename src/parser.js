@@ -1,0 +1,410 @@
+// =============================================================================
+// parser.js — wyciąganie produktów z HTML listingu Zalando
+//
+// Dwie strategie, które łączymy:
+//   1. DOM  — kafelki: linki do produktów (/...-je711n07e-o11.html) + tekst kafelka
+//             (cena, rozmiar w pre-owned, zdjęcie). To "to, co widzi użytkownik".
+//   2. BLOB — dane hydratacji (runtime['hydratePartial'] / __hydrationDataConsume),
+//             z których wyciągamy obiekty wyglądające na produkt (name + sku/urlKey).
+//
+// Lista produktów pochodzi z DOM (jeśli coś znaleziono), a blob uzupełnia braki.
+// Struktura bloba na listingu nie była weryfikowana na żywej stronie — dlatego
+// tryb --debug (src/debug.js) wypisuje jej kształt.
+// =============================================================================
+
+import * as cheerio from 'cheerio';
+
+// Kod artykułu Zalando: 9 znaków, myślnik, 3 znaki (np. je711n07e-o11, zir047f7l-001).
+const ID_IN_TEXT = /(?<=[-/]|^)([a-z0-9]{9}-[a-z0-9]{3})(?:\.html)?(?:[?#].*)?$/i;
+const PRODUCT_HREF = /(?<=[-/])([a-z0-9]{9}-[a-z0-9]{3})\.html(?:[?#].*)?$/i;
+
+const HYDRATION_MARKERS = ["runtime['hydratePartial'](", 'window.__hydrationDataConsume('];
+
+// Kwota z walutą: "159,00 zł", "1 299,00 zł", "199 zł", "159,00 | zł".
+const AMOUNT_RE = /(\d{1,3}(?:[\s .]\d{3})+|\d+)(?:,(\d{1,2}))?\s*(?:\|\s*)?(?:zł|pln)/gi;
+const LOWEST_30D_RE = /30\s*dni|najniższ|lowest/i;
+
+const SKIP_TAGS = new Set(['script', 'style', 'noscript', 'svg']);
+
+// ── Pomocnicze ───────────────────────────────────────────────────────────────
+
+/** Zwraca kod artykułu (lowercase) z linku/slugu/SKU albo null. */
+export function matchProductId(str, { requireHtml = false } = {}) {
+  if (typeof str !== 'string') return null;
+  const m = str.match(requireHtml ? PRODUCT_HREF : ID_IN_TEXT);
+  if (!m) return null;
+  const id = m[1].toLowerCase();
+  return /\d/.test(id) ? id : null; // prawdziwe kody zawsze mają cyfrę — odsiewa słowa
+}
+
+function collapse(text) {
+  return String(text ?? '').replace(/[\s ]+/g, ' ').trim();
+}
+
+function toAmount(intPart, decPart) {
+  const digits = intPart.replace(/[\s .]/g, '');
+  const dec = (decPart ?? '0').padEnd(2, '0');
+  return Number(`${digits}.${dec}`);
+}
+
+/** Wszystkie kwoty w tekście wraz z kontekstem (45 znaków przed kwotą). */
+export function amountsInText(text) {
+  const out = [];
+  const src = String(text ?? '');
+  for (const m of src.matchAll(AMOUNT_RE)) {
+    const amount = toAmount(m[1], m[2]);
+    if (Number.isFinite(amount) && amount > 0) {
+      out.push({ amount, context: src.slice(Math.max(0, m.index - 45), m.index).toLowerCase() });
+    }
+  }
+  return out;
+}
+
+/**
+ * Aktualna cena z tekstu kafelka: pomija "najniższa cena z 30 dni…",
+ * z reszty bierze najniższą kwotę (cena promocyjna < cena regularna).
+ * @returns {number|null}
+ */
+export function currentPriceFromText(text) {
+  const candidates = amountsInText(text).filter((a) => !LOWEST_30D_RE.test(a.context));
+  if (candidates.length === 0) return null;
+  return Math.min(...candidates.map((a) => a.amount));
+}
+
+/** Wyciąga balansowany obiekt JSON zaczynający się w startIdx. */
+function extractBalancedJson(str, startIdx) {
+  if (startIdx < 0 || str[startIdx] !== '{') return null;
+  let depth = 0;
+  let inString = false;
+  let escape = false;
+  for (let i = startIdx; i < str.length; i++) {
+    const ch = str[i];
+    if (inString) {
+      if (escape) escape = false;
+      else if (ch === '\\') escape = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') {
+      inString = true;
+    } else if (ch === '{') {
+      depth++;
+    } else if (ch === '}') {
+      depth--;
+      if (depth === 0) return str.slice(startIdx, i + 1);
+    }
+  }
+  return null;
+}
+
+function slugToName(url) {
+  try {
+    const slug = new URL(url).pathname.split('/').pop().replace(/\.html$/i, '');
+    return collapse(slug.replace(/-[a-z0-9]{9}-[a-z0-9]{3}$/i, '').replace(/-/g, ' '));
+  } catch {
+    return '';
+  }
+}
+
+function httpsOrNull(candidate, baseUrl) {
+  if (typeof candidate !== 'string' || !candidate.trim()) return null;
+  try {
+    const u = new URL(candidate.trim(), baseUrl);
+    return u.protocol === 'https:' ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function cleanProductUrl(href, baseUrl) {
+  try {
+    const u = new URL(href, baseUrl);
+    if (!/(^|\.)zalando\./i.test(u.hostname)) return null;
+    u.search = '';
+    u.hash = '';
+    return u.href;
+  } catch {
+    return null;
+  }
+}
+
+// ── Strategia 1: DOM ─────────────────────────────────────────────────────────
+
+function textParts(node, parts = []) {
+  if (!node) return parts;
+  if (node.type === 'text') {
+    const t = collapse(node.data);
+    if (t) parts.push(t);
+  } else if (node.type === 'tag' && !SKIP_TAGS.has(node.name)) {
+    for (const child of node.children ?? []) textParts(child, parts);
+  }
+  return parts;
+}
+
+function productIdsUnder($, el) {
+  const ids = new Set();
+  $(el).find('a[href]').each((_, a) => {
+    const id = matchProductId($(a).attr('href'), { requireHtml: true });
+    if (id) ids.add(id);
+  });
+  return ids;
+}
+
+/** Idzie w górę od linku, dopóki kontener zawiera dokładnie jeden produkt. */
+function findTileContainer($, linkEl) {
+  let best = linkEl;
+  let el = linkEl;
+  for (let depth = 0; depth < 8; depth++) {
+    const parent = el.parent;
+    if (!parent || parent.type !== 'tag' || ['body', 'html', 'main'].includes(parent.name)) break;
+    if (productIdsUnder($, parent).size !== 1) break;
+    if (textParts(parent).join(' ').length > 700) break; // kontener za duży na pojedynczy kafelek
+    best = parent;
+    el = parent;
+  }
+  return best;
+}
+
+function firstImage($, container, baseUrl) {
+  const img = $(container).find('img').first();
+  if (!img.length) return null;
+  const srcset = (img.attr('srcset') || img.attr('data-srcset') || '').split(',')[0]?.trim().split(/\s+/)[0];
+  return (
+    httpsOrNull(img.attr('src'), baseUrl) ||
+    httpsOrNull(img.attr('data-src'), baseUrl) ||
+    httpsOrNull(srcset, baseUrl)
+  );
+}
+
+function parseDomTiles($, baseUrl) {
+  const tiles = new Map();
+
+  $('a[href]').each((_, a) => {
+    const href = $(a).attr('href');
+    const id = matchProductId(href, { requireHtml: true });
+    if (!id || tiles.has(id)) return;
+
+    const url = cleanProductUrl(href, baseUrl);
+    if (!url) return;
+
+    const container = findTileContainer($, a);
+    const parts = textParts(container);
+    const text = parts.join(' | ');
+
+    const nameCandidates = [
+      $(a).attr('aria-label'),
+      $(a).attr('title'),
+      $(container).find('img[alt]').first().attr('alt'),
+      collapse($(a).text()),
+    ].map(collapse);
+    const name = nameCandidates.find((n) => n.length >= 3) || slugToName(url) || id;
+
+    const sizeMatch = text.match(/rozmiar:?\s*(?:\|\s*)?([^|]{1,15})/i);
+    const size = sizeMatch ? sizeMatch[1].trim().replace(/[.,;:]+$/, '') || null : null;
+
+    tiles.set(id, {
+      id,
+      name: name.slice(0, 200),
+      url,
+      price: currentPriceFromText(text),
+      size,
+      image: firstImage($, container, baseUrl),
+    });
+  });
+
+  return tiles;
+}
+
+// ── Strategia 2: blob hydratacji ─────────────────────────────────────────────
+
+function parseHydrationObjects($) {
+  const objects = [];
+  let markers = 0;
+
+  $('script').each((_, el) => {
+    const content = $(el).html();
+    if (!content) return;
+    for (const marker of HYDRATION_MARKERS) {
+      let pos = 0;
+      while ((pos = content.indexOf(marker, pos)) !== -1) {
+        markers++;
+        const afterMarker = pos + marker.length;
+        pos = afterMarker;
+        const braceStart = content.indexOf('{', afterMarker);
+        if (braceStart === -1 || braceStart - afterMarker > 20) continue;
+        const json = extractBalancedJson(content, braceStart);
+        if (!json) continue;
+        try {
+          objects.push(JSON.parse(json));
+        } catch {
+          // fragment nie jest czystym JSON-em
+        }
+      }
+    }
+  });
+
+  return { objects, markers };
+}
+
+/** Przechodzi po obiekcie w kolejności występowania (bez rekurencji). */
+function* walk(root) {
+  const stack = [root];
+  const seen = new WeakSet();
+  while (stack.length) {
+    const cur = stack.pop();
+    if (!cur || typeof cur !== 'object' || seen.has(cur)) continue;
+    seen.add(cur);
+    yield cur;
+    const children = Array.isArray(cur) ? cur : Object.values(cur);
+    for (let i = children.length - 1; i >= 0; i--) {
+      if (children[i] && typeof children[i] === 'object') stack.push(children[i]);
+    }
+  }
+}
+
+function priceFromBlob(o) {
+  const found = [];
+  const visit = (value, path, depth) => {
+    if (depth > 4 || value == null) return;
+    if (typeof value === 'string') {
+      for (const a of amountsInText(value)) found.push({ amount: a.amount, path });
+    } else if (typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) visit(v, `${path}.${k}`, depth + 1);
+    }
+  };
+  for (const key of ['price', 'displayPrice', 'pricing']) visit(o[key], key, 0);
+
+  const usable = found.filter((f) => !/lowest|30|previous|strike|before/i.test(f.path));
+  const promo = usable.filter((f) => /promo|current|sale|special|final|discount/i.test(f.path));
+  const pool = promo.length ? promo : usable;
+  return pool.length ? Math.min(...pool.map((f) => f.amount)) : null;
+}
+
+function blobCandidate(o, baseUrl) {
+  if (typeof o.name !== 'string' || !o.name.trim()) return null;
+
+  let id = null;
+  for (const key of ['sku', 'urlKey', 'url', 'uri', 'href', 'productUrl', 'link']) {
+    id = matchProductId(o[key]);
+    if (id) break;
+  }
+  if (!id) return null;
+
+  const brand = typeof o.brand === 'string' ? o.brand : o.brand?.name;
+  const baseName = collapse(o.name);
+  const name = brand && !baseName.toLowerCase().startsWith(String(brand).toLowerCase())
+    ? `${collapse(brand)} - ${baseName}`
+    : baseName;
+
+  let url = null;
+  if (typeof o.urlKey === 'string' && o.urlKey) {
+    url = cleanProductUrl(`/${o.urlKey.replace(/^\/|\.html$/g, '')}.html`, baseUrl);
+  }
+  if (!url) {
+    for (const key of ['url', 'uri', 'href', 'productUrl', 'link']) {
+      if (typeof o[key] === 'string' && matchProductId(o[key])) {
+        url = cleanProductUrl(o[key], baseUrl);
+        if (url) break;
+      }
+    }
+  }
+
+  const size = typeof o.size === 'string' && o.size.trim() ? o.size.trim() : null;
+  const image = httpsOrNull(o.imageUrl ?? o.image, baseUrl);
+
+  return { id, name: name.slice(0, 200), url, price: priceFromBlob(o), size, image };
+}
+
+function collectBlobProducts(objects, baseUrl) {
+  const products = new Map();
+  for (const root of objects) {
+    for (const node of walk(root)) {
+      if (Array.isArray(node)) continue;
+      const cand = blobCandidate(node, baseUrl);
+      if (!cand) continue;
+      const prev = products.get(cand.id);
+      if (!prev) {
+        products.set(cand.id, cand);
+      } else {
+        for (const [k, v] of Object.entries(cand)) {
+          if (prev[k] == null && v != null) prev[k] = v; // uzupełnij braki z kolejnych, częściowych zapytań
+        }
+      }
+    }
+  }
+  return products;
+}
+
+/** Zarys struktury hydratacji do trybu --debug. */
+function hydrationOutline(objects) {
+  const first = objects[0];
+  if (!first || typeof first !== 'object') return null;
+  const cache = first.cache ?? first.graphqlCache;
+  const cacheKeys = cache && typeof cache === 'object' ? Object.keys(cache) : [];
+  const firstEntry = cacheKeys.length ? cache[cacheKeys[0]] : null;
+  return {
+    topLevelKeys: Object.keys(first).slice(0, 12),
+    cacheEntries: cacheKeys.length,
+    firstCacheKey: cacheKeys[0] ?? null,
+    firstEntryKeys: firstEntry && typeof firstEntry === 'object' ? Object.keys(firstEntry).slice(0, 12) : null,
+    firstEntryDataKeys: firstEntry?.data && typeof firstEntry.data === 'object' ? Object.keys(firstEntry.data).slice(0, 12) : null,
+  };
+}
+
+// ── Złączenie ────────────────────────────────────────────────────────────────
+
+function mergeItem(dom, blob) {
+  return {
+    id: dom.id,
+    name: dom.name || blob?.name || dom.id,
+    url: dom.url || blob?.url || null,
+    price: dom.price ?? blob?.price ?? null,
+    size: dom.size ?? blob?.size ?? null,
+    image: dom.image ?? blob?.image ?? null,
+  };
+}
+
+/**
+ * Parsuje HTML listingu.
+ * @param {string} html
+ * @param {string} baseUrl
+ * @param {{ match?: string|null }} [options] — opcjonalny filtr: URL produktu musi zawierać ten tekst
+ * @returns {{ items: object[], source: 'dom'|'dom+blob'|'blob'|'none', stats: object }}
+ */
+export function parseListing(html, baseUrl, options = {}) {
+  const $ = cheerio.load(html);
+  const dom = parseDomTiles($, baseUrl);
+  const hydration = parseHydrationObjects($);
+  const blob = collectBlobProducts(hydration.objects, baseUrl);
+
+  let items;
+  let source;
+  if (dom.size > 0) {
+    source = blob.size > 0 ? 'dom+blob' : 'dom';
+    items = [...dom.values()].map((d) => mergeItem(d, blob.get(d.id)));
+  } else if (blob.size > 0) {
+    source = 'blob';
+    items = [...blob.values()];
+  } else {
+    source = 'none';
+    items = [];
+  }
+
+  if (options.match) {
+    const needle = options.match.toLowerCase();
+    items = items.filter((it) => (it.url ?? '').toLowerCase().includes(needle));
+  }
+
+  return {
+    items,
+    source,
+    stats: {
+      title: collapse($('title').first().text()),
+      htmlLength: html.length,
+      domTiles: dom.size,
+      blobProducts: blob.size,
+      hydrationMarkers: hydration.markers,
+      hydrationObjects: hydration.objects.length,
+      hydrationOutline: hydrationOutline(hydration.objects),
+      blobSample: blob.size ? [...blob.values()].slice(0, 2) : [],
+    },
+  };
+}

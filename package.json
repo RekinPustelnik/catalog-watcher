@@ -1,0 +1,19 @@
+{
+  "name": "catalog-watcher",
+  "version": "1.0.0",
+  "description": "Obserwuje katalogi Zalando (nowe modele, pre-owned, obniżki cen) i wysyła alerty na Discord",
+  "type": "module",
+  "scripts": {
+    "check": "node src/index.js",
+    "check:dry": "node src/index.js --dry-run",
+    "debug": "node src/index.js --debug",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "impit": "^0.14.9"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

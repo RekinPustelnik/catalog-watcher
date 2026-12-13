@@ -1,0 +1,80 @@
+name: 👟 Watch Zalando
+
+# Uruchamiane wyłącznie na żądanie (np. z cron-job.org przez GitHub API).
+on:
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'Tryb debug: bez Discorda i bez zapisu stanu, zapisuje HTML jako artefakt'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Próba: pokazuje alerty w logu, nic nie wysyła ani nie zapisuje'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Dwa nałożone runy nie mogą jednocześnie zmieniać state.json.
+concurrency:
+  group: catalog-watcher
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repozytorium
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instaluj zależności
+        run: npm ci
+
+      - name: Sprawdź katalogi
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          INPUT_DEBUG: ${{ inputs.debug }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=""
+          if [ "$INPUT_DEBUG" = "true" ]; then ARGS="$ARGS --debug"; fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          node src/index.js $ARGS
+
+      - name: Zapisz stan do repo
+        if: ${{ always() && !inputs.debug && !inputs.dry_run }}
+        run: |
+          git config user.name "catalog-watcher[bot]"
+          git config user.email "catalog-watcher@users.noreply.github.com"
+          if git diff --quiet -- state.json; then
+            echo "Brak zmian w stanie."
+            exit 0
+          fi
+          git add state.json
+          git commit -m "chore: aktualizacja stanu"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Nie udało się wypchnąć state.json" >&2
+          exit 1
+
+      - name: Wgraj HTML z trybu debug
+        if: ${{ always() && inputs.debug }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-html
+          path: debug/
+          retention-days: 3
+          if-no-files-found: ignore

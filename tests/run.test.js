@@ -1,0 +1,263 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { run } from '../src/index.js';
+import { fetchHtml } from '../src/http.js';
+import { loadWatchlist, normalizeWatch } from '../src/config.js';
+import { tile, listingHtml, PREOWNED, silentLog, fakeFetch } from './helpers.js';
+
+const WEBHOOK = 'https://discord.com/api/webhooks/123/secret-token';
+const PREOWNED_URL = 'https://www.zalando.pl/kobiety-obuwie-pre-owned/jeffrey-campbell/';
+
+async function setup(watches = [{ label: 'JC pre-owned', url: PREOWNED_URL, kind: 'preowned' }]) {
+  const dir = await mkdtemp(path.join(tmpdir(), 'cw-'));
+  const watchlistPath = path.join(dir, 'watchlist.json');
+  const statePath = path.join(dir, 'state.json');
+  await writeFile(watchlistPath, JSON.stringify({ watches }));
+  return { dir, watchlistPath, statePath };
+}
+
+function discordRecorder() {
+  const calls = [];
+  const fn = async (url, init) => {
+    calls.push(JSON.parse(init.body));
+    return { status: 204, ok: true, headers: { get: () => null }, json: async () => ({}) };
+  };
+  fn.calls = calls;
+  return fn;
+}
+
+function opts(paths, html, extra = {}) {
+  const discordFetch = discordRecorder();
+  const page = fakeFetch(Array.isArray(html) ? html : [html]);
+  return {
+    ...paths, webhookUrl: WEBHOOK, log: silentLog,
+    sleep: async () => {}, delayMs: () => 0,
+    fetchHtml: (url) => fetchHtml(url, { fetchImpl: page, retryDelayMs: 0 }),
+    discordFetch, ...extra,
+    _page: page, _discord: discordFetch,
+  };
+}
+
+const readState = async (p) => JSON.parse(await readFile(p, 'utf8'));
+
+test('pełny przebieg: zasiew → bez zmian → nowy produkt + spadek ceny → alerty', async () => {
+  const paths = await setup();
+  try {
+    // 1) zasiew
+    const o1 = opts(paths, listingHtml([PREOWNED.a, PREOWNED.b]));
+    await run(o1);
+    assert.equal(o1._discord.calls.length, 0, 'zasiew nie wysyła alertów');
+    const s1 = await readState(paths.statePath);
+    assert.equal(Object.keys(s1.watches[PREOWNED_URL].items).length, 2);
+
+    // 2) bez zmian
+    const before = await readFile(paths.statePath, 'utf8');
+    const o2 = opts(paths, listingHtml([PREOWNED.a, PREOWNED.b]));
+    await run(o2);
+    assert.equal(o2._discord.calls.length, 0);
+    assert.equal(await readFile(paths.statePath, 'utf8'), before, 'state.json bez zmian');
+
+    // 3) nowy produkt (c) + tańszy produkt (a: 189 → 150)
+    const cheaperA = tile({ slug: 'jeffrey-campbell-pre-owned-botki', id: 'zir047f7l-001', name: 'Botki', price: '150,00', size: '38' });
+    const o3 = opts(paths, listingHtml([PREOWNED.c, cheaperA, PREOWNED.b]));
+    const summary = await run(o3);
+    assert.equal(summary[0].alerts, 2);
+    assert.equal(o3._discord.calls.length, 1);
+    const embeds = o3._discord.calls[0].embeds;
+    assert.equal(embeds.length, 2);
+    assert.match(embeds[0].title, /🆕/);
+    assert.match(embeds[0].title, /Kozaki/);
+    assert.match(embeds[1].title, /📉/);
+
+    // 4) ten sam stan ponownie — żadnych duplikatów
+    const o4 = opts(paths, listingHtml([PREOWNED.c, cheaperA, PREOWNED.b]));
+    await run(o4);
+    assert.equal(o4._discord.calls.length, 0);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('blokada (403) nie kasuje stanu i nie wysyła fałszywych alertów', async () => {
+  const paths = await setup();
+  try {
+    await run(opts(paths, listingHtml([PREOWNED.a, PREOWNED.b])));
+    const seeded = await readState(paths.statePath);
+
+    const blocked = opts(paths, { status: 403, body: '<title>Access Denied</title>' });
+    const summary = await run(blocked);
+    assert.equal(summary[0].status, 'blocked');
+    assert.equal(blocked._discord.calls.length, 0);
+
+    const after = await readState(paths.statePath);
+    assert.deepEqual(after.watches[PREOWNED_URL].items, seeded.watches[PREOWNED_URL].items);
+    assert.ok(after.watches[PREOWNED_URL].failingSince);
+
+    // po odblokowaniu: te same produkty → zero alertów, a failingSince znika
+    const ok = opts(paths, listingHtml([PREOWNED.a, PREOWNED.b]));
+    await run(ok);
+    assert.equal(ok._discord.calls.length, 0);
+    assert.equal((await readState(paths.statePath)).watches[PREOWNED_URL].failingSince, undefined);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('strona 200 z challenge Akamai jest traktowana jak blokada', async () => {
+  const paths = await setup();
+  try {
+    const o = opts(paths, '<html><head><title>Just a moment...</title></head><body>challenge-platform</body></html>');
+    const summary = await run(o);
+    assert.equal(summary[0].status, 'blocked');
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('strona bez produktów (zmiana układu) to błąd, a nie "wszystko zniknęło"', async () => {
+  const paths = await setup();
+  try {
+    await run(opts(paths, listingHtml([PREOWNED.a, PREOWNED.b])));
+    const o = opts(paths, '<html><head><title>Coś innego</title></head><body>brak kafelków</body></html>');
+    const summary = await run(o);
+    assert.equal(summary[0].status, 'error');
+    assert.equal(Object.keys((await readState(paths.statePath)).watches[PREOWNED_URL].items).length, 2);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('ostrzeżenie o awarii po przekroczeniu progu — tylko raz; komunikat o powrocie po naprawie', async () => {
+  const paths = await setup();
+  try {
+    let clock = new Date('2026-12-13T10:00:00Z');
+    const now = () => clock;
+    await run(opts(paths, listingHtml([PREOWNED.a]), { now }));
+
+    const blockedBody = { status: 403, body: '' };
+    const r1 = opts(paths, blockedBody, { now });
+    await run(r1); // początek awarii
+    assert.equal(r1._discord.calls.length, 0);
+
+    clock = new Date('2026-12-13T17:00:00Z'); // +7 h
+    const r2 = opts(paths, blockedBody, { now });
+    await run(r2);
+    assert.equal(r2._discord.calls.length, 1);
+    assert.match(r2._discord.calls[0].content, /nie mogę pobrać/);
+
+    clock = new Date('2026-12-13T18:00:00Z');
+    const r3 = opts(paths, blockedBody, { now });
+    await run(r3);
+    assert.equal(r3._discord.calls.length, 0, 'ostrzeżenie tylko raz');
+
+    clock = new Date('2026-12-13T19:00:00Z');
+    const r4 = opts(paths, listingHtml([PREOWNED.a]), { now });
+    await run(r4);
+    assert.equal(r4._discord.calls.length, 1);
+    assert.match(r4._discord.calls[0].content, /znów działa/);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('nieudana wysyłka na Discord nie "zjada" alertu — następny run ponawia', async () => {
+  const paths = await setup();
+  try {
+    await run(opts(paths, listingHtml([PREOWNED.a])));
+    const failingDiscord = async () => ({ status: 500, ok: false, headers: { get: () => null }, json: async () => ({}) });
+    await run(opts(paths, listingHtml([PREOWNED.b, PREOWNED.a]), { discordFetch: failingDiscord }));
+
+    const retry = opts(paths, listingHtml([PREOWNED.b, PREOWNED.a]));
+    await run(retry);
+    assert.equal(retry._discord.calls.length, 1);
+    assert.equal(retry._discord.calls[0].embeds.length, 1);
+    assert.match(retry._discord.calls[0].embeds[0].title, /Sandały/);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('dry-run i debug nic nie zapisują ani nie wysyłają', async () => {
+  const paths = await setup();
+  try {
+    await run(opts(paths, listingHtml([PREOWNED.a])));
+    const before = await readFile(paths.statePath, 'utf8');
+
+    const dry = opts(paths, listingHtml([PREOWNED.a, PREOWNED.b]), { dryRun: true });
+    await run(dry);
+    assert.equal(dry._discord.calls.length, 0);
+    assert.equal(await readFile(paths.statePath, 'utf8'), before);
+
+    const dbg = opts(paths, listingHtml([PREOWNED.a, PREOWNED.b]), { debug: true, debugDir: path.join(paths.dir, 'debug') });
+    await run(dbg);
+    assert.equal(dbg._discord.calls.length, 0);
+    assert.equal(await readFile(paths.statePath, 'utf8'), before);
+    assert.match(await readFile(path.join(paths.dir, 'debug', '01-jc-pre-owned-p1.html'), 'utf8'), /Jeffrey Campbell/);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('paginacja: pages=2 pobiera drugą stronę z ?p=2 i łączy wyniki', async () => {
+  const paths = await setup([{ label: 'JC', url: PREOWNED_URL, kind: 'preowned', pages: 2 }]);
+  try {
+    const o = opts(paths, [listingHtml([PREOWNED.a]), listingHtml([PREOWNED.b])]);
+    await run(o);
+    assert.equal(o._page.calls.length, 2);
+    assert.equal(o._page.calls[1], `${PREOWNED_URL}?p=2`);
+    assert.equal(Object.keys((await readState(paths.statePath)).watches[PREOWNED_URL].items).length, 2);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('paginacja: druga strona identyczna z pierwszą przerywa pętlę', async () => {
+  const paths = await setup([{ label: 'JC', url: PREOWNED_URL, kind: 'preowned', pages: 3 }]);
+  try {
+    const same = listingHtml([PREOWNED.a, PREOWNED.b]);
+    const o = opts(paths, [same, same]);
+    await run(o);
+    assert.equal(o._page.calls.length, 2);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('brak webhooka w normalnym runie to błąd; nieprawidłowy webhook też', async () => {
+  const paths = await setup();
+  try {
+    await assert.rejects(run(opts(paths, '', { webhookUrl: undefined })), /DISCORD_WEBHOOK_URL/);
+    await assert.rejects(run(opts(paths, '', { webhookUrl: 'https://evil.example/x' })), /webhook Discorda/);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('config: walidacja wpisów watchlisty', async () => {
+  assert.throws(() => normalizeWatch({ url: 'https://example.com/x' }, 0), /zalando/);
+  assert.throws(() => normalizeWatch({ url: 'http://www.zalando.pl/x/' }, 0), /https/);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, kind: 'zly' }, 0), /kind/);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, alerts: ['foo'] }, 0), /alerts/);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, pages: 99 }, 0), /pages/);
+
+  const w = normalizeWatch({ url: PREOWNED_URL }, 0);
+  assert.deepEqual(w.alerts, ['new', 'price_drop']);
+  assert.equal(w.kind, 'catalog');
+  assert.equal(w.pages, 1);
+  assert.equal(w.label, 'kobiety-obuwie-pre-owned/jeffrey-campbell');
+
+  const paths = await setup([{ url: PREOWNED_URL }, { url: PREOWNED_URL }]);
+  try {
+    await assert.rejects(loadWatchlist(paths.watchlistPath), /Zduplikowany/);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('watchlist.json z repo jest poprawny', async () => {
+  const watches = await loadWatchlist(new URL('../watchlist.json', import.meta.url).pathname);
+  assert.ok(watches.length >= 1);
+});

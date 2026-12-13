@@ -1,0 +1,15 @@
+{
+  "watches": [
+    {
+      "label": "Jeffrey Campbell (pre-owned)",
+      "url": "https://www.zalando.pl/kobiety-obuwie-pre-owned/jeffrey-campbell/",
+      "kind": "preowned"
+    },
+    {
+      "label": "Jeffrey Campbell",
+      "url": "https://www.zalando.pl/jeffrey-campbell/",
+      "kind": "catalog",
+      "alerts": ["new"]
+    }
+  ]
+}
