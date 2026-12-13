@@ -39,6 +39,7 @@ function slugify(text) {
 async function scrapeWatch(watch, ctx) {
   const all = new Map();
   const pageStats = [];
+  let excluded = 0;
 
   for (let page = 1; page <= watch.pages; page++) {
     if (page > 1) await ctx.sleep(ctx.delayMs());
@@ -56,10 +57,11 @@ async function scrapeWatch(watch, ctx) {
       await writeFile(path.join(ctx.debugDir, `${ctx.slug}-p${page}.html`), res.html, 'utf8');
     }
 
-    const parsed = parseListing(res.html, url, { match: watch.match });
+    const parsed = parseListing(res.html, url, { match: watch.match, exclude: watch.exclude });
     pageStats.push({ page, url, source: parsed.source, items: parsed.items.length, ...parsed.stats });
 
-    if (parsed.items.length === 0) {
+    // Pusta strona to dopiero brak kafelków w ogóle; same odfiltrowane produkty to normalna sytuacja.
+    if (parsed.found === 0) {
       if (page === 1) {
         return {
           ok: false,
@@ -71,6 +73,7 @@ async function scrapeWatch(watch, ctx) {
       break;
     }
 
+    excluded += parsed.stats.excluded;
     let added = 0;
     for (const item of parsed.items) {
       if (!all.has(item.id)) {
@@ -78,13 +81,13 @@ async function scrapeWatch(watch, ctx) {
         added++;
       }
     }
-    if (added === 0) {
+    if (added === 0 && page > 1) {
       ctx.log.warn(`  ⚠ Strona ${page} nie zawiera nowych produktów (parametr ?p= może nie działać) — przerywam paginację`);
       break;
     }
   }
 
-  return { ok: true, items: [...all.values()], pageStats };
+  return { ok: true, items: [...all.values()], excluded, pageStats };
 }
 
 function describeAlert(alert) {
@@ -198,8 +201,12 @@ export async function run(options = {}) {
     }
 
     // ── Sukces: diff ze stanem ────────────────────────────────────────────────
-    const { next, alerts, seeding, gap } = diffWatch(prev, watch, result.items, now);
-    log.log(`  ✓ Znaleziono produktów: ${result.items.length}${seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`);
+    const { next, alerts, seeding, gap } = diffWatch(prev, watch, result.items, now, { hiddenItems: result.excluded });
+    log.log(
+      `  ✓ Znaleziono produktów: ${result.items.length}`
+      + `${result.excluded ? ` (pominięto przez "exclude": ${result.excluded})` : ''}`
+      + `${seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`,
+    );
 
     let delivered = alerts;
     if (alerts.length > 0) {

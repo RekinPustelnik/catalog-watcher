@@ -41,6 +41,15 @@ function collapse(text) {
   return String(text ?? '').replace(/[\s ]+/g, ' ').trim();
 }
 
+/** Małe litery bez polskich znaków (sluggi w adresach Zalando są bez diakrytyków). */
+export function foldText(text) {
+  return String(text ?? '')
+    .toLowerCase()
+    .replace(/ł/g, 'l')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+}
+
 function toAmount(intPart, decPart) {
   const digits = intPart.replace(/[\s .]/g, '');
   const dec = (decPart ?? '0').padEnd(2, '0');
@@ -396,15 +405,32 @@ export function parseListing(html, baseUrl, options = {}) {
     items = [];
   }
 
+  const found = items.length; // ile produktów było na stronie przed filtrami
+
   if (options.match) {
     const needle = options.match.toLowerCase();
     items = items.filter((it) => (it.url ?? '').toLowerCase().includes(needle));
   }
 
+  // "exclude": odrzuca produkty, których NAZWA (ze sluga w adresie) zawiera podany fragment.
+  // Celowo nie sprawdzamy opisu zdjęcia, bo wspomina o dodatkach ("modelka z torebką").
+  let excluded = 0;
+  const needles = (options.exclude ?? []).map(foldText).filter(Boolean);
+  if (needles.length > 0) {
+    const before = items.length;
+    items = items.filter((it) => {
+      const haystack = foldText(`${it.name} ${it.url ?? ''}`);
+      return !needles.some((needle) => haystack.includes(needle));
+    });
+    excluded = before - items.length;
+  }
+
   return {
     items,
+    found,
     source,
     stats: {
+      excluded,
       title: collapse($('title').first().text()),
       htmlLength: html.length,
       domTiles: dom.size,

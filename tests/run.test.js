@@ -316,3 +316,36 @@ test('luka: pełna strona samych nowości wysyła ostrzeżenie na Discord', asyn
     await rm(paths.dir, { recursive: true, force: true });
   }
 });
+
+test('config: walidacja exclude', () => {
+  assert.deepEqual(normalizeWatch({ url: PREOWNED_URL, exclude: [' torebk ', 'torb'] }, 0).exclude, ['torebk', 'torb']);
+  assert.deepEqual(normalizeWatch({ url: PREOWNED_URL }, 0).exclude, []);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, exclude: 'torebka' }, 0), /exclude/);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, exclude: ['ok', ''] }, 0), /exclude/);
+});
+
+test('exclude: torebki nie trafiają do alertów ani do stanu, a strona z samymi torebkami nie jest błędem', async () => {
+  const paths = await setup([{ label: 'Guess', url: PREOWNED_URL, kind: 'preowned', exclude: ['torebk'] }]);
+  try {
+    const dress = tile({ slug: 'guess-sukienka-czarna', id: 'gue003ccc-003', name: 'Sukienka', brand: 'Guess', price: '199,00', size: 'M' });
+    const bag = tile({ slug: 'guess-torebka-black', id: 'gue001aaa-001', name: 'Torebka', brand: 'Guess', price: '335,00', size: 'One Size' });
+    const newDress = tile({ slug: 'guess-spodnica-biala', id: 'gue006fff-006', name: 'Spódnica', brand: 'Guess', price: '149,00', size: 'M' });
+
+    await run(opts(paths, listingHtml([bag, dress]))); // zasiew
+    const seeded = await readState(paths.statePath);
+    assert.deepEqual(Object.keys(seeded.watches[KEY].items), ['gue003ccc-003']);
+
+    const o = opts(paths, listingHtml([bag, newDress, dress]));
+    await run(o);
+    assert.equal(o._discord.calls.length, 1);
+    assert.equal(o._discord.calls[0].embeds.length, 1);
+    assert.match(o._discord.calls[0].embeds[0].title, /Spodnica/);
+
+    const onlyBags = opts(paths, listingHtml([bag]));
+    const summary = await run(onlyBags);
+    assert.equal(summary[0].status, 'ok', 'same torebki to nie awaria pobierania');
+    assert.equal(onlyBags._discord.calls.length, 0);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});

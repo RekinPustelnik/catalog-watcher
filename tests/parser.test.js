@@ -121,3 +121,29 @@ test('parseListing: brak opisu, gdy alt jest taki sam jak nazwa', () => {
   assert.equal(item.name, 'Jeffrey Campbell Botki');
   assert.equal(item.description, null);
 });
+
+test('parseListing: exclude odrzuca po nazwie (bez polskich znaków i wielkości liter), found liczy wszystko', () => {
+  const html = listingHtml([
+    tile({ slug: 'guess-torebka-blue', id: 'gue001aaa-001', name: 'Torebka', brand: 'Guess', price: '385,00', size: 'One Size' }),
+    tile({ slug: 'guess-torba-na-ramie-black', id: 'gue002bbb-002', name: 'Torba', brand: 'Guess', price: '335,00', size: 'One Size' }),
+    tile({ slug: 'guess-sukienka-czarna', id: 'gue003ccc-003', name: 'Sukienka', brand: 'Guess', price: '199,00', size: 'M' }),
+  ]);
+  const parsed = parseListing(html, 'https://www.zalando.pl/x/', { exclude: ['TOREBK', 'torb'] });
+  assert.deepEqual(parsed.items.map((i) => i.id), ['gue003ccc-003']);
+  assert.equal(parsed.found, 3);
+  assert.equal(parsed.stats.excluded, 2);
+
+  const fold = parseListing(
+    listingHtml([tile({ slug: 'guess-kurtka-zolta', id: 'gue004ddd-004', name: 'Kurtka', brand: 'Guess', price: '99,00' })]),
+    'https://www.zalando.pl/x/', { exclude: ['żółta'] },
+  );
+  assert.equal(fold.items.length, 0, 'ż/ó/ł są składane do z/o/l');
+});
+
+test('parseListing: opis zdjęcia nie jest brany pod uwagę przy exclude', () => {
+  const html = listingHtml([
+    `<article><a href="/guess-sukienka-czarna-gue005eee-005.html" aria-label="Modelka w sukience z torebką na ramieniu"></a><span>199,00 zł</span></article>`,
+  ]);
+  const parsed = parseListing(html, 'https://www.zalando.pl/x/', { exclude: ['torebk'] });
+  assert.equal(parsed.items.length, 1, 'sukienka zostaje, mimo że opis zdjęcia wspomina torebkę');
+});

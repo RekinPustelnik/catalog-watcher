@@ -29,6 +29,11 @@ jobs:
     steps:
       - name: Checkout repozytorium
         uses: actions/checkout@v4
+        with:
+          # Zawsze najnowszy commit gałęzi, a nie ten z chwili wywołania. Inaczej re-run albo run
+          # z kolejki dostaje przestarzały state.json i watchlistę, powtarza już wysłane alerty
+          # i nie może wypchnąć stanu (konflikt).
+          ref: ${{ github.ref_name }}
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4

@@ -115,3 +115,10 @@ test('luka: nie dotyczy zasiewu ani małych list', () => {
   const first = diffWatch(undefined, watch, [item('aaaaaaaaa-001', 100)], T0).next;
   assert.equal(diffWatch(first, watch, [item('bbbbbbbbb-002', 100), item('ccccccccc-003', 100)], days(1)).gap, false, 'mała lista');
 });
+
+test('luka: produkty odrzucone przez exclude liczą się do wielkości strony', () => {
+  const ten = Array.from({ length: 10 }, (_, i) => item(`zir${String(i).padStart(3, '0')}aaa-001`, 100));
+  const first = diffWatch(undefined, watch, [item('known0000-001', 100)], T0).next;
+  assert.equal(diffWatch(first, watch, ten, days(1)).gap, false, '10 produktów to nie pełna strona');
+  assert.equal(diffWatch(first, watch, ten, days(1), { hiddenItems: 12 }).gap, true, '10 + 12 odfiltrowanych to pełna strona');
+});

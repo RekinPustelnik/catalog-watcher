@@ -72,7 +72,7 @@ const dayOf = (date) => date.toISOString().slice(0, 10);
  * @param {Date} now
  * @returns {{ next: object, alerts: object[], seeding: boolean }}
  */
-export function diffWatch(prev, watch, items, now) {
+export function diffWatch(prev, watch, items, now, { hiddenItems = 0 } = {}) {
   const day = dayOf(now);
   const cutoff = dayOf(new Date(now.getTime() - RETAIN_DAYS * 86_400_000));
   const seeding = !prev?.seededAt;
@@ -127,7 +127,8 @@ export function diffWatch(prev, watch, items, now) {
     items: nextItems,
   };
 
-  const gap = !seeding && items.length >= GAP_MIN_ITEMS && knownOnPage === 0;
+  // hiddenItems = produkty odrzucone przez "exclude": liczą się do wielkości strony.
+  const gap = !seeding && items.length + hiddenItems >= GAP_MIN_ITEMS && knownOnPage === 0;
 
   return { next, alerts, seeding, gap };
 }

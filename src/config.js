@@ -63,11 +63,24 @@ export function normalizeWatch(raw, index) {
     throw new Error(`${where}: "match" musi być niepustym tekstem`);
   }
 
+  const exclude = raw.exclude ?? [];
+  if (!Array.isArray(exclude) || exclude.some((e) => typeof e !== 'string' || !e.trim())) {
+    throw new Error(`${where}: "exclude" musi być tablicą niepustych tekstów`);
+  }
+
   const label = typeof raw.label === 'string' && raw.label.trim()
     ? raw.label.trim()
     : decodeURIComponent(url.pathname).replace(/^\/|\/$/g, '') || url.hostname;
 
-  return { label, url: url.href, kind, alerts, pages, match: match ? match.trim() : null };
+  return {
+    label,
+    url: url.href,
+    kind,
+    alerts,
+    pages,
+    match: match ? match.trim() : null,
+    exclude: exclude.map((e) => e.trim()),
+  };
 }
 
 /**
