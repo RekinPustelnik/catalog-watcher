@@ -95,3 +95,23 @@ test('po nieudanym pierwszym runie następny udany nadal tylko zasiewa', () => {
   assert.equal(r.alerts.length, 0);
   assert.equal(r.next.failingSince, undefined);
 });
+
+test('luka: pełna strona bez ani jednego znanego produktu jest wykrywana', () => {
+  const batch = (from) => Array.from({ length: 24 }, (_, i) => item(`zir${String(from + i).padStart(3, '0')}aaa-001`, 100));
+  const first = diffWatch(undefined, watch, batch(0), T0).next;
+
+  const overlap = diffWatch(first, watch, [...batch(30).slice(0, 10), ...batch(0).slice(0, 14)], days(1));
+  assert.equal(overlap.gap, false, 'jest znany produkt na stronie, więc nowsze są nad nim');
+
+  const rollover = diffWatch(first, watch, batch(100), days(1));
+  assert.equal(rollover.gap, true);
+  assert.equal(rollover.alerts.length, 24);
+});
+
+test('luka: nie dotyczy zasiewu ani małych list', () => {
+  const many = Array.from({ length: 24 }, (_, i) => item(`zir${String(i).padStart(3, '0')}aaa-001`, 100));
+  assert.equal(diffWatch(undefined, watch, many, T0).gap, false, 'zasiew');
+
+  const first = diffWatch(undefined, watch, [item('aaaaaaaaa-001', 100)], T0).next;
+  assert.equal(diffWatch(first, watch, [item('bbbbbbbbb-002', 100), item('ccccccccc-003', 100)], days(1)).gap, false, 'mała lista');
+});

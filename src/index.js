@@ -198,7 +198,7 @@ export async function run(options = {}) {
     }
 
     // ── Sukces: diff ze stanem ────────────────────────────────────────────────
-    const { next, alerts, seeding } = diffWatch(prev, watch, result.items, now);
+    const { next, alerts, seeding, gap } = diffWatch(prev, watch, result.items, now);
     log.log(`  ✓ Znaleziono produktów: ${result.items.length}${seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`);
 
     let delivered = alerts;
@@ -216,6 +216,21 @@ export async function run(options = {}) {
       log.log('  ✓ Bez zmian');
     }
 
+    // Wszystkie produkty z pobranej strony są nowe: między runami mogło ich przybyć więcej,
+    // niż mieści strona, więc część nowości mogła nas ominąć.
+    if (gap) {
+      const warning = `wszystkie ${result.items.length} produktów z pobranej strony są nowe, więc część nowości mogła się nie zmieścić na liście`;
+      log.warn(`  ⚠ ${warning}`);
+      log.log(`::warning title=${watch.label}::${warning}`);
+      if (!o.dryRun) {
+        await sendNotice(
+          webhookUrl,
+          `⚠️ **${watch.label}** — ${warning}. Uruchamiaj częściej albo ustaw w tym wpisie \`"pages": 2\`.`,
+          discordOpts,
+        );
+      }
+    }
+
     // Koniec awarii: informacja, jeśli wcześniej wysłaliśmy ostrzeżenie.
     if (prev?.failingSince && prev.failureNotified && !readOnly) {
       await sendNotice(webhookUrl, `✅ **${watch.label}** — pobieranie znów działa.`, discordOpts);
@@ -223,7 +238,7 @@ export async function run(options = {}) {
 
     if (!o.dryRun) state.watches[watch.url] = next;
     await persist();
-    summary.push({ label: watch.label, status: 'ok', items: result.items.length, alerts: delivered.length, seeded: seeding });
+    summary.push({ label: watch.label, status: 'ok', items: result.items.length, alerts: delivered.length, seeded: seeding, gap });
   }
 
   return summary;

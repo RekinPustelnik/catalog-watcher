@@ -93,3 +93,12 @@ test('sendNotice zwraca false przy błędzie', async () => {
   assert.equal(await sendNotice(WEBHOOK, 'test', { fetchImpl: recorder([500]), sleep: async () => {}, log: silentLog }), false);
   assert.equal(await sendNotice(WEBHOOK, 'test', { fetchImpl: recorder(), sleep: async () => {}, log: silentLog }), true);
 });
+
+test('buildEmbed: opis zdjęcia trafia do description, bez opisu pole nie istnieje', () => {
+  const withDesc = buildEmbed({ type: 'new', item: { ...mk(1).item, description: 'Czarny botek ze skóry.' } }, watch);
+  assert.equal(withDesc.description, 'Czarny botek ze skóry.');
+  assert.equal(buildEmbed(mk(1), watch).description, undefined);
+
+  const long = buildEmbed({ type: 'new', item: { ...mk(1).item, description: 'x'.repeat(500) } }, watch);
+  assert.ok(long.description.length <= 300);
+});

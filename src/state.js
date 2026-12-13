@@ -16,6 +16,9 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 export const STATE_VERSION = 1;
 export const RETAIN_DAYS = 90;
 export const PRICE_EPSILON = 0.005;
+// Minimalna liczba produktów na pobranej liście, od której "żaden znany produkt" oznacza lukę
+// (Zalando pokazuje 24 produkty na stronę, więc pełna strona to ok. 24).
+export const GAP_MIN_ITEMS = 20;
 
 export function emptyState() {
   return { version: STATE_VERSION, watches: {} };
@@ -80,6 +83,11 @@ export function diffWatch(prev, watch, items, now) {
     if ((it.lastSeen ?? day) >= cutoff) nextItems[id] = { ...it };
   }
 
+  // Lista jest posortowana od najnowszych: jeśli na pobranej stronie jest choć jeden znany produkt,
+  // wszystkie nowsze od niego leżą wyżej na tej samej stronie. Gdy nie ma ani jednego znanego,
+  // a strona jest pełna, część nowości mogła wypaść poza nią (luka).
+  const knownOnPage = items.filter((it) => nextItems[it.id]).length;
+
   const alerts = [];
   for (const item of items) {
     const old = nextItems[item.id];
@@ -119,7 +127,9 @@ export function diffWatch(prev, watch, items, now) {
     items: nextItems,
   };
 
-  return { next, alerts, seeding };
+  const gap = !seeding && items.length >= GAP_MIN_ITEMS && knownOnPage === 0;
+
+  return { next, alerts, seeding, gap };
 }
 
 /**

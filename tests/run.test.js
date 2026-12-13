@@ -175,7 +175,7 @@ test('nieudana wysyłka na Discord nie "zjada" alertu — następny run ponawia'
     await run(retry);
     assert.equal(retry._discord.calls.length, 1);
     assert.equal(retry._discord.calls[0].embeds.length, 1);
-    assert.match(retry._discord.calls[0].embeds[0].title, /Sandały/);
+    assert.match(retry._discord.calls[0].embeds[0].title, /Sandaly/);
   } finally {
     await rm(paths.dir, { recursive: true, force: true });
   }
@@ -286,6 +286,32 @@ test('config: ten sam adres z sortowaniem i bez to duplikat', async () => {
   const paths = await setup([{ url: PREOWNED_URL }, { url: KEY }]);
   try {
     await assert.rejects(loadWatchlist(paths.watchlistPath), /Zduplikowany/);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('luka: pełna strona samych nowości wysyła ostrzeżenie na Discord', async () => {
+  const paths = await setup();
+  try {
+    const page = (from) => listingHtml(Array.from({ length: 24 }, (_, i) => tile({
+      slug: 'jeffrey-campbell-pre-owned-botki',
+      id: `zir${String(from + i).padStart(3, '0')}aaa-001`,
+      name: 'Botki', price: '189,00', size: '38',
+    })));
+
+    await run(opts(paths, page(0))); // zasiew
+
+    const same = opts(paths, page(0));
+    await run(same);
+    assert.equal(same._discord.calls.length, 0, 'znane produkty: bez alertów i bez ostrzeżenia');
+
+    const rolled = opts(paths, page(100));
+    const summary = await run(rolled);
+    assert.equal(summary[0].gap, true);
+    const notice = rolled._discord.calls.find((c) => /nie zmieścić/.test(c.content ?? ''));
+    assert.ok(notice, 'ostrzeżenie o luce zostało wysłane');
+    assert.match(notice.content, /JC pre-owned/);
   } finally {
     await rm(paths.dir, { recursive: true, force: true });
   }

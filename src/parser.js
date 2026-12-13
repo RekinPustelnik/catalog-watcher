@@ -98,7 +98,9 @@ function extractBalancedJson(str, startIdx) {
 function slugToName(url) {
   try {
     const slug = new URL(url).pathname.split('/').pop().replace(/\.html$/i, '');
-    return collapse(slug.replace(/-[a-z0-9]{9}-[a-z0-9]{3}$/i, '').replace(/-/g, ' '));
+    const words = collapse(slug.replace(/-[a-z0-9]{9}-[a-z0-9]{3}$/i, '').replace(/-/g, ' '))
+      .replace(/\bpre owned\b/i, 'pre-owned');
+    return words.replace(/(^|\s)(\S)/g, (_, space, ch) => space + ch.toUpperCase());
   } catch {
     return '';
   }
@@ -195,7 +197,11 @@ function parseDomTiles($, baseUrl) {
       $(container).find('img[alt]').first().attr('alt'),
       collapse($(a).text()),
     ].map(collapse);
-    const name = nameCandidates.find((n) => n.length >= 3) || slugToName(url) || id;
+    // Na kafelkach Zalando alt zdjęcia to długi opis wyglądu ("Modelka ma na sobie…"), a nie nazwa.
+    // Nazwą jest więc czytelny slug z adresu produktu, a opis zdjęcia idzie do osobnego pola.
+    const alt = nameCandidates.find((n) => n.length >= 3) || '';
+    const name = slugToName(url) || alt || id;
+    const description = alt && alt.toLowerCase() !== name.toLowerCase() ? alt : null;
 
     const sizeMatch = text.match(/rozmiar:?\s*(?:\|\s*)?([^|]{1,15})/i);
     const size = sizeMatch ? sizeMatch[1].trim().replace(/[.,;:]+$/, '') || null : null;
@@ -203,6 +209,7 @@ function parseDomTiles($, baseUrl) {
     tiles.set(id, {
       id,
       name: name.slice(0, 200),
+      description: description ? description.slice(0, 300) : null,
       url,
       price: currentPriceFromText(text),
       size,
@@ -355,6 +362,7 @@ function mergeItem(dom, blob) {
   return {
     id: dom.id,
     name: dom.name || blob?.name || dom.id,
+    description: dom.description ?? null,
     url: dom.url || blob?.url || null,
     price: dom.price ?? blob?.price ?? null,
     size: dom.size ?? blob?.size ?? null,

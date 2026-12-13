@@ -50,6 +50,8 @@ Uruchamiany **tylko na żądanie** (`workflow_dispatch`), np. z cron-job.org.
 - Produkt, który zniknął z listy (np. sprzedany), zostaje w stanie jako ślad na 90 dni. Dzięki temu jego powrót na listę nie jest fałszywym „nowym”.
 - **Blokada ze strony Zalando nie kasuje stanu** i nie wywołuje alertów. Wpis jest pomijany. Jeśli problem trwa ponad 6 godzin, dostaniesz jedno ostrzeżenie na Discordzie, a po naprawie informację o powrocie.
 - Jeśli wysyłka na Discord się nie uda, alert nie jest uznany za dostarczony i zostanie ponowiony przy następnym runie.
+- Jedna strona Zalando to **24 produkty**, więc każdy wpis (przy `pages: 1`) widzi 24 najnowsze pozycje, nawet jeśli lista ma tysiące. Jeśli w danym wpisie wszystkie 24 produkty okażą się nowe, na Discordzie pojawi się ostrzeżenie, że część nowości mogła się nie zmieścić. Wtedy uruchamiaj run częściej albo ustaw w tym wpisie `"pages": 2`.
+- Nazwa produktu w alercie pochodzi z adresu produktu (np. „Jeffrey Campbell Pre-owned Botki”), a opis ze zdjęcia jest pokazany pod nią.
 - `state.json` zmienia się tylko, gdy coś się zmieni (data „ostatnio widziany” ma dokładność do dnia), więc nie ma commitów przy każdym runie.
 
 ## Wywołanie z cron-job.org

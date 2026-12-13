@@ -57,6 +57,7 @@ export function buildEmbed(alert, watch) {
     color: COLORS[alert.type] ?? COLORS.new,
     footer: { text: truncate(watch.label, 200) },
   };
+  if (item.description) embed.description = truncate(item.description, 300);
   if (fields.length) embed.fields = fields;
   if (item.url) embed.url = item.url;
   if (item.image) embed.thumbnail = { url: item.image };

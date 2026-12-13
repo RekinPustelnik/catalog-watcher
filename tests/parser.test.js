@@ -98,3 +98,26 @@ test('parseListing: filtr match zawęża listę po URL-u', () => {
   const { items } = parseListing(html, 'https://www.zalando.pl/x/', { match: 'jeffrey-campbell' });
   assert.deepEqual(items.map((i) => i.id), ['je711n07e-o11']);
 });
+
+test('parseListing: nazwa pochodzi ze sluga, a długi opis zdjęcia trafia do description', () => {
+  const html = listingHtml([
+    `<article>
+       <a href="/jeffrey-campbell-pre-owned-botki-zir047f7l-001.html">
+         <img src="https://img01.ztat.net/a.jpg" alt="Czarny botek ze skóry o fakturze krokodylej skóry, ze srebrnym łańcuszkiem.">
+       </a>
+       <span>189,00 zł</span>
+     </article>`,
+  ]);
+  const [item] = parseListing(html, BASE).items;
+  assert.equal(item.name, 'Jeffrey Campbell Pre-owned Botki');
+  assert.equal(item.description, 'Czarny botek ze skóry o fakturze krokodylej skóry, ze srebrnym łańcuszkiem.');
+});
+
+test('parseListing: brak opisu, gdy alt jest taki sam jak nazwa', () => {
+  const html = listingHtml([
+    `<article><a href="/jeffrey-campbell-botki-je711n07e-o11.html" aria-label="Jeffrey Campbell Botki"></a><span>499,00 zł</span></article>`,
+  ]);
+  const [item] = parseListing(html, BASE).items;
+  assert.equal(item.name, 'Jeffrey Campbell Botki');
+  assert.equal(item.description, null);
+});
