@@ -174,7 +174,8 @@
           "firstSeen": "2026-12-13",
           "lastSeen": "2026-12-14"
         }
-      }
+      },
+      "failingSince": "2026-12-14T11:01:22.784Z"
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
@@ -504,11 +505,11 @@
           "lastSeen": "2026-12-13"
         },
         "zir03ohnd-001": {
-          "name": "Niskie czarne trampki z płótna z czarną gumową podeszwą, czubkiem i czarnymi metalowymi przelotkami na sznurówki, widoczne z profilu.",
+          "name": "Converse Sneakersy Niskie Black",
           "price": 142,
           "size": "37",
           "firstSeen": "2026-12-13",
-          "lastSeen": "2026-12-13"
+          "lastSeen": "2026-12-14"
         },
         "zir03re8e-001": {
           "name": "Różowe wysokie trampki z płótna z białymi sznurowadłami, gumowym noskiem i białą podeszwą z czarnymi paskami, pokazane z profilu na białym tle.",
@@ -550,6 +551,13 @@
           "price": 151,
           "size": "37",
           "firstSeen": "2026-12-13",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03ykn9-001": {
+          "name": "Converse Sneakersy Wysokie Black",
+          "price": 183,
+          "size": "37",
+          "firstSeen": "2026-12-14",
           "lastSeen": "2026-12-14"
         }
       }
@@ -746,6 +754,146 @@
           "price": 174,
           "size": "M",
           "firstSeen": "2026-12-13",
+          "lastSeen": "2026-12-14"
+        },
+        "zir046x8d-001": {
+          "name": "Guess Sukienka Koktajlowa Multi Coloured",
+          "price": 201,
+          "size": "XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir047fil-001": {
+          "name": "Guess Sweter Black",
+          "price": 137,
+          "size": "M",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir046yte-001": {
+          "name": "Guess Spodnica Mini Black",
+          "price": 132,
+          "size": "30",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir046vzo-001": {
+          "name": "Guess Spodnica Olowkowa Sand",
+          "price": 123,
+          "size": "40",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        }
+      }
+    },
+    "https://www.zalando.pl/kobiety-odziez-pre-owned/ivy-park/?order=activation_date": {
+      "label": "Ivy Park (pre-owned)",
+      "kind": "preowned",
+      "seededAt": "2026-12-14T11:01:37.335Z",
+      "items": {
+        "zir044b1g-001": {
+          "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
+          "price": 73,
+          "size": "M",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir045fvs-001": {
+          "name": "Ivy Park Spodnie Dresowe Mottled Grey",
+          "price": 63,
+          "size": "S",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir0436vp-001": {
+          "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
+          "price": 73,
+          "size": "XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir039le8-001": {
+          "name": "Ivy Park Top Multi Coloured",
+          "price": 66,
+          "size": "XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir037bjs-001": {
+          "name": "Ivy Park Koszulka Sportowa Dark Blue",
+          "price": 97,
+          "size": "XXS/XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03q8l1-001": {
+          "name": "Ivy Park Szorty Coral",
+          "price": 68,
+          "size": "S",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03hteg-001": {
+          "name": "Ivy Park Koszulka Sportowa Dark Blue",
+          "price": 54,
+          "size": "XXS/XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03z1w4-001": {
+          "name": "Ivy Park Bluza Mottled Grey",
+          "price": 68,
+          "size": "XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir040qmp-001": {
+          "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
+          "price": 73,
+          "size": "S",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03phkd-001": {
+          "name": "Ivy Park Bluza Black",
+          "price": 82,
+          "size": "XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir040851-001": {
+          "name": "Ivy Park Bluza Olive",
+          "price": 128,
+          "size": "L",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03uqhj-001": {
+          "name": "Ivy Park T Shirt Z Nadrukiem Silver Coloured",
+          "price": 100,
+          "size": "XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03qph2-001": {
+          "name": "Ivy Park Bluza Mottled Grey",
+          "price": 70,
+          "size": "XXS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03omrp-001": {
+          "name": "Ivy Park Bluza Mottled Light Grey",
+          "price": 68,
+          "size": "XS",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03u4d1-001": {
+          "name": "Ivy Park Bluza Mottled Light Grey",
+          "price": 77,
+          "size": "S",
+          "firstSeen": "2026-12-14",
           "lastSeen": "2026-12-14"
         }
       }
