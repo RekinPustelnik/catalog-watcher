@@ -173,9 +173,15 @@
           "size": "36",
           "firstSeen": "2026-12-13",
           "lastSeen": "2026-12-14"
+        },
+        "zir03q18f-001": {
+          "name": "Jeffrey Campbell Botki Nude",
+          "price": 551,
+          "size": "37",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
         }
-      },
-      "failingSince": "2026-12-14T11:01:22.784Z"
+      }
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
@@ -556,6 +562,13 @@
         "zir03ykn9-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "price": 183,
+          "size": "37",
+          "firstSeen": "2026-12-14",
+          "lastSeen": "2026-12-14"
+        },
+        "zir03yrmt-001": {
+          "name": "Converse Sneakersy Wysokie White",
+          "price": 151,
           "size": "37",
           "firstSeen": "2026-12-14",
           "lastSeen": "2026-12-14"
