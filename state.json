@@ -1,4 +1,3338 @@
 {
   "version": 1,
-  "watches": {}
+  "watches": {
+    "https://www.zalando.pl/kobiety-obuwie-pre-owned/jeffrey-campbell/?order=activation_date": {
+      "label": "Jeffrey Campbell (pre-owned)",
+      "kind": "preowned",
+      "seededAt": "2026-12-15T11:30:26.204Z",
+      "items": {
+        "zir047f7l-001": {
+          "name": "Jeffrey Campbell Botki Black",
+          "price": 459,
+          "size": "39",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043vq4-001": {
+          "name": "Jeffrey Campbell Polbuty Wsuwane Black",
+          "price": 372,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043mp5-001": {
+          "name": "Jeffrey Campbell Kowbojki I Botki Motocyklowe Black",
+          "price": 367,
+          "size": "39",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ye95-001": {
+          "name": "Jeffrey Campbell Sneakersy Niskie Black",
+          "price": 312,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir044e68-001": {
+          "name": "Jeffrey Campbell Muszkieterki Black",
+          "price": 404,
+          "size": "36",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042qap-001": {
+          "name": "Jeffrey Campbell Szpilki Berry",
+          "price": 353,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03nmvd-001": {
+          "name": "Jeffrey Campbell Botki Na Platformie Black",
+          "price": 270,
+          "size": "36",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03l40a-001": {
+          "name": "Jeffrey Campbell Kozaki Sznurowane Black",
+          "price": 514,
+          "size": "36",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03nhk7-001": {
+          "name": "Jeffrey Campbell Kalosze Black",
+          "price": 137,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ytrd-001": {
+          "name": "Jeffrey Campbell Kozaki Black",
+          "price": 579,
+          "size": "36",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03h6z8-001": {
+          "name": "Jeffrey Campbell Botki Do Kostki Black",
+          "price": 294,
+          "size": "38",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03gec1-001": {
+          "name": "Jeffrey Campbell Sandaly Na Koturnie White",
+          "price": 206,
+          "size": "36",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03jqu7-001": {
+          "name": "Jeffrey Campbell Czolenka Silver Coloured",
+          "price": 323,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wfdo-001": {
+          "name": "Jeffrey Campbell Czolenka Black",
+          "price": 418,
+          "size": "38",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03d9yf-001": {
+          "name": "Jeffrey Campbell Botki Kowbojki I Motocyklowe Tan",
+          "price": 372,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040gci-001": {
+          "name": "Jeffrey Campbell Muszkieterki Black",
+          "price": 514,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02zuje-001": {
+          "name": "Jeffrey Campbell Klapki Black",
+          "price": 176,
+          "size": "39",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03pj5k-001": {
+          "name": "Jeffrey Campbell Czolenka Light Pink",
+          "price": 404,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02zuiq-001": {
+          "name": "Jeffrey Campbell Sandaly Na Koturnie Khaki",
+          "price": 257,
+          "size": "39",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03qqsc-001": {
+          "name": "Jeffrey Campbell Botki Light Blue Denim",
+          "price": 496,
+          "size": "38",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir037rsg-001": {
+          "name": "Jeffrey Campbell Sandaly Black",
+          "price": 180,
+          "size": "36",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03q18f-001": {
+          "name": "Jeffrey Campbell Botki Nude",
+          "price": 551,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ggah-001": {
+          "name": "Jeffrey Campbell Klapki Plaskie Black",
+          "price": 246,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03jvbx-001": {
+          "name": "Jeffrey Campbell Czolenka Light Blue",
+          "price": 298,
+          "size": "36",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        }
+      }
+    },
+    "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
+      "label": "Jeffrey Campbell",
+      "kind": "catalog",
+      "seededAt": "2026-12-15T11:30:28.051Z",
+      "items": {
+        "je711e010-o11": {
+          "name": "Jeffrey Campbell Slipper Polbuty Wsuwane Brown Suede",
+          "price": 1051.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07d-o11": {
+          "name": "Jeffrey Campbell Botki Kowbojki I Motocyklowe Coffee Suede",
+          "price": 1139.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07d-h11": {
+          "name": "Jeffrey Campbell Botki Kowbojki I Motocyklowe Orange Cow Suede",
+          "price": 1139.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07i-o11": {
+          "name": "Jeffrey Campbell Stiefelette Botki Slate",
+          "price": 1147.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je751h000-b11": {
+          "name": "Jeffrey Campbell Taschen Torebka Tan Suede",
+          "price": 1460.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711e00z-b11": {
+          "name": "Jeffrey Campbell Buty Zeglarskie Beige Suede White",
+          "price": 586.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07b-b11": {
+          "name": "Jeffrey Campbell Kowbojki I Obuwie Motocyklowe Beige",
+          "price": 1369.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07j-o11": {
+          "name": "Jeffrey Campbell Stiefel Kowbojki I Obuwie Motocyklowe Brown Suede",
+          "price": 1472.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711e00y-b11": {
+          "name": "Jeffrey Campbell Baleriny Tan Suede",
+          "price": 972.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07c-o11": {
+          "name": "Jeffrey Campbell Kowbojki I Obuwie Motocyklowe Camel Suede",
+          "price": 1302.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07g-o11": {
+          "name": "Jeffrey Campbell Kozaki Dark Brown Suede",
+          "price": 1733.98,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07f-q11": {
+          "name": "Jeffrey Campbell Botki Black",
+          "price": 1135.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711e00y-b12": {
+          "name": "Jeffrey Campbell Baleriny Z Odkryta Pieta Beige Suede",
+          "price": 857.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07e-o11": {
+          "name": "Jeffrey Campbell Stiefel Kowbojki I Obuwie Motocyklowe Brown Suede",
+          "price": 1306.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711b03q-o11": {
+          "name": "Jeffrey Campbell Czolenka Brown Suede",
+          "price": 837.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07h-q11": {
+          "name": "Jeffrey Campbell Stiefel Kozaki Black",
+          "price": 1147.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711a07b-b11": {
+          "name": "Jeffrey Campbell Reflection Kozaki Na Platformie Sand",
+          "price": 1460.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07k-q11": {
+          "name": "Jeffrey Campbell Stiefelette Botki Black",
+          "price": 1219.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711a05o-q11": {
+          "name": "Jeffrey Campbell Arsen Kozaki Na Obcasie Black",
+          "price": 1435.98,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n07f-o11": {
+          "name": "Jeffrey Campbell Botki Brown Suede",
+          "price": 1068.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n069-q11": {
+          "name": "Jeffrey Campbell Maximal Botki Black",
+          "price": 1435.98,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711n069-o11": {
+          "name": "Jeffrey Campbell Maximal Lo Botki Na Platformie Brown Suede",
+          "price": 1147.95,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711e00v-d11": {
+          "name": "Jeffrey Campbell Showy Baleriny Z Zapieciem Silver Clear",
+          "price": 270,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "je711a067-g11": {
+          "name": "Jeffrey Campbell Modest Sandaly Na Platformie Coral",
+          "price": 312,
+          "size": null,
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        }
+      }
+    },
+    "https://www.zalando.pl/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/?order=activation_date": {
+      "label": "Guess (pre-owned, moje rozmiary)",
+      "kind": "preowned",
+      "seededAt": "2026-12-15T11:30:31.880Z",
+      "pages": 16,
+      "items": {
+        "zir047n09-001": {
+          "name": "Guess Prochowiec Light Blue",
+          "price": 477,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir044hcp-001": {
+          "name": "Guess Sukienka Z Dzerseju Black",
+          "price": 183,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047azr-001": {
+          "name": "Guess Krotki Plaszcz Black",
+          "price": 293,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047hnq-001": {
+          "name": "Guess Sweter White",
+          "price": 160,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046x8d-001": {
+          "name": "Guess Sukienka Koktajlowa Multi Coloured",
+          "price": 201,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043vuf-001": {
+          "name": "Guess Sukienka Dzianinowa Dark Blue",
+          "price": 197,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047dto-001": {
+          "name": "Guess Jeansy Skinny Fit Blue",
+          "price": 197,
+          "size": "29",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047bw7-001": {
+          "name": "Guess Sweter Grey",
+          "price": 174,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045513-001": {
+          "name": "Marciano By Guess Sukienka Koktajlowa Black",
+          "price": 330,
+          "size": "38",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046tan-001": {
+          "name": "Guess Kombinezon Multi Coloured",
+          "price": 243,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046qp9-001": {
+          "name": "Marciano By Guess Kombinezon Black",
+          "price": 353,
+          "size": "38",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047dbt-001": {
+          "name": "Guess Sukienka Dzianinowa Black",
+          "price": 270,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046yte-001": {
+          "name": "Guess Spodnica Mini Black",
+          "price": 132,
+          "size": "30",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047oe1-001": {
+          "name": "Guess Sukienka Z Dzerseju White",
+          "price": 243,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir044esj-001": {
+          "name": "Guess Sukienka Typu Shift Light Pink",
+          "price": 266,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0439t3-001": {
+          "name": "Guess Sukienka Z Dzerseju Black",
+          "price": 201,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047js0-001": {
+          "name": "Guess Sweter Green",
+          "price": 188,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047jis-001": {
+          "name": "Guess Sukienka Z Dzerseju Light Brown",
+          "price": 215,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047ha8-001": {
+          "name": "Guess Bluzka Black",
+          "price": 137,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046vzo-001": {
+          "name": "Guess Spodnica Olowkowa Sand",
+          "price": 123,
+          "size": "40",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047n26-001": {
+          "name": "Guess Sweter Orange",
+          "price": 142,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047hnl-001": {
+          "name": "Guess Sukienka Z Dzerseju Beige",
+          "price": 197,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046s2t-001": {
+          "name": "Guess Sukienka Dzianinowa White",
+          "price": 183,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0472rn-001": {
+          "name": "Guess T Shirt Z Nadrukiem White",
+          "price": 82,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047c2k-001": {
+          "name": "Guess T Shirt Z Nadrukiem Beige",
+          "price": 68,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03uipt-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 275,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xs97-001": {
+          "name": "Guess Sukienka Koszulowa Blue",
+          "price": 266,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046pff-001": {
+          "name": "Guess Klasyczny Plaszcz Pink",
+          "price": 238,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir044dmt-001": {
+          "name": "Guess Spodnica Olowkowa Black",
+          "price": 119,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046lgw-001": {
+          "name": "Guess Sweter Black",
+          "price": 146,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042l6s-001": {
+          "name": "Guess Spodnica Olowkowa Brown",
+          "price": 119,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xv3a-001": {
+          "name": "Marciano By Guess Odziez Okolicznosciowa Sand",
+          "price": 579,
+          "size": "42",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03trt2-001": {
+          "name": "Guess Sukienka Typu Shift Black",
+          "price": 165,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042x5v-001": {
+          "name": "Guess Spodnica Mini White",
+          "price": 96,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040q2g-001": {
+          "name": "Guess Sukienka Letnia Light Blue",
+          "price": 215,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047cm9-001": {
+          "name": "Guess Kardigan Black",
+          "price": 114,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03x07x-001": {
+          "name": "Guess Sukienka Dzianinowa Light Green",
+          "price": 215,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03yltr-001": {
+          "name": "Guess Sukienka Dzianinowa Beige",
+          "price": 178,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0431l7-001": {
+          "name": "Guess Spodnica Olowkowa Black",
+          "price": 91,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043syl-001": {
+          "name": "Guess Bluzka Z Zapieciem Na Guziki Light Green",
+          "price": 137,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046nv7-001": {
+          "name": "Guess Sweter Dark Blue",
+          "price": 128,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03yujz-001": {
+          "name": "Guess Sukienka Letnia Green",
+          "price": 178,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040ipw-001": {
+          "name": "Guess Spodnica Mini Light Brown",
+          "price": 132,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046udb-001": {
+          "name": "Guess Sweter Mottled Beige",
+          "price": 192,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043l6o-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem White",
+          "price": 109,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040a45-001": {
+          "name": "Guess T Shirt Z Nadrukiem Red",
+          "price": 100,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03yr8d-001": {
+          "name": "Guess Spodnica Olowkowa Black",
+          "price": 119,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir047g77-001": {
+          "name": "Guess Sweter Red",
+          "price": 142,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03u578-001": {
+          "name": "Guess Spodnica Mini White",
+          "price": 146,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045xn5-001": {
+          "name": "Guess Sukienka Dzianinowa Blue",
+          "price": 215,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046jgu-001": {
+          "name": "Guess Sukienka Dzianinowa Beige",
+          "price": 137,
+          "size": "M/L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045r2j-001": {
+          "name": "Guess Sweter White",
+          "price": 86,
+          "size": "M/L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045qyt-001": {
+          "name": "Guess Sweter Taupe",
+          "price": 105,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042p94-001": {
+          "name": "Guess Zakiet Black",
+          "price": 257,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0449tc-001": {
+          "name": "Guess Dluga Spodnica Blue",
+          "price": 165,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir04635l-001": {
+          "name": "Guess Parka Brown",
+          "price": 413,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046kzd-001": {
+          "name": "Guess Sukienka Koktajlowa Light Blue",
+          "price": 247,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042pr6-001": {
+          "name": "Guess Bluzka Beige",
+          "price": 197,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045arn-001": {
+          "name": "Guess Originals Sukienka Dzianinowa Black",
+          "price": 201,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045u3f-001": {
+          "name": "Guess Bluzka Z Zapieciem Na Guziki Black",
+          "price": 165,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040qwo-001": {
+          "name": "Guess Zakiet Silver Coloured",
+          "price": 289,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045wg7-001": {
+          "name": "Guess Sukienka Dzianinowa Beige",
+          "price": 247,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045rkl-001": {
+          "name": "Marciano By Guess Top Coral",
+          "price": 220,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046873-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Green",
+          "price": 123,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir044gll-001": {
+          "name": "Guess Sukienka Dzianinowa Grey",
+          "price": 165,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir041f2n-001": {
+          "name": "Guess Kurtka Zimowa Olive",
+          "price": 289,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043819-001": {
+          "name": "Guess Sweter Black",
+          "price": 119,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042b1o-001": {
+          "name": "Guess Sukienka Dzianinowa White",
+          "price": 201,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir044eiu-001": {
+          "name": "Guess Sweter Black",
+          "price": 146,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043juh-001": {
+          "name": "Guess Spodnica Olowkowa Brown",
+          "price": 119,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042qa3-001": {
+          "name": "Guess Kurtka Przejsciowa Black",
+          "price": 266,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0456ei-001": {
+          "name": "Guess Sweter White",
+          "price": 160,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043vbm-001": {
+          "name": "Guess Sukienka Dzianinowa Olive",
+          "price": 284,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0431vm-001": {
+          "name": "Guess Sukienka Dzianinowa Dark Grey",
+          "price": 266,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043o5c-001": {
+          "name": "Guess Kardigan White",
+          "price": 142,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir04559z-001": {
+          "name": "Guess Kardigan Beige",
+          "price": 178,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043j8o-001": {
+          "name": "Guess Bluzka Z Zapieciem Na Guziki White",
+          "price": 192,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir04542y-001": {
+          "name": "Guess Bluzka Black",
+          "price": 155,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0456n3-001": {
+          "name": "Guess Kardigan Blue",
+          "price": 146,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043vbj-001": {
+          "name": "Guess Sukienka Dzianinowa Light Red",
+          "price": 284,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0450fj-001": {
+          "name": "Guess Spodnica Mini White",
+          "price": 183,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir044lbu-001": {
+          "name": "Guess Originals T Shirt Z Nadrukiem White",
+          "price": 114,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040toy-001": {
+          "name": "Guess Kombinezon Multi Coloured",
+          "price": 261,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0440z3-001": {
+          "name": "Guess Bluzka Z Zapieciem Na Guziki Beige",
+          "price": 261,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0427i0-001": {
+          "name": "Marciano By Guess Top Black",
+          "price": 220,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0441cp-001": {
+          "name": "Guess Prochowiec Beige",
+          "price": 252,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0401wa-001": {
+          "name": "Guess Spodnie Dresowe Pink",
+          "price": 123,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03lhnj-001": {
+          "name": "Guess Bluza Z Kapturem Black",
+          "price": 132,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03qwx1-001": {
+          "name": "Guess Originals Spodnie Treningowe Black",
+          "price": 183,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03te2q-001": {
+          "name": "Guess Spodnie Dresowe White",
+          "price": 132,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir033xc9-001": {
+          "name": "Guess Originals Jeansy Relaxed Fit Light Blue Denim",
+          "price": 176,
+          "size": "30",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zory-001": {
+          "name": "Guess Spodnie Dresowe Black",
+          "price": 151,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03y9ht-001": {
+          "name": "Guess Bluza Rozpinana Black",
+          "price": 220,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03oz49-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem White",
+          "price": 105,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03d2sw-001": {
+          "name": "Guess Sukienka Letnia White",
+          "price": 215,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03k8ec-001": {
+          "name": "Guess Jeansy Skinny Fit Black",
+          "price": 228,
+          "size": "32x29",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03x6h9-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Black",
+          "price": 109,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03mlcy-001": {
+          "name": "Guess T Shirt Z Nadrukiem Black",
+          "price": 86,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zjhk-001": {
+          "name": "Guess Sweter Blue",
+          "price": 160,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03tfxd-001": {
+          "name": "Guess Jeansy Skinny Fit Black Denim",
+          "price": 160,
+          "size": "31x32",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03u8pp-001": {
+          "name": "Guess Sukienka Dzianinowa Light Grey",
+          "price": 165,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03o31y-001": {
+          "name": "Guess T Shirt Z Nadrukiem White",
+          "price": 119,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02zzm5-001": {
+          "name": "Guess Sukienka Letnia White",
+          "price": 239,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03k7hk-001": {
+          "name": "Guess T Shirt Z Nadrukiem Brown",
+          "price": 80,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03l9aj-001": {
+          "name": "Guess Bluza Green",
+          "price": 197,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir023i29-001": {
+          "name": "Guess Jeansy Slim Fit Grey",
+          "price": 123,
+          "size": "36",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03se97-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Berry",
+          "price": 123,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03mntc-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Grey",
+          "price": 93,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir041ezi-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Berry",
+          "price": 128,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03aopn-001": {
+          "name": "Guess Sukienka Etui Black",
+          "price": 116,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03jgsk-001": {
+          "name": "Guess Sukienka Letnia Black",
+          "price": 167,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03t96g-001": {
+          "name": "Guess Krotkie Spodenki Sportowe Neon Green",
+          "price": 66,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ne56-001": {
+          "name": "Guess T Shirt Z Nadrukiem Black",
+          "price": 91,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03tvi5-001": {
+          "name": "Guess Bluza White",
+          "price": 114,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zbne-001": {
+          "name": "Guess Bluza White",
+          "price": 128,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03n167-001": {
+          "name": "Guess Sukienka Letnia Red",
+          "price": 215,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040kmb-001": {
+          "name": "Guess Bluza White",
+          "price": 160,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03m307-001": {
+          "name": "Guess T Shirt Z Nadrukiem White",
+          "price": 142,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir01ywvt-001": {
+          "name": "Guess Sukienka Koktajlowa Black",
+          "price": 128,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03vqp5-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Black",
+          "price": 119,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03mgt5-001": {
+          "name": "Guess Sweter White",
+          "price": 105,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wlhz-001": {
+          "name": "Guess Bluza White",
+          "price": 146,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03nrlu-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 247,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03hn4k-001": {
+          "name": "Guess Sukienka Letnia Beige",
+          "price": 152,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02smpw-001": {
+          "name": "Guess Jeansy Skinny Fit Blue Denim",
+          "price": 151,
+          "size": "30x31",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir01g6dg-001": {
+          "name": "Guess Jeansy Slim Fit Blue",
+          "price": 123,
+          "size": "42",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03n7fu-001": {
+          "name": "Guess T Shirt Z Nadrukiem Mottled Grey",
+          "price": 91,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03uh6j-001": {
+          "name": "Guess Plaszcz Zimowy Pink",
+          "price": 436,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir038iyb-001": {
+          "name": "Guess T Shirt Z Nadrukiem White",
+          "price": 69,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03fujd-001": {
+          "name": "Guess Sukienka Dzianinowa Pink",
+          "price": 152,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03volr-001": {
+          "name": "Guess Jeansy Slim Fit Grey",
+          "price": 45,
+          "size": "31",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03oqk9-001": {
+          "name": "Guess T Shirt Z Nadrukiem Blue",
+          "price": 77,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03r14h-001": {
+          "name": "Guess T Shirt Z Nadrukiem Black",
+          "price": 91,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03lgta-001": {
+          "name": "Guess T Shirt Z Nadrukiem White",
+          "price": 81,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03z6dd-001": {
+          "name": "Guess Sweter Dark Grey",
+          "price": 114,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xtsz-001": {
+          "name": "Guess T Shirt Z Nadrukiem Green",
+          "price": 63,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03t7ac-001": {
+          "name": "Guess Sweter White",
+          "price": 132,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03osyk-001": {
+          "name": "Guess T Shirt Z Nadrukiem Black",
+          "price": 77,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03chbk-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Dark Blue",
+          "price": 91,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0167ql-001": {
+          "name": "Guess Spodnie Materialowe Black",
+          "price": 105,
+          "size": "30",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03bc23-001": {
+          "name": "Guess Sukienka Letnia Black",
+          "price": 183,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir035xnn-001": {
+          "name": "Guess Bluzka White",
+          "price": 103,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xg3y-001": {
+          "name": "Guess Sweter Black",
+          "price": 174,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03w014-001": {
+          "name": "Guess Sweter White",
+          "price": 160,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03m17t-001": {
+          "name": "Guess Spodnie Materialowe Black",
+          "price": 128,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ptwg-001": {
+          "name": "Guess Bluza Pink",
+          "price": 188,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03issg-001": {
+          "name": "Guess Sukienka Letnia Green",
+          "price": 140,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0402a0-001": {
+          "name": "Guess Sukienka Z Dzerseju Multi Coloured",
+          "price": 266,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03pnir-001": {
+          "name": "Guess Bluzka Light Blue",
+          "price": 146,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03f92d-001": {
+          "name": "Guess T Shirt Z Nadrukiem Taupe",
+          "price": 91,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03osz6-001": {
+          "name": "Guess Sweter Blue",
+          "price": 142,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03rmm6-001": {
+          "name": "Guess Sweter White",
+          "price": 142,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03dfq0-001": {
+          "name": "Guess Spodnie Materialowe Purple",
+          "price": 143,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03w8lp-001": {
+          "name": "Guess Kurtka Zimowa Multi Coloured",
+          "price": 289,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ov50-001": {
+          "name": "Guess Originals T Shirt Z Nadrukiem Off White",
+          "price": 142,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03l9yh-001": {
+          "name": "Guess Sukienka Letnia Brown",
+          "price": 140,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ffpd-001": {
+          "name": "Guess T Shirt Z Nadrukiem Black",
+          "price": 91,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03d7l6-001": {
+          "name": "Guess Sweter Grey",
+          "price": 179,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir041mg0-001": {
+          "name": "Guess Sweter Black",
+          "price": 206,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0406fe-001": {
+          "name": "Guess Bluza White",
+          "price": 169,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03we77-001": {
+          "name": "Guess Spodnie Cargo Green",
+          "price": 192,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ig2q-001": {
+          "name": "Guess Bluza Black",
+          "price": 178,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ob3c-001": {
+          "name": "Guess Bluza Black",
+          "price": 215,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ki2r-001": {
+          "name": "Guess Sweter White",
+          "price": 160,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040qju-001": {
+          "name": "Guess Originals Bluzka Z Dlugim Rekawem Black",
+          "price": 151,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03j96q-001": {
+          "name": "Guess Klasyczny Plaszcz Green",
+          "price": 339,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03x5eo-001": {
+          "name": "Guess Kurtka Bomber Black",
+          "price": 266,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03axft-001": {
+          "name": "Guess Sukienka Z Dzerseju Black",
+          "price": 183,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03vso3-001": {
+          "name": "Guess Sukienka Dzianinowa Beige",
+          "price": 183,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03twii-001": {
+          "name": "Guess Bluza Light Pink",
+          "price": 128,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03yew4-001": {
+          "name": "Guess Jeansy Bootcut Orange",
+          "price": 215,
+          "size": "Lx32",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir012r5h-001": {
+          "name": "Guess Spodnie Materialowe Black",
+          "price": 105,
+          "size": "29",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03j1rd-001": {
+          "name": "Guess Sweter Black",
+          "price": 142,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir035fkv-001": {
+          "name": "Marciano By Guess Sukienka Dzianinowa Red",
+          "price": 304,
+          "size": "38",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02prtk-001": {
+          "name": "Guess Top Green",
+          "price": 78,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03nb9b-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 160,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03gqvj-001": {
+          "name": "Guess Sweter Mint",
+          "price": 99,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03x2od-001": {
+          "name": "Guess Sweter Mottled Grey",
+          "price": 146,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wn0h-001": {
+          "name": "Guess Spodnica Olowkowa White",
+          "price": 146,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03v1bm-001": {
+          "name": "Guess Spodnica Plisowana Multi Coloured",
+          "price": 165,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03rzm4-001": {
+          "name": "Guess Bluzka Black",
+          "price": 165,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03dudt-001": {
+          "name": "Guess Sukienka Dzianinowa Red",
+          "price": 197,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03bz0c-001": {
+          "name": "Marciano By Guess Sukienka Etui Black",
+          "price": 161,
+          "size": "32",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03u747-001": {
+          "name": "Guess Sukienka Letnia Light Pink",
+          "price": 252,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03tikt-001": {
+          "name": "Guess Bluza Blue",
+          "price": 109,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03yuan-001": {
+          "name": "Guess Sweter Pink",
+          "price": 155,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03gdzk-001": {
+          "name": "Guess Sweter Dark Blue",
+          "price": 136,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wh9n-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Pink",
+          "price": 155,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03meq4-001": {
+          "name": "Guess Sukienka Z Dzerseju Black",
+          "price": 146,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wqmc-001": {
+          "name": "Guess Bluzka White",
+          "price": 146,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03k7nb-001": {
+          "name": "Marciano By Guess Sukienka Koktajlowa Red",
+          "price": 175,
+          "size": "32",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02483p-001": {
+          "name": "Guess Krotki Plaszcz Black",
+          "price": 215,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir041dhz-001": {
+          "name": "Guess Sukienka Dzianinowa Grey",
+          "price": 178,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03jpeh-001": {
+          "name": "Guess Sukienka Letnia Orange",
+          "price": 244,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir036gi2-001": {
+          "name": "Guess Spodnica Mini Red",
+          "price": 127,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03v0kx-001": {
+          "name": "Guess Bluza Black",
+          "price": 146,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir039cq4-001": {
+          "name": "Guess Sweter Light Pink",
+          "price": 105,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03njjg-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem White",
+          "price": 128,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03q0j7-001": {
+          "name": "Guess T Shirt Z Nadrukiem Green",
+          "price": 101,
+          "size": "M/L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02xuvz-001": {
+          "name": "Guess Jeansy Skinny Fit Blue Black Denim",
+          "price": 167,
+          "size": "30x29",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03yyv5-001": {
+          "name": "Guess Top Black",
+          "price": 128,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ofle-001": {
+          "name": "Guess Spodnica Mini Blue",
+          "price": 178,
+          "size": "29",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03rhs1-001": {
+          "name": "Guess Sweter Beige",
+          "price": 136,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0369qo-001": {
+          "name": "Guess Sukienka Letnia Light Blue",
+          "price": 188,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ptnv-001": {
+          "name": "Guess Sukienka Letnia Light Blue",
+          "price": 231,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03gks7-001": {
+          "name": "Guess Sweter Purple",
+          "price": 132,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0409aa-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Black",
+          "price": 123,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03tnrl-001": {
+          "name": "Guess Bluzka Z Zapieciem Na Guziki Multi Coloured",
+          "price": 146,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ecg7-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 128,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir031of0-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 143,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03i3as-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 187,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03n0bm-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 134,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir031vfa-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 143,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ek04-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 187,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03k5d7-001": {
+          "name": "Guess Sweter Black",
+          "price": 128,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03mvym-001": {
+          "name": "Guess Sukienka Dzianinowa Light Blue",
+          "price": 152,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir036eg4-001": {
+          "name": "Guess T Shirt Z Nadrukiem Light Blue",
+          "price": 78,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03l40j-001": {
+          "name": "Guess Bluzka White",
+          "price": 103,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir035xno-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Green",
+          "price": 86,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03k4zj-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem White",
+          "price": 119,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03un28-001": {
+          "name": "Guess Sweter Red",
+          "price": 132,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ijin-001": {
+          "name": "Guess Plaszcz Zimowy Brown",
+          "price": 404,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03buxb-001": {
+          "name": "Guess Spodnica Olowkowa Pink",
+          "price": 109,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03y3c7-001": {
+          "name": "Guess Sukienka Dzianinowa Beige",
+          "price": 266,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zzig-001": {
+          "name": "Guess Spodnie Dresowe Taupe",
+          "price": 151,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03n8on-001": {
+          "name": "Guess Sukienka Z Dzerseju Black",
+          "price": 151,
+          "size": "38",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02re6u-001": {
+          "name": "Guess Dluga Sukienka Red",
+          "price": 116,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ly3b-001": {
+          "name": "Guess Sukienka Dzianinowa Pink",
+          "price": 178,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03eg8s-001": {
+          "name": "Guess Bluzka Grey",
+          "price": 115,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir036l59-001": {
+          "name": "Guess Sweter Black",
+          "price": 99,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ruks-001": {
+          "name": "Guess Spodnie Materialowe Black",
+          "price": 169,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0303s0-001": {
+          "name": "Guess T Shirt Z Nadrukiem Purple",
+          "price": 123,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir031zv6-001": {
+          "name": "Guess Sukienka Dzianinowa Red",
+          "price": 140,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wyyn-001": {
+          "name": "Marciano By Guess Sukienka Dzianinowa Purple",
+          "price": 275,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040ngk-001": {
+          "name": "Guess Kardigan Black",
+          "price": 160,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03q3ht-001": {
+          "name": "Guess Plaszcz Puchowy Black",
+          "price": 477,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03pior-001": {
+          "name": "Guess Sweter Grey",
+          "price": 184,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03o95h-001": {
+          "name": "Guess Sweter Grey",
+          "price": 195,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03h0pj-001": {
+          "name": "Guess Sweter Grey",
+          "price": 184,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xaw1-001": {
+          "name": "Guess Kurtka Zimowa Olive",
+          "price": 289,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03mlbp-001": {
+          "name": "Marciano By Guess Sweter White",
+          "price": 257,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ilrb-001": {
+          "name": "Marciano By Guess Sweter Beige",
+          "price": 161,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir04008s-001": {
+          "name": "Guess Kurtka Ze Sztucznej Skory Beige",
+          "price": 243,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ngh0-001": {
+          "name": "Guess Originals T Shirt Z Nadrukiem Sand",
+          "price": 119,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03mtwf-001": {
+          "name": "Guess Bluza Black",
+          "price": 120,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03lbii-001": {
+          "name": "Guess Bluza Lilac",
+          "price": 143,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03n9cd-001": {
+          "name": "Guess T Shirt Z Nadrukiem Copper",
+          "price": 119,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir038rcf-001": {
+          "name": "Guess Bluzka White",
+          "price": 98,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wh9i-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Silver Coloured",
+          "price": 146,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir041db8-001": {
+          "name": "Guess T Shirt Basic White",
+          "price": 142,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03qnve-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Black",
+          "price": 109,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042s92-001": {
+          "name": "Guess Kurtka Zimowa Bronze",
+          "price": 289,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02u3ku-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Pink",
+          "price": 106,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03cm55-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Pink",
+          "price": 155,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir01pt7d-001": {
+          "name": "Guess Spodnie Materialowe Grey",
+          "price": 63,
+          "size": "42",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03mixb-001": {
+          "name": "Guess T Shirt Z Nadrukiem Red",
+          "price": 132,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03o0y1-001": {
+          "name": "Guess T Shirt Basic Lilac",
+          "price": 105,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03tsp1-001": {
+          "name": "Guess Bluzka Multi Coloured",
+          "price": 139,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03kphm-001": {
+          "name": "Guess Sukienka Z Dzerseju Bordeaux",
+          "price": 156,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ozyn-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 54,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03htop-001": {
+          "name": "Guess Jeansy Dzwony Light Blue Denim",
+          "price": 172,
+          "size": "32x30",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir035ysn-001": {
+          "name": "Guess Sweter Mottled Dark Grey",
+          "price": 92,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xwhw-001": {
+          "name": "Guess Bluzka Z Zapieciem Na Guziki Grey Denim",
+          "price": 206,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ro3b-001": {
+          "name": "Guess Sukienka Dzianinowa Light Pink",
+          "price": 178,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03mmpn-001": {
+          "name": "Guess Sukienka Letnia Multi Coloured",
+          "price": 217,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02y6f7-001": {
+          "name": "Guess Sukienka Etui Light Pink",
+          "price": 186,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03yne5-001": {
+          "name": "Guess Kurtka Bomber Black",
+          "price": 238,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03lsem-001": {
+          "name": "Guess Spodnica Mini White",
+          "price": 110,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03hcg0-001": {
+          "name": "Guess Spodnica Mini White",
+          "price": 115,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03b8qa-001": {
+          "name": "Guess Spodnica Mini White",
+          "price": 109,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03rfnx-001": {
+          "name": "Guess Jeansy Slim Fit Blue Denim",
+          "price": 160,
+          "size": "34x30",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03r13v-001": {
+          "name": "Guess Kurtka Bomber Black",
+          "price": 257,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ng37-001": {
+          "name": "Guess Sukienka Dzianinowa Dark Green",
+          "price": 252,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zm1i-001": {
+          "name": "Guess Bluza White",
+          "price": 201,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03c7j3-001": {
+          "name": "Guess Spodnica Olowkowa Beige",
+          "price": 109,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03e7p5-001": {
+          "name": "Guess Sukienka Etui Red",
+          "price": 128,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xy2s-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Black",
+          "price": 142,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03e0y0-001": {
+          "name": "Guess Sweter Brown",
+          "price": 176,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03u9x5-001": {
+          "name": "Guess Bluzka Z Dlugim Rekawem Black",
+          "price": 123,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03i70f-001": {
+          "name": "Guess Kurtka Skorzana Multi Coloured",
+          "price": 275,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03w0rr-001": {
+          "name": "Guess Spodnica Mini Beige",
+          "price": 109,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wh1d-001": {
+          "name": "Marciano By Guess Bluzka Z Dlugim Rekawem Multi Coloured",
+          "price": 266,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zoxr-001": {
+          "name": "Guess Sweter Green",
+          "price": 128,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xhfg-001": {
+          "name": "Guess Sweter White",
+          "price": 160,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03nsc9-001": {
+          "name": "Guess Sukienka Dzianinowa Black",
+          "price": 183,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03koyb-001": {
+          "name": "Guess T Shirt Z Nadrukiem Blue",
+          "price": 100,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03e5z3-001": {
+          "name": "Guess Kurtka Zimowa Black",
+          "price": 321,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir034aw6-001": {
+          "name": "Guess Bluzka Light Pink",
+          "price": 73,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03k4yc-001": {
+          "name": "Guess Top Black",
+          "price": 77,
+          "size": "42",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03sc1h-001": {
+          "name": "Guess Kurtka Jeansowa Light Blue Denim",
+          "price": 176,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03oijd-001": {
+          "name": "Marciano By Guess Bluzka Black",
+          "price": 218,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03heu3-001": {
+          "name": "Marciano By Guess Bluzka Black",
+          "price": 218,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03oowd-001": {
+          "name": "Guess Sukienka Letnia Purple",
+          "price": 195,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03gyvv-001": {
+          "name": "Guess Sukienka Letnia Purple",
+          "price": 172,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03idqq-001": {
+          "name": "Guess Parka Green",
+          "price": 344,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03gneb-001": {
+          "name": "Guess Parka Green",
+          "price": 257,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03j9yz-001": {
+          "name": "Guess Sukienka Z Dzerseju Black",
+          "price": 137,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir030784-001": {
+          "name": "Guess Sukienka Dzianinowa Black",
+          "price": 152,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03jino-001": {
+          "name": "Marciano By Guess Kardigan Black",
+          "price": 261,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03knyw-001": {
+          "name": "Guess Sweter Blue",
+          "price": 160,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03l874-001": {
+          "name": "Guess Zakiet Light Grey",
+          "price": 250,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03sxoe-001": {
+          "name": "Guess Zakiet Light Grey",
+          "price": 261,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03owg0-001": {
+          "name": "Guess Top Purple",
+          "price": 91,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir034pis-001": {
+          "name": "Guess Spodnica Mini Orange",
+          "price": 103,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03rdo5-001": {
+          "name": "Guess T Shirt Z Nadrukiem White",
+          "price": 45,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir042qgk-001": {
+          "name": "Guess Kamizelka Red",
+          "price": 63,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03m0al-001": {
+          "name": "Guess Sukienka Koszulowa Red",
+          "price": 214,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ecdz-001": {
+          "name": "Guess Bluza Grey",
+          "price": 114,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03r46b-001": {
+          "name": "Marciano By Guess Spodnica Olowkowa Black",
+          "price": 284,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03hjgq-001": {
+          "name": "Guess Spodnica Mini Black",
+          "price": 112,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03axrd-001": {
+          "name": "Marciano By Guess Spodnie Materialowe Black",
+          "price": 355,
+          "size": "38",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03g3uq-001": {
+          "name": "Marciano By Guess Spodnie Materialowe Black",
+          "price": 309,
+          "size": "40",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03gmy4-001": {
+          "name": "Guess Spodnica Mini Blue",
+          "price": 136,
+          "size": "32",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir02ruxf-001": {
+          "name": "Guess Kombinezon Dark Blue",
+          "price": 307,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03x6it-001": {
+          "name": "Guess Top Multi Coloured",
+          "price": 174,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wpcb-001": {
+          "name": "Guess Top Multi Coloured",
+          "price": 165,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03fboh-001": {
+          "name": "Guess Sukienka Koktajlowa Beige",
+          "price": 251,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir033om4-001": {
+          "name": "Guess T Shirt Z Nadrukiem Pink",
+          "price": 148,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03au20-001": {
+          "name": "Guess T Shirt Z Nadrukiem Pink",
+          "price": 113,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir037hy0-001": {
+          "name": "Guess Bluzka Off White",
+          "price": 148,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ou2a-001": {
+          "name": "Guess Spodnica Olowkowa Off White",
+          "price": 144,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zg1d-001": {
+          "name": "Guess Top Grey",
+          "price": 86,
+          "size": "M/L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03jdai-001": {
+          "name": "Guess Sukienka Dzianinowa Beige",
+          "price": 269,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03b0jy-001": {
+          "name": "Guess Top Pink",
+          "price": 62,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040jsy-001": {
+          "name": "Guess Bluzka Z Zapieciem Na Guziki Black",
+          "price": 160,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03hymn-001": {
+          "name": "Guess Sweter Blue",
+          "price": 197,
+          "size": "XXL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03arrs-001": {
+          "name": "Guess Bluzka Black",
+          "price": 72,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ykg8-001": {
+          "name": "Guess Bluza Rozpinana Beige",
+          "price": 201,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03oikk-001": {
+          "name": "Guess Sukienka Letnia Red",
+          "price": 199,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0345kn-001": {
+          "name": "Guess Sweter Beige",
+          "price": 106,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03swi7-001": {
+          "name": "Guess Kurtka Przejsciowa Light Pink",
+          "price": 239,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir037i65-001": {
+          "name": "Guess Sukienka Z Dzerseju Black",
+          "price": 140,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wxox-001": {
+          "name": "Guess Bluzka White",
+          "price": 155,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03kcax-001": {
+          "name": "Guess Sukienka Etui Black",
+          "price": 125,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03cd35-001": {
+          "name": "Guess Sukienka Dzianinowa Khaki",
+          "price": 140,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wfnt-001": {
+          "name": "Guess Krotki Plaszcz Black",
+          "price": 413,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03qdfs-001": {
+          "name": "Guess Spodnica Olowkowa Off White",
+          "price": 195,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03i8gt-001": {
+          "name": "Guess Top Beige",
+          "price": 112,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir038r5m-001": {
+          "name": "Guess Jeansy Bootcut Blue",
+          "price": 310,
+          "size": "34x34",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03u4g1-001": {
+          "name": "Guess Sukienka Dzianinowa Beige",
+          "price": 178,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03x1y3-001": {
+          "name": "Guess Sweter Grey Denim",
+          "price": 142,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03kcqm-001": {
+          "name": "Guess Sweter Grey Denim",
+          "price": 114,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xdfd-001": {
+          "name": "Guess Sweter Grey Denim",
+          "price": 142,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03pwn9-001": {
+          "name": "Guess T Shirt Z Nadrukiem White",
+          "price": 128,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ggal-001": {
+          "name": "Guess Kardigan Brown",
+          "price": 224,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03yjlz-001": {
+          "name": "Guess Sweter Light Pink",
+          "price": 128,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03s9im-001": {
+          "name": "Guess Kamizelka Pink",
+          "price": 148,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03n079-001": {
+          "name": "Guess Kurtka Przejsciowa Beige",
+          "price": 220,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03qqfx-001": {
+          "name": "Guess Sukienka Jeansowa Blue",
+          "price": 298,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03w1rk-001": {
+          "name": "Guess Sukienka Jeansowa Blue",
+          "price": 298,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ylfr-001": {
+          "name": "Guess Top White",
+          "price": 137,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03dtrr-001": {
+          "name": "Guess Sukienka Dzianinowa Grey",
+          "price": 115,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03nuo6-001": {
+          "name": "Guess T Shirt Z Nadrukiem Multi Coloured",
+          "price": 140,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03r8sg-001": {
+          "name": "Guess Bluzka Pink",
+          "price": 165,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xanl-001": {
+          "name": "Guess Sweter Green",
+          "price": 128,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03v3qy-001": {
+          "name": "Guess Sukienka Typu Shift Brown",
+          "price": 201,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ghm0-001": {
+          "name": "Guess Sukienka Etui Brown",
+          "price": 215,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03rvlx-001": {
+          "name": "Guess Sukienka Etui Brown",
+          "price": 201,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xkk3-001": {
+          "name": "Guess Spodnica Jeansowa Blue",
+          "price": 183,
+          "size": "34",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03kgqq-001": {
+          "name": "Marciano By Guess T Shirt Z Nadrukiem Black",
+          "price": 167,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03q5mq-001": {
+          "name": "Guess Top Black",
+          "price": 128,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03td3d-001": {
+          "name": "Guess Kamizelka Red",
+          "price": 160,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03hjdt-001": {
+          "name": "Guess Sweter Taupe",
+          "price": 120,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03dehf-001": {
+          "name": "Marciano By Guess Sweter Light Pink",
+          "price": 235,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ocia-001": {
+          "name": "Guess T Shirt Z Nadrukiem Green",
+          "price": 192,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03u8im-001": {
+          "name": "Guess Kurtka Na Lato Blue",
+          "price": 247,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040g0o-001": {
+          "name": "Guess T Shirt Z Nadrukiem Pink",
+          "price": 192,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03aqhc-001": {
+          "name": "Marciano By Guess Bluzka Green",
+          "price": 250,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xqi2-001": {
+          "name": "Guess Sukienka Dzianinowa White",
+          "price": 215,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03q5ot-001": {
+          "name": "Guess Sukienka Z Dzerseju Dark Green",
+          "price": 178,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03w72r-001": {
+          "name": "Guess Kardigan Pink",
+          "price": 183,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03q5pr-001": {
+          "name": "Guess Sukienka Dzianinowa Light Blue",
+          "price": 270,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0348sm-001": {
+          "name": "Guess Sweter Blue",
+          "price": 164,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03pwnc-001": {
+          "name": "Guess Kamizelka White",
+          "price": 146,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ranq-001": {
+          "name": "Guess Kamizelka White",
+          "price": 146,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03h8q8-001": {
+          "name": "Guess Spodnica Jeansowa Beige",
+          "price": 169,
+          "size": "31",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ceh1-001": {
+          "name": "Guess Sweter Blue",
+          "price": 160,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03kdg5-001": {
+          "name": "Guess Top Black",
+          "price": 128,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03qqsx-001": {
+          "name": "Guess Bluzka Blue",
+          "price": 125,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir039r1p-001": {
+          "name": "Guess Sukienka Jeansowa Blue Denim",
+          "price": 202,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03p13h-001": {
+          "name": "Guess Kurtka Jeansowa Blue",
+          "price": 201,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03w741-001": {
+          "name": "Guess Kardigan Green",
+          "price": 197,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03rap4-001": {
+          "name": "Guess Spodnica Mini White",
+          "price": 119,
+          "size": "XL",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ycas-001": {
+          "name": "Guess Bluzka Z Zapieciem Na Guziki Multi Coloured",
+          "price": 192,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        }
+      }
+    },
+    "https://www.zalando.pl/kobiety-obuwie-pre-owned/converse__rozmiar-37/?order=activation_date": {
+      "label": "Converse (pre-owned, rozmiar 37)",
+      "kind": "preowned",
+      "seededAt": "2026-12-15T11:32:00.296Z",
+      "items": {
+        "zir04674u-001": {
+          "name": "Converse Sneakersy Wysokie Grey",
+          "price": 142,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wn8v-001": {
+          "name": "Converse Sneakersy Niskie Black",
+          "price": 142,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03z6v9-001": {
+          "name": "Converse Sneakersy Wysokie Off White",
+          "price": 174,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xzgv-001": {
+          "name": "Converse Sneakersy Niskie Black",
+          "price": 169,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03xvaz-001": {
+          "name": "Converse Sneakersy Niskie White",
+          "price": 160,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir046btq-001": {
+          "name": "Converse Sneakersy Wysokie Orange",
+          "price": 178,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03udod-001": {
+          "name": "Converse Sneakersy Niskie Light Pink",
+          "price": 128,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ys26-001": {
+          "name": "Converse Sneakersy Wysokie Off White",
+          "price": 243,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03viy7-001": {
+          "name": "Converse Sneakersy Wysokie Grey",
+          "price": 174,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zabg-001": {
+          "name": "Converse Sneakersy Wysokie Black",
+          "price": 151,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045mb1-001": {
+          "name": "Converse Sneakersy Wysokie Beige",
+          "price": 201,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zlsx-001": {
+          "name": "Converse Sneakersy Wysokie Black",
+          "price": 234,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wj5p-001": {
+          "name": "Converse Sneakersy Wysokie Bordeaux",
+          "price": 243,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ob5v-001": {
+          "name": "Converse Sneakersy Wysokie Black",
+          "price": 321,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03u4im-001": {
+          "name": "Converse Sneakersy Wysokie Pink",
+          "price": 224,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir043kio-001": {
+          "name": "Converse Sneakersy Niskie Black",
+          "price": 142,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03reai-001": {
+          "name": "Converse Sneakersy Wysokie White",
+          "price": 151,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03wkqz-001": {
+          "name": "Converse Czolenka Na Platformie Brown",
+          "price": 229,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ybaj-001": {
+          "name": "Converse Sneakersy Wysokie Light Pink",
+          "price": 169,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03jsu3-001": {
+          "name": "Converse Sneakersy Wysokie Black",
+          "price": 144,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ykn9-001": {
+          "name": "Converse Sneakersy Wysokie Black",
+          "price": 183,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03zcvl-001": {
+          "name": "Converse Sneakersy Wysokie Red",
+          "price": 174,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03ji3f-001": {
+          "name": "Converse Sneakersy Wysokie Grey",
+          "price": 143,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03owvx-001": {
+          "name": "Converse Sneakersy Wysokie Beige",
+          "price": 161,
+          "size": "37",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        }
+      }
+    },
+    "https://www.zalando.pl/kobiety-odziez-pre-owned/ivy-park/?order=activation_date": {
+      "label": "Ivy Park (pre-owned)",
+      "kind": "preowned",
+      "seededAt": "2026-12-15T11:32:06.537Z",
+      "items": {
+        "zir044b1g-001": {
+          "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
+          "price": 73,
+          "size": "M",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir045fvs-001": {
+          "name": "Ivy Park Spodnie Dresowe Mottled Grey",
+          "price": 63,
+          "size": "S",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir0436vp-001": {
+          "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
+          "price": 73,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040851-001": {
+          "name": "Ivy Park Bluza Olive",
+          "price": 128,
+          "size": "L",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03phkd-001": {
+          "name": "Ivy Park Bluza Black",
+          "price": 82,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03hteg-001": {
+          "name": "Ivy Park Koszulka Sportowa Dark Blue",
+          "price": 54,
+          "size": "XXS/XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir040qmp-001": {
+          "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
+          "price": 73,
+          "size": "S",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03uqhj-001": {
+          "name": "Ivy Park T Shirt Z Nadrukiem Silver Coloured",
+          "price": 100,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03qph2-001": {
+          "name": "Ivy Park Bluza Mottled Grey",
+          "price": 70,
+          "size": "XXS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03z1w4-001": {
+          "name": "Ivy Park Bluza Mottled Grey",
+          "price": 68,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03q8l1-001": {
+          "name": "Ivy Park Szorty Coral",
+          "price": 68,
+          "size": "S",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir039le8-001": {
+          "name": "Ivy Park Top Multi Coloured",
+          "price": 66,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir037bjs-001": {
+          "name": "Ivy Park Koszulka Sportowa Dark Blue",
+          "price": 97,
+          "size": "XXS/XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03u4d1-001": {
+          "name": "Ivy Park Bluza Mottled Light Grey",
+          "price": 77,
+          "size": "S",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        },
+        "zir03omrp-001": {
+          "name": "Ivy Park Bluza Mottled Light Grey",
+          "price": 68,
+          "size": "XS",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-15"
+        }
+      }
+    }
+  }
 }
