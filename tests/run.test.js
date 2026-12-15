@@ -227,6 +227,30 @@ test('paginacja: druga strona identyczna z pierwszą przerywa pętlę', async ()
   }
 });
 
+test('paginacja: zwiększenie "pages" w już zasianym wpisie nie wysyła alertów o produktach z nowych stron', async () => {
+  const paths = await setup([{ label: 'JC', url: PREOWNED_URL, kind: 'preowned' }]);
+  try {
+    await run(opts(paths, listingHtml([PREOWNED.a])));
+    assert.equal((await readState(paths.statePath)).watches[KEY].pages, undefined);
+
+    await writeFile(paths.watchlistPath, JSON.stringify({ watches: [{ label: 'JC', url: PREOWNED_URL, kind: 'preowned', pages: 2 }] }));
+    const o = opts(paths, [listingHtml([PREOWNED.a]), listingHtml([PREOWNED.b, PREOWNED.c])]);
+    const summary = await run(o);
+    assert.equal(o._discord.calls.length, 0, 'brak alertów przy rozszerzeniu zakresu');
+    assert.equal(summary[0].seeded, true);
+    const st = (await readState(paths.statePath)).watches[KEY];
+    assert.equal(st.pages, 2);
+    assert.equal(Object.keys(st.items).length, 3);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('config: "pages" do 20, powyżej błąd', async () => {
+  assert.equal(normalizeWatch({ url: PREOWNED_URL, pages: 20 }, 0).pages, 20);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, pages: 21 }, 0), /od 1 do 20/);
+});
+
 test('brak webhooka w normalnym runie to błąd; nieprawidłowy webhook też', async () => {
   const paths = await setup();
   try {

@@ -40,6 +40,7 @@ async function scrapeWatch(watch, ctx) {
   const all = new Map();
   const pageStats = [];
   let excluded = 0;
+  let pagesFetched = 0;
 
   for (let page = 1; page <= watch.pages; page++) {
     if (page > 1) await ctx.sleep(ctx.delayMs());
@@ -85,9 +86,10 @@ async function scrapeWatch(watch, ctx) {
       ctx.log.warn(`  ⚠ Strona ${page} nie zawiera nowych produktów (parametr ?p= może nie działać) — przerywam paginację`);
       break;
     }
+    pagesFetched = page;
   }
 
-  return { ok: true, items: [...all.values()], excluded, pageStats };
+  return { ok: true, items: [...all.values()], excluded, pagesFetched, pageStats };
 }
 
 function describeAlert(alert) {
@@ -201,11 +203,14 @@ export async function run(options = {}) {
     }
 
     // ── Sukces: diff ze stanem ────────────────────────────────────────────────
-    const { next, alerts, seeding, gap } = diffWatch(prev, watch, result.items, now, { hiddenItems: result.excluded });
+    const { next, alerts, seeding, widened, gap } = diffWatch(prev, watch, result.items, now, {
+      hiddenItems: result.excluded,
+      pagesFetched: result.pagesFetched,
+    });
     log.log(
       `  ✓ Znaleziono produktów: ${result.items.length}`
       + `${result.excluded ? ` (pominięto przez "exclude": ${result.excluded})` : ''}`
-      + `${seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`,
+      + `${widened ? ` (zakres rozszerzony do ${result.pagesFetched} stron — zasiewam nowe pozycje, bez alertów)` : seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`,
     );
 
     let delivered = alerts;
@@ -232,7 +237,7 @@ export async function run(options = {}) {
       if (!o.dryRun) {
         await sendNotice(
           webhookUrl,
-          `⚠️ **${watch.label}** — ${warning}. Uruchamiaj częściej albo ustaw w tym wpisie \`"pages": 2\`.`,
+          `⚠️ **${watch.label}** — ${warning}. Uruchamiaj częściej albo zwiększ w tym wpisie \`"pages"\`.`,
           discordOpts,
         );
       }

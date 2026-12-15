@@ -122,3 +122,56 @@ test('luka: produkty odrzucone przez exclude liczą się do wielkości strony', 
   assert.equal(diffWatch(first, watch, ten, days(1)).gap, false, '10 produktów to nie pełna strona');
   assert.equal(diffWatch(first, watch, ten, days(1), { hiddenItems: 12 }).gap, true, '10 + 12 odfiltrowanych to pełna strona');
 });
+
+const many = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => item(`p${String(from + i).padStart(8, '0')}-001`, 100));
+
+test('zwiększenie "pages" zasiewa nowe strony po cichu, bez alertów "new"', () => {
+  const w1 = { ...watch, pages: 1 };
+  const w3 = { ...watch, pages: 3 };
+  const first = diffWatch(undefined, w1, many(1, 24), T0, { pagesFetched: 1 });
+  assert.equal(first.next.pages, undefined, 'pages=1 nie trafia do stanu');
+
+  // ten sam wpis, ale teraz 3 strony (72 produkty): 48 "nowych" to tylko głębsza lista
+  const widened = diffWatch(first.next, w3, many(1, 72), days(1), { pagesFetched: 3 });
+  assert.equal(widened.widened, true);
+  assert.equal(widened.seeding, true);
+  assert.equal(widened.alerts.length, 0);
+  assert.equal(widened.gap, false);
+  assert.equal(widened.next.pages, 3);
+  assert.equal(Object.keys(widened.next.items).length, 72);
+
+  // kolejny run: normalny, nowość na górze daje alert
+  const later = diffWatch(widened.next, w3, [...many(100, 100), ...many(1, 71)], days(2), { pagesFetched: 3 });
+  assert.equal(later.widened, false);
+  assert.equal(later.alerts.length, 1);
+  assert.equal(later.alerts[0].item.id, 'p00000100-001');
+});
+
+test('chwilowo płytsze pobranie (błąd strony 3) nie cofa zakresu ani nie robi fałszywych alertów', () => {
+  const w3 = { ...watch, pages: 3 };
+  const seeded = diffWatch(undefined, w3, many(1, 72), T0, { pagesFetched: 3 }).next;
+  assert.equal(seeded.pages, 3);
+
+  const partial = diffWatch(seeded, w3, many(1, 48), days(1), { pagesFetched: 2 });
+  assert.equal(partial.widened, false);
+  assert.equal(partial.alerts.length, 0);
+  assert.equal(partial.next.pages, 3, 'zakres zostaje');
+
+  // strona 3 wraca: produkty znane ze stanu, więc zero alertów
+  const full = diffWatch(partial.next, w3, many(1, 72), days(2), { pagesFetched: 3 });
+  assert.equal(full.alerts.length, 0);
+});
+
+test('zmniejszenie "pages" w watchliście zmniejsza zakres, a ponowne zwiększenie znów zasiewa po cichu', () => {
+  const seeded = diffWatch(undefined, { ...watch, pages: 3 }, many(1, 72), T0, { pagesFetched: 3 }).next;
+  const shrunk = diffWatch(seeded, { ...watch, pages: 1 }, many(1, 24), days(1), { pagesFetched: 1 });
+  assert.equal(shrunk.next.pages, undefined);
+  const grown = diffWatch(shrunk.next, { ...watch, pages: 3 }, many(1, 72), days(2), { pagesFetched: 3 });
+  assert.equal(grown.widened, true);
+  assert.equal(grown.alerts.length, 0);
+});
+
+test('markFailure zachowuje zakres "pages"', () => {
+  const seeded = diffWatch(undefined, { ...watch, pages: 4 }, many(1, 96), T0, { pagesFetched: 4 }).next;
+  assert.equal(markFailure(seeded, { ...watch, pages: 4 }, days(1)).pages, 4);
+});

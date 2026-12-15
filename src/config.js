@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 
 export const KINDS = ['catalog', 'preowned'];
 export const ALERT_TYPES = ['new', 'price_drop'];
-export const MAX_PAGES = 5;
+export const MAX_PAGES = 20;
 export const SORT_NEWEST = 'activation_date'; // Zalando: ?order=activation_date = sortuj od najnowszych
 
 const ZALANDO_HOST = /(^|\.)zalando\.[a-z]{2,3}(\.[a-z]{2})?$/i;

@@ -38,12 +38,12 @@ Uruchamiany **tylko na żądanie** (`workflow_dispatch`), np. z cron-job.org.
 | `label` | nazwa w alercie |
 | `kind` | `preowned` albo `catalog` (domyślnie `catalog`) |
 | `alerts` | `["new", "price_drop"]` (domyślnie oba) |
-| `pages` | ile stron pobrać, 1–5 (domyślnie 1; strona 2+ to `?p=2` — to założenie, sprawdź w trybie debug) |
+| `pages` | ile stron pobrać, 1–20 (domyślnie 1; strona 2+ to `?p=2` — to założenie, sprawdź w trybie debug). Każda strona to osobne zapytanie z przerwą 2–5 s, więc 20 stron to ok. 1,5–2 min na jeden wpis |
 | `match` | opcjonalnie: produkt trafia na listę tylko, jeśli jego URL zawiera ten tekst |
 | `exclude` | opcjonalnie: lista fragmentów nazwy; produkty, których nazwa (z adresu produktu, np. „Guess Torebka Black”) zawiera któryś z nich, są pomijane. Wielkość liter i polskie znaki nie mają znaczenia. Przydatne przy filtrze „Jeden rozmiar”, który łapie też torebki i inne akcesoria, np. `["torebk", "torb", "plecak"]` |
 | `autoSort` | `false` wyłącza automatyczne sortowanie (patrz niżej); domyślnie `true` |
 
-**Sortowanie:** pobierana jest tylko pierwsza strona, więc lista musi być posortowana od najnowszych. Do każdego adresu z watchlisty skrypt sam dopisuje `order=activation_date` (Sortuj → Nowości), więc w `watchlist.json` wklejasz zwykły link. Jeśli adres ma już własny parametr `order`, zostaje bez zmian. Gdyby Zalando nie przyjęło tego parametru na jakiejś stronie, ustaw w tym wpisie `"autoSort": false`. W logu każdego runu widać adres po tej zmianie.
+**Sortowanie:** domyślnie pobierana jest tylko pierwsza strona, więc lista musi być posortowana od najnowszych. Do każdego adresu z watchlisty skrypt sam dopisuje `order=activation_date` (Sortuj → Nowości), więc w `watchlist.json` wklejasz zwykły link. Jeśli adres ma już własny parametr `order`, zostaje bez zmian. Gdyby Zalando nie przyjęło tego parametru na jakiejś stronie, ustaw w tym wpisie `"autoSort": false`. W logu każdego runu widać adres po tej zmianie.
 
 ## Jak to działa
 
@@ -51,7 +51,9 @@ Uruchamiany **tylko na żądanie** (`workflow_dispatch`), np. z cron-job.org.
 - Produkt, który zniknął z listy (np. sprzedany), zostaje w stanie jako ślad na 90 dni. Dzięki temu jego powrót na listę nie jest fałszywym „nowym”.
 - **Blokada ze strony Zalando nie kasuje stanu** i nie wywołuje alertów. Wpis jest pomijany. Jeśli problem trwa ponad 6 godzin, dostaniesz jedno ostrzeżenie na Discordzie, a po naprawie informację o powrocie.
 - Jeśli wysyłka na Discord się nie uda, alert nie jest uznany za dostarczony i zostanie ponowiony przy następnym runie.
-- Jedna strona Zalando to **24 produkty**, więc każdy wpis (przy `pages: 1`) widzi 24 najnowsze pozycje, nawet jeśli lista ma tysiące. Jeśli w danym wpisie wszystkie 24 produkty okażą się nowe, na Discordzie pojawi się ostrzeżenie, że część nowości mogła się nie zmieścić. Wtedy uruchamiaj run częściej albo ustaw w tym wpisie `"pages": 2`.
+- Jedna strona Zalando to **24 produkty**, więc każdy wpis (przy `pages: 1`) widzi 24 najnowsze pozycje, nawet jeśli lista ma tysiące. Jeśli w danym wpisie wszystkie 24 produkty okażą się nowe, na Discordzie pojawi się ostrzeżenie, że część nowości mogła się nie zmieścić. Wtedy uruchamiaj run częściej albo zwiększ w tym wpisie `"pages"`.
+- **Obniżki cen działają tylko dla produktów widocznych w danym runie**, czyli z pobranych stron. Produkt, który spadł poza zakres `pages`, nie jest już sprawdzany, a przy liście z tysiącami pozycji (np. Guess) tym bardziej. Im większe `pages`, tym więcej produktów ma pilnowaną cenę, ale tym więcej zapytań do Zalando i większe ryzyko blokady. Jeśli któraś z dalszych stron się nie pobierze, bot używa tego, co zdążył pobrać.
+- **Zwiększenie `pages` w już zasianym wpisie** nie zasypie Discorda: pierwszy run z szerszym zakresem tylko zasiewa produkty z nowych stron (w `state.json` pojawia się pole `pages`), a alerty o nowościach i obniżkach wracają od następnego runu. W tym jednym runie nie przyjdą więc też alerty o produktach z pierwszej strony.
 - Nazwa produktu w alercie pochodzi z adresu produktu (np. „Jeffrey Campbell Pre-owned Botki”), a opis ze zdjęcia jest pokazany pod nią.
 - `state.json` zmienia się tylko, gdy coś się zmieni (data „ostatnio widziany” ma dokładność do dnia), więc nie ma commitów przy każdym runie.
 

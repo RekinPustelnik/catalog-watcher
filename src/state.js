@@ -70,12 +70,20 @@ const dayOf = (date) => date.toISOString().slice(0, 10);
  * @param {{ label: string, kind: string, alerts: string[] }} watch
  * @param {Array<{ id: string, name: string, url: string|null, price: number|null, size: string|null, image: string|null }>} items
  * @param {Date} now
- * @returns {{ next: object, alerts: object[], seeding: boolean }}
+ * @param {{ hiddenItems?: number, pagesFetched?: number }} [opts]
+ *   pagesFetched — ile stron listy faktycznie dało produkty w tym runie (domyślnie watch.pages albo 1)
+ * @returns {{ next: object, alerts: object[], seeding: boolean, widened: boolean, gap: boolean }}
  */
-export function diffWatch(prev, watch, items, now, { hiddenItems = 0 } = {}) {
+export function diffWatch(prev, watch, items, now, { hiddenItems = 0, pagesFetched } = {}) {
   const day = dayOf(now);
   const cutoff = dayOf(new Date(now.getTime() - RETAIN_DAYS * 86_400_000));
-  const seeding = !prev?.seededAt;
+  const wanted = watch.pages ?? 1;
+  const fetched = pagesFetched ?? wanted;
+  // `pages` w stanie = do której strony produkty są już śledzone. Gdy run obejmuje głębszą listę niż dotąd
+  // (ktoś zwiększył "pages"), produkty z nowych stron zasiewamy po cichu, bez alertów "nowy".
+  const covered = prev?.pages ?? 1;
+  const widened = Boolean(prev?.seededAt) && fetched > covered;
+  const seeding = !prev?.seededAt || widened;
 
   // Kopia poprzednich produktów (ze śladami), bez tych starszych niż RETAIN_DAYS.
   const nextItems = {};
@@ -120,17 +128,20 @@ export function diffWatch(prev, watch, items, now, { hiddenItems = 0 } = {}) {
 
   alerts.sort((a, b) => (a.type === b.type ? 0 : a.type === 'new' ? -1 : 1));
 
+  // Zakres rośnie tylko po udanym pobraniu głębszej listy; zmniejszenie "pages" w watchliście go obcina.
+  const pages = fetched > covered ? fetched : Math.min(covered, wanted);
   const next = {
     label: watch.label,
     kind: watch.kind,
     seededAt: prev?.seededAt ?? now.toISOString(),
+    ...(pages > 1 ? { pages } : {}),
     items: nextItems,
   };
 
   // hiddenItems = produkty odrzucone przez "exclude": liczą się do wielkości strony.
   const gap = !seeding && items.length + hiddenItems >= GAP_MIN_ITEMS && knownOnPage === 0;
 
-  return { next, alerts, seeding, gap };
+  return { next, alerts, seeding, widened, gap };
 }
 
 /**
@@ -158,6 +169,7 @@ export function markFailure(prev, watch, now) {
     label: watch.label,
     kind: watch.kind,
     seededAt: prev?.seededAt ?? null,
+    ...(prev?.pages > 1 ? { pages: prev.pages } : {}),
     items: prev?.items ?? {},
     failingSince: prev?.failingSince ?? now.toISOString(),
     ...(prev?.failureNotified ? { failureNotified: true } : {}),
