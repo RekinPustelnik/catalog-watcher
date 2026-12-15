@@ -1,0 +1,66 @@
+name: 🔎 Diagnostyka listingu
+
+# Ręczna diagnostyka: pobiera strony 1–2 wybranego wpisu z watchlisty i zapisuje zwięzły raport
+# o strukturze HTML (bez samego HTML-a) na gałęzi `probe-report`. Nie rusza stanu ani Discorda.
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: 'Fragment etykiety wpisu z watchlisty albo pełny adres https://…'
+        required: false
+        default: 'Guess'
+        type: string
+      known_count:
+        description: 'Liczba produktów, którą widzisz na stronie (np. 1324) — raport pokaże, gdzie ta liczba występuje w HTML'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-watcher-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repozytorium
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instaluj zależności
+        run: npm ci
+
+      - name: Diagnostyka listingu
+        env:
+          PROBE_QUERY: ${{ inputs.query }}
+          PROBE_KNOWN_COUNT: ${{ inputs.known_count }}
+        run: node scripts/probe-listing.js "$PROBE_QUERY" "$RUNNER_TEMP/listing-report.txt"
+
+      - name: Zapisz raport na gałęzi probe-report
+        if: ${{ always() }}
+        run: |
+          if [ ! -f "$RUNNER_TEMP/listing-report.txt" ]; then
+            echo "Brak raportu."
+            exit 0
+          fi
+          git config user.name "catalog-watcher[bot]"
+          git config user.email "catalog-watcher@users.noreply.github.com"
+          git checkout --orphan probe-report
+          git reset -q
+          cp "$RUNNER_TEMP/listing-report.txt" probe-report.txt
+          git add probe-report.txt
+          git commit -q -m "probe: raport listingu"
+          git push --force origin probe-report
