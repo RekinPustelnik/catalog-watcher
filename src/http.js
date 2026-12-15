@@ -114,6 +114,11 @@ function getHttpClient(profile) {
   return client;
 }
 
+/** Klient HTTP (impit z cookie jar) dla narzędzi diagnostycznych, które potrzebują własnych zapytań. */
+export function getClient(profile = 'chrome') {
+  return getHttpClient(profile);
+}
+
 function buildRequestHeaders(url) {
   const origin = new URL(url).origin;
   return {

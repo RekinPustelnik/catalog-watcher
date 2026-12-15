@@ -17,8 +17,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as cheerio from 'cheerio';
 
 import { loadWatchlist, pageUrl } from '../src/config.js';
-import { fetchHtml } from '../src/http.js';
-import { parseListing, matchProductId } from '../src/parser.js';
+import { fetchHtml, getClient } from '../src/http.js';
+import { parseListing, matchProductId, parseHydrationObjects } from '../src/parser.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -134,9 +134,66 @@ export function analyzeListingPage(html, url, { knownCount = null } = {}) {
   return { lines, hrefIds };
 }
 
-export async function buildReport({ url, fetch = fetchHtml, delayMs = 3000, knownCount = null }) {
+/** Zarys zapytań GraphQL z hydratacji i próba powtórzenia ich zapytaniem POST (czy da się dociągnąć dane produktów). */
+async function graphqlSection(html, pageUrl1, { replay = true, post = null } = {}) {
+  const $ = cheerio.load(html);
+  const { objects } = parseHydrationObjects($);
+  const out = ['', '---------- GraphQL z hydratacji ----------'];
+  const entries = [];
+  for (const [oi, obj] of objects.entries()) {
+    const cache = obj?.cache ?? obj?.graphqlCache;
+    if (!cache || typeof cache !== 'object') continue;
+    for (const [rawKey, value] of Object.entries(cache)) {
+      let key = null;
+      try { key = JSON.parse(rawKey); } catch { /* klucz nie jest JSON-em */ }
+      const json = JSON.stringify(value ?? null);
+      entries.push({ oi, rawKey, key, products: (json.match(/"__typename":"Product"/g) ?? []).length, named: (json.match(/"__typename":"Product"[^}]*"name":/g) ?? []).length, size: json.length, valueKeys: value && typeof value === 'object' ? Object.keys(value).slice(0, 6) : [] });
+    }
+  }
+  out.push(`wpisów cache: ${entries.length} (obiektów hydratacji: ${objects.length})`);
+  for (const e of entries) {
+    out.push(`• obj${e.oi} id=${String(e.key?.id ?? '?').slice(0, 12)} produkty=${e.products} zNazwą=${e.named} rozmiar=${e.size} klucze=[${e.valueKeys.join(',')}]`);
+    out.push(`    variables: ${clip(JSON.stringify(e.key?.variables ?? e.rawKey), 520)}`);
+  }
+
+  if (!replay) return out;
+  const origin = new URL(pageUrl1).origin;
+  const candidates = entries.filter((e) => e.key?.id && e.products > 0).sort((a, b) => b.products - a.products).slice(0, 2);
+  out.push('', `próba powtórzenia zapytań (${candidates.length}):`);
+  for (const e of candidates) {
+    for (const endpoint of [`${origin}/api/graphql/`]) {
+      try {
+        const res = await post(endpoint, e.rawKey, pageUrl1);
+        const text = await res.text();
+        out.push(`• POST ${endpoint} id=${e.key.id.slice(0, 12)} → HTTP ${res.status}, ${text.length} znaków, produktów w odpowiedzi: ${(text.match(/"__typename":"Product"/g) ?? []).length}`);
+        out.push(`    ${clip(text, 420)}`);
+      } catch (err) {
+        out.push(`• POST ${endpoint} id=${e.key.id.slice(0, 12)} → błąd: ${err.message}`);
+      }
+    }
+  }
+  return out;
+}
+
+function defaultPost(endpoint, body, referer) {
+  const origin = new URL(endpoint).origin;
+  return getClient('chrome').fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      'Accept-Language': 'pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7',
+      Origin: origin,
+      Referer: referer,
+    },
+    body,
+  });
+}
+
+export async function buildReport({ url, fetch = fetchHtml, delayMs = 3000, knownCount = null, replay = true, post = defaultPost }) {
   const out = [`RAPORT LISTINGU ${new Date().toISOString()}`, `adres: ${url}`];
   const pages = [];
+  let firstHtml = null;
   for (const page of [1, 2]) {
     if (page > 1) await sleep(delayMs);
     const pUrl = pageUrl(url, page);
@@ -149,7 +206,9 @@ export async function buildReport({ url, fetch = fetchHtml, delayMs = 3000, know
     const { lines, hrefIds } = analyzeListingPage(res.html, pUrl, { knownCount });
     out.push(...lines);
     pages.push(hrefIds);
+    if (page === 1) firstHtml = res.html;
   }
+  if (firstHtml) out.push(...await graphqlSection(firstHtml, pageUrl(url, 1), { replay, post }));
   if (pages.length === 2) {
     const overlap = [...pages[1]].filter((id) => pages[0].has(id)).length;
     out.push('', `wspólne ID stron 1 i 2 (linki): ${overlap} z ${pages[1].size}`);

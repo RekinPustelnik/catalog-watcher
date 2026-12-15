@@ -231,7 +231,7 @@ function parseDomTiles($, baseUrl) {
 
 // ── Strategia 2: blob hydratacji ─────────────────────────────────────────────
 
-function parseHydrationObjects($) {
+export function parseHydrationObjects($) {
   const objects = [];
   let markers = 0;
 
