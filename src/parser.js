@@ -229,6 +229,27 @@ function parseDomTiles($, baseUrl) {
   return tiles;
 }
 
+// ── ID wszystkich produktów strony (także tych bez szczegółów) ───────────────
+//
+// Zalando renderuje w HTML pełne dane (nazwa, cena, link) tylko dla pierwszych ~24 produktów strony,
+// a reszty (do 84) doładowuje przeglądarka po przewinięciu. W HTML jest jednak lista ID całej strony:
+// {"node":{"__typename":"Product","id":"ern:product::ZIR0472RN-001",...}}.
+
+const CONNECTION_ID_RE = /"node":\{"__typename":"Product","id":"ern:product::([A-Za-z0-9]{9}-[A-Za-z0-9]{3})"/g;
+
+function connectionIds(html) {
+  const ids = [];
+  const seen = new Set();
+  for (const m of html.matchAll(CONNECTION_ID_RE)) {
+    const id = m[1].toLowerCase();
+    if (!seen.has(id)) {
+      seen.add(id);
+      ids.push(id);
+    }
+  }
+  return ids;
+}
+
 // ── Strategia 2: blob hydratacji ─────────────────────────────────────────────
 
 export function parseHydrationObjects($) {
@@ -407,6 +428,11 @@ export function parseListing(html, baseUrl, options = {}) {
 
   const found = items.length; // ile produktów było na stronie przed filtrami
 
+  // Produkty z listy strony, dla których HTML nie ma szczegółów (doładowuje je dopiero przeglądarka).
+  const detailed = new Set(items.map((it) => it.id));
+  const listedIds = connectionIds(html);
+  const undetailedIds = listedIds.filter((id) => !detailed.has(id));
+
   if (options.match) {
     const needle = options.match.toLowerCase();
     items = items.filter((it) => (it.url ?? '').toLowerCase().includes(needle));
@@ -428,9 +454,11 @@ export function parseListing(html, baseUrl, options = {}) {
   return {
     items,
     found,
+    undetailedIds,
     source,
     stats: {
       excluded,
+      listedIds: listedIds.length,
       title: collapse($('title').first().text()),
       htmlLength: html.length,
       domTiles: dom.size,

@@ -175,3 +175,25 @@ test('markFailure zachowuje zakres "pages"', () => {
   const seeded = diffWatch(undefined, { ...watch, pages: 4 }, many(1, 96), T0, { pagesFetched: 4 }).next;
   assert.equal(markFailure(seeded, { ...watch, pages: 4 }, days(1)).pages, 4);
 });
+
+test('produkty z samym ID są znane: późniejsze wejście do widocznej części nie daje alertu "new"', () => {
+  const w = { ...watch, pages: 2 };
+  // pierwszy run: widoczny a, ukryte h1 i h2
+  const first = diffWatch(undefined, w, [item('aaaaaaaaa-001', 100)], T0, { pagesFetched: 2, undetailedIds: ['h1h1h1h1h-001', 'h2h2h2h2h-002'] });
+  assert.equal(first.alerts.length, 0);
+  assert.equal(Object.keys(first.next.items).length, 3);
+  assert.equal(first.next.items['h1h1h1h1h-001'].name, undefined);
+
+  // nowy produkt n na górze przesuwa listę: h1 staje się widoczny (ze szczegółami), h2 nadal ukryty
+  const r = diffWatch(first.next, w, [item('nnnnnnnnn-003', 50), item('aaaaaaaaa-001', 100), item('h1h1h1h1h-001', 70)], days(1), {
+    pagesFetched: 2, undetailedIds: ['h2h2h2h2h-002'],
+  });
+  assert.deepEqual(r.alerts.map((a) => [a.type, a.item.id]), [['new', 'nnnnnnnnn-003']]);
+  assert.equal(r.next.items['h1h1h1h1h-001'].price, 70, 'cena zapisana po raz pierwszy, bez alertu o obniżce');
+  assert.equal(r.next.items['h1h1h1h1h-001'].name, 'Produkt h1h1h1h1h-001');
+  assert.equal(r.next.items['h2h2h2h2h-002'].lastSeen, '2026-12-14');
+
+  // dopiero kolejna zmiana ceny jest obniżką
+  const drop = diffWatch(r.next, w, [item('h1h1h1h1h-001', 60)], days(2), { pagesFetched: 2 });
+  assert.deepEqual(drop.alerts.map((a) => a.type), ['price_drop']);
+});

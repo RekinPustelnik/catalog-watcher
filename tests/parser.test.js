@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseListing, matchProductId, currentPriceFromText } from '../src/parser.js';
-import { tile, listingHtml, PREOWNED } from './helpers.js';
+import { tile, listingHtml, PREOWNED, connectionScript } from './helpers.js';
 
 const BASE = 'https://www.zalando.pl/kobiety-obuwie-pre-owned/jeffrey-campbell/';
 
@@ -146,4 +146,18 @@ test('parseListing: opis zdjęcia nie jest brany pod uwagę przy exclude', () =>
   ]);
   const parsed = parseListing(html, 'https://www.zalando.pl/x/', { exclude: ['torebk'] });
   assert.equal(parsed.items.length, 1, 'sukienka zostaje, mimo że opis zdjęcia wspomina torebkę');
+});
+
+test('parseListing: ID z listy strony bez szczegółów trafiają do undetailedIds', () => {
+  const html = listingHtml([PREOWNED.a, PREOWNED.b], {
+    extraBody: connectionScript(['zir047f7l-001', 'zir047g2m-002', 'zir047x9q-004', 'zir047x9r-005', 'zir047x9q-004']),
+  });
+  const r = parseListing(html, BASE);
+  assert.equal(r.items.length, 2);
+  assert.deepEqual(r.undetailedIds, ['zir047x9q-004', 'zir047x9r-005']);
+  assert.equal(r.stats.listedIds, 4);
+});
+
+test('parseListing: strona bez listy ID ma pusty undetailedIds', () => {
+  assert.deepEqual(parseListing(listingHtml([PREOWNED.a]), BASE).undetailedIds, []);
 });

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { run } from '../src/index.js';
 import { fetchHtml } from '../src/http.js';
 import { loadWatchlist, normalizeWatch } from '../src/config.js';
-import { tile, listingHtml, PREOWNED, silentLog, fakeFetch } from './helpers.js';
+import { tile, listingHtml, PREOWNED, silentLog, fakeFetch, connectionScript } from './helpers.js';
 
 const WEBHOOK = 'https://discord.com/api/webhooks/123/secret-token';
 const PREOWNED_URL = 'https://www.zalando.pl/kobiety-obuwie-pre-owned/jeffrey-campbell/';
@@ -241,6 +241,32 @@ test('paginacja: zwiększenie "pages" w już zasianym wpisie nie wysyła alertó
     const st = (await readState(paths.statePath)).watches[KEY];
     assert.equal(st.pages, 2);
     assert.equal(Object.keys(st.items).length, 3);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('paginacja z ukrytymi produktami: przesunięcie listy nie robi fałszywych alertów, a nowy produkt tak', async () => {
+  const paths = await setup([{ label: 'JC', url: PREOWNED_URL, kind: 'preowned', pages: 2 }]);
+  try {
+    // Strona 1: widoczny a, ukryte h1; strona 2: widoczny b, ukryte h2 (każda strona ma swoją listę ID)
+    const page1 = listingHtml([PREOWNED.a], { extraBody: connectionScript(['zir047f7l-001', 'hhhhhhhh1-001']) });
+    const page2 = listingHtml([PREOWNED.b], { extraBody: connectionScript(['zir047g2m-002', 'hhhhhhhh2-002']) });
+    await run(opts(paths, [page1, page2]));
+    const s1 = (await readState(paths.statePath)).watches[KEY];
+    assert.equal(Object.keys(s1.items).length, 4);
+
+    // Wpada nowy produkt c; lista przesuwa się o 1: h1 jest teraz widoczny na stronie 1, a b ukryty na stronie 2.
+    const hVisible = tile({ slug: 'jeffrey-campbell-pre-owned-szpilki', id: 'hhhhhhhh1-001', name: 'Szpilki', price: '210,00', size: '37' });
+    const page1b = listingHtml([PREOWNED.c, PREOWNED.a, hVisible], { extraBody: connectionScript(['zir047h9k-003', 'zir047f7l-001', 'hhhhhhhh1-001', 'zzzzzzzz9-009']) });
+    const page2b = listingHtml([PREOWNED.b], { extraBody: connectionScript(['zir047g2m-002', 'hhhhhhhh2-002']) });
+    const o = opts(paths, [page1b, page2b]);
+    const summary = await run(o);
+    assert.equal(summary[0].alerts, 1, 'tylko nowy produkt c');
+    assert.match(o._discord.calls[0].embeds[0].title, /Kozaki/);
+    const s2 = (await readState(paths.statePath)).watches[KEY];
+    assert.equal(s2.items['hhhhhhhh1-001'].price, 210);
+    assert.ok(s2.items['zzzzzzzz9-009'], 'nowy ukryty produkt zapisany jako znany');
   } finally {
     await rm(paths.dir, { recursive: true, force: true });
   }

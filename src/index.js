@@ -41,6 +41,7 @@ async function scrapeWatch(watch, ctx) {
   const pageStats = [];
   let excluded = 0;
   let pagesFetched = 0;
+  const listedOnly = new Set(); // ID z listy strony bez szczegółów w HTML
 
   for (let page = 1; page <= watch.pages; page++) {
     if (page > 1) await ctx.sleep(ctx.delayMs());
@@ -75,6 +76,7 @@ async function scrapeWatch(watch, ctx) {
     }
 
     excluded += parsed.stats.excluded;
+    for (const id of parsed.undetailedIds) listedOnly.add(id);
     let added = 0;
     for (const item of parsed.items) {
       if (!all.has(item.id)) {
@@ -89,7 +91,9 @@ async function scrapeWatch(watch, ctx) {
     pagesFetched = page;
   }
 
-  return { ok: true, items: [...all.values()], excluded, pagesFetched, pageStats };
+  // Produkt bez szczegółów na jednej stronie mógł dostać je na innej (lista przesuwa się między pobraniami).
+  const undetailedIds = [...listedOnly].filter((id) => !all.has(id));
+  return { ok: true, items: [...all.values()], undetailedIds, excluded, pagesFetched, pageStats };
 }
 
 function describeAlert(alert) {
@@ -206,9 +210,11 @@ export async function run(options = {}) {
     const { next, alerts, seeding, widened, gap } = diffWatch(prev, watch, result.items, now, {
       hiddenItems: result.excluded,
       pagesFetched: result.pagesFetched,
+      undetailedIds: result.undetailedIds,
     });
     log.log(
       `  ✓ Znaleziono produktów: ${result.items.length}`
+      + `${result.undetailedIds.length ? ` (+${result.undetailedIds.length} z samym ID — szczegóły ładuje dopiero przeglądarka)` : ''}`
       + `${result.excluded ? ` (pominięto przez "exclude": ${result.excluded})` : ''}`
       + `${widened ? ` (zakres rozszerzony do ${result.pagesFetched} stron — zasiewam nowe pozycje, bez alertów)` : seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`,
     );
