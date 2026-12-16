@@ -197,8 +197,10 @@ function pricePaths(text) {
     lines.push(`    ${path} = ${clip(String(value), 90)}`);
   };
   visit(json, '$', 0);
-  const top = Object.keys(json?.data?.product ?? {});
-  return [`    pola produktu: ${top.join(',')}`, ...(lines.length ? lines : ['    (brak pól wyglądających na cenę)'])];
+  const product = json?.data?.product ?? {};
+  const top = Object.keys(product);
+  const extra = ['simples', 'condition', 'brand', 'displayPrice', 'presentation'].map((k) => `    ${k}: ${clip(JSON.stringify(product[k]), k === 'simples' ? 900 : 350)}`);
+  return [`    pola produktu: ${top.join(',')}`, ...extra, ...(lines.length ? lines : ['    (brak pól wyglądających na cenę)'])];
 }
 
 /** Czy zapytanie o kartę produktu działa dla ukrytych ID i czy cena z niego zgadza się z ceną z kafelka. */
