@@ -185,7 +185,7 @@ function firstImage($, container, baseUrl) {
   );
 }
 
-function parseDomTiles($, baseUrl) {
+export function parseDomTiles($, baseUrl) {
   const tiles = new Map();
 
   $('a[href]').each((_, a) => {
@@ -350,7 +350,7 @@ function blobCandidate(o, baseUrl) {
   return { id, name: name.slice(0, 200), url, price: priceFromBlob(o), size, image };
 }
 
-function collectBlobProducts(objects, baseUrl) {
+export function collectBlobProducts(objects, baseUrl) {
   const products = new Map();
   for (const root of objects) {
     for (const node of walk(root)) {

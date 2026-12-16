@@ -18,7 +18,8 @@ import * as cheerio from 'cheerio';
 
 import { loadWatchlist, pageUrl } from '../src/config.js';
 import { fetchHtml, getClient } from '../src/http.js';
-import { parseListing, matchProductId, parseHydrationObjects } from '../src/parser.js';
+import { parseListing, matchProductId, parseHydrationObjects, parseDomTiles, collectBlobProducts } from '../src/parser.js';
+import { findProductCardTemplate, fetchProductCard } from '../src/graphql.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -175,6 +176,46 @@ async function graphqlSection(html, pageUrl1, { replay = true, post = null } = {
   return out;
 }
 
+/** Czy zapytanie o kartę produktu działa dla ukrytych ID i czy cena z niego zgadza się z ceną z kafelka. */
+async function cardSection(html, pageUrl1, { fetchCard = fetchProductCard } = {}) {
+  const out = ['', '---------- Karty produktów przez GraphQL ----------'];
+  const template = findProductCardTemplate(html);
+  if (!template) {
+    out.push('brak szablonu zapytania o kartę produktu w hydratacji');
+    return out;
+  }
+  out.push(`szablon: id=${template.id.slice(0, 12)}…, zmienne: ${clip(JSON.stringify(template.variables), 400)}`);
+
+  // Zgodność cen: kafelek DOM kontra blob z hydratacji (czy porównania cen będą spójne).
+  const $ = cheerio.load(html);
+  const dom = parseDomTiles($, pageUrl1);
+  const blob = collectBlobProducts(parseHydrationObjects($).objects, pageUrl1);
+  let same = 0;
+  const diffs = [];
+  for (const [id, d] of dom) {
+    const b = blob.get(id);
+    if (!b) continue;
+    if (d.price === b.price) same++;
+    else diffs.push(`${id}: DOM=${d.price} blob=${b.price}`);
+  }
+  out.push(`ceny DOM vs blob: zgodne ${same}, różne ${diffs.length}${diffs.length ? ` — ${diffs.slice(0, 6).join('; ')}` : ''}`);
+
+  const parsed = parseListing(html, pageUrl1);
+  const hidden = parsed.undetailedIds.slice(0, 3);
+  const visible = [...dom.keys()].slice(0, 1);
+  for (const [label, ids] of [['ukryty', hidden], ['widoczny', visible]]) {
+    for (const id of ids) {
+      const res = await fetchCard({ template, productId: id, baseUrl: pageUrl1, referer: pageUrl1 });
+      const domPrice = dom.get(id)?.price;
+      out.push(`• ${label} ${id}: ${res.ok ? 'OK' : `BŁĄD ${res.error}`}${res.status ? ` (HTTP ${res.status}` + `, ${res.text?.length ?? 0} znaków)` : ''}`);
+      if (res.ok) out.push(`    sparsowane: ${JSON.stringify({ ...res.item, image: res.item.image ? '…' : null })}${label === 'widoczny' ? ` | cena z kafelka: ${domPrice}` : ''}`);
+      out.push(`    surowa odpowiedź: ${clip(res.text ?? '', label === 'ukryty' && id === hidden[0] ? 1800 : 300)}`);
+      await sleep(600);
+    }
+  }
+  return out;
+}
+
 function defaultPost(endpoint, body, referer) {
   const origin = new URL(endpoint).origin;
   return getClient('chrome').fetch(endpoint, {
@@ -208,7 +249,8 @@ export async function buildReport({ url, fetch = fetchHtml, delayMs = 3000, know
     pages.push(hrefIds);
     if (page === 1) firstHtml = res.html;
   }
-  if (firstHtml) out.push(...await graphqlSection(firstHtml, pageUrl(url, 1), { replay, post }));
+  if (firstHtml) out.push(...await graphqlSection(firstHtml, pageUrl(url, 1), { replay: false, post }));
+  if (firstHtml && replay) out.push(...await cardSection(firstHtml, pageUrl(url, 1)));
   if (pages.length === 2) {
     const overlap = [...pages[1]].filter((id) => pages[0].has(id)).length;
     out.push('', `wspólne ID stron 1 i 2 (linki): ${overlap} z ${pages[1].size}`);
