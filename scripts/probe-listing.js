@@ -176,6 +176,31 @@ async function graphqlSection(html, pageUrl1, { replay = true, post = null } = {
   return out;
 }
 
+/** Ścieżki w odpowiedzi JSON, które wyglądają na ceny (do ustalenia, gdzie Zalando trzyma cenę produktu). */
+function pricePaths(text) {
+  let json;
+  try { json = JSON.parse(text); } catch { return ['    (odpowiedź nie jest JSON-em)']; }
+  const lines = [];
+  const seen = new Set();
+  const visit = (value, path, depth) => {
+    if (depth > 9 || value == null || lines.length >= 45) return;
+    if (typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) visit(v, `${path}.${k}`, depth + 1);
+      return;
+    }
+    const generic = path.replace(/\.\d+/g, '[]');
+    const interesting = /price|amount|money|discount|original|sale|promo|zł|pln|currency|flag/i.test(path) || (typeof value === 'string' && /zł|pln/i.test(value));
+    if (!interesting) return;
+    const key = `${generic}=${String(value).slice(0, 40)}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    lines.push(`    ${path} = ${clip(String(value), 90)}`);
+  };
+  visit(json, '$', 0);
+  const top = Object.keys(json?.data?.product ?? {});
+  return [`    pola produktu: ${top.join(',')}`, ...(lines.length ? lines : ['    (brak pól wyglądających na cenę)'])];
+}
+
 /** Czy zapytanie o kartę produktu działa dla ukrytych ID i czy cena z niego zgadza się z ceną z kafelka. */
 async function cardSection(html, pageUrl1, { fetchCard = fetchProductCard } = {}) {
   const out = ['', '---------- Karty produktów przez GraphQL ----------'];
@@ -209,7 +234,8 @@ async function cardSection(html, pageUrl1, { fetchCard = fetchProductCard } = {}
       const domPrice = dom.get(id)?.price;
       out.push(`• ${label} ${id}: ${res.ok ? 'OK' : `BŁĄD ${res.error}`}${res.status ? ` (HTTP ${res.status}` + `, ${res.text?.length ?? 0} znaków)` : ''}`);
       if (res.ok) out.push(`    sparsowane: ${JSON.stringify({ ...res.item, image: res.item.image ? '…' : null })}${label === 'widoczny' ? ` | cena z kafelka: ${domPrice}` : ''}`);
-      out.push(`    surowa odpowiedź: ${clip(res.text ?? '', label === 'ukryty' && id === hidden[0] ? 1800 : 300)}`);
+      out.push(`    surowa odpowiedź: ${clip(res.text ?? '', 200)}`);
+      if (res.text && (label === 'widoczny' || id === hidden[0])) out.push(...pricePaths(res.text));
       await sleep(600);
     }
   }
