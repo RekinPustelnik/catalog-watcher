@@ -1,0 +1,269 @@
+RAPORT LISTINGU 2026-12-16T07:38:45.633Z
+adres: https://www.zalando.pl/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/?order=activation_date
+
+========== STRONA 1: https://www.zalando.pl/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/?order=activation_date ==========
+title: Guess - Niska cena - Kup online - Zalando
+długość HTML: 1243235
+produkty z parsera: 24 (źródło: dom+blob; kafelki DOM: 24; blob: 24)
+<article>: 24, <li>: 207, <a href*=".html">: 72, <img>: 41, img loading=lazy: 21
+unikalne ID produktów w linkach <a>: 24
+unikalne ID wszędzie w HTML (linki, JSON, obrazki…): 84; poza linkami <a>: 60
+   ID spoza linków: zir03wc64-001 → :product::ZIR04654H-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR03WC64-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR03TN8Z-001","reason"
+   ID spoza linków: zir03tn8z-001 → :product::ZIR03WC64-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR03TN8Z-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR03SL2S-001","reason"
+   ID spoza linków: zir03sl2s-001 → :product::ZIR03TN8Z-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR03SL2S-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR03X9O9-001","reason"
+   ID spoza linków: zir03x9o9-001 → :product::ZIR03SL2S-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR03X9O9-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR03TR82-001","reason"
+
+hydratacja:
+   markery: 6, obiekty: 6
+   zarys: {"topLevelKeys":["cache","options"],"cacheEntries":14,"firstCacheKey":"{\"id\":\"7a6f227fa19b0367472de4b99a8d6de13660eb839eae1dc3ce531a3e82ce4834\",\"variables\":{\"rootEntityId\":\"ern:collection:cat:categ:kobiety-odziez-pre-owned\",\"rootEntityQueryFilters\":{\"discreteFilters\":{\"0\":{\"key\":\"brands\",\"options\":{\"0\":\"GU00\"}},\"1\":{\"key\":\"sizes\",\"options\":{\"0\":\"31\",\"1\":\"32\",\"2\":\"33\",\"3\":\"40\",\"4\":\"42\",\"5\":\"44\",\"6\":\"Jeden Rozmiar\",\"7\":\"L\",\"8\":\"M\",\"9\":\"XL\"}}},\"rangeFilters\":null,\"toggleFilters\":null},\"sourceUri\":\"/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/\"},\"extra\":{}}","firstEntryKeys":["data"],"firstEntryDataKeys":["catalogRedirectResult","entity"]}
+
+duże skrypty (≥3000 znaków): 10
+   • id=re-ph-pbg98 type=js długość=321249 ID-produktów=84 słowa=[endCursor,totalCount,numberOfPages]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+   • id=re-concurrent-data-hydrate type=js długość=238972 ID-produktów=24 słowa=[graphql,totalCount]
+     window.__hydrationDataConsume({"enrichedEntity":{"id":"ern:collection:cat:categ:kobiety-odziez-pre-owned","typ…
+   • id=re-ph-96ub9 type=js długość=164669 ID-produktów=0 słowa=[]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+   • id=re-ph-z2bw5 type=js długość=134006 ID-produktów=0 słowa=[]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+   • id=re-shell-hydration type=js długość=124326 ID-produktów=0 słowa=[infinite]
+     document.getElementById('re-shell-hydration').remove();window.__recontext={"TEMPORARY_DPS_HACK_CATALOG_QUERY_V…
+   • id=z-stt-glados-props type=application/json długość=11884 ID-produktów=0 słowa=[]
+     <![CDATA[{"props":{"footerData":[{"title":"Trendy","links":[{"href":"https://www.zalando.pl/wszystkie/adidas/?…
+   • id=re-ph-9c48n type=js długość=4500 ID-produktów=0 słowa=[]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+   • id=z-coast-mini_cart-translations type=application/json długość=4177 ID-produktów=0 słowa=[]
+     {"main.save":"Zapisz","main.free":"za darmo","customer.phone.express.note":"Możliwość kontaktu w sprawie przes…
+   • id=- type=js długość=3468 ID-produktów=0 słowa=[]
+     window.TailorPipe=function(e,n){const t={},o={},r=e.getElementsByTagName("script"),i=[],a=[];let d=!1;const c=…
+   • id=re-ph-wgnit type=js długość=3110 ID-produktów=0 słowa=[totalCount]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+
+słowa kluczowe (po max 2 konteksty):
+   "graphql": %22L%22%2C%22M%22%2C%22XL%22%5D%7D%5D%2C%22rangeFilters%22:null%2C%22toggleFilters%22:null%7D%7D"},"graphqlCache":{"{\"id\":\"56101dd21771604ceeed97d5bc1e950e56ffaf38d7ac267894777a4a457dcafd\",\"variables\":{\"displayContext\":{\"module\":\"PRODUC
+   "endCursor": ostawy.","onboarding":null}],"hiddenFilters":null,"pageInfo":{"startCursor":"WzEsMTczMTkyNjg4OV0=","endCursor":"Wzg0LDE3MzE5MjY4ODld","currentPage":1,"numberOfPages":17},"categoryPath":[{"shouldPreserveSearchContext":false,"label":"Kobiety","collect
+   "totalCount": andLogo":null,"customer":{"languagePreference":null,"isSizeProfileEligible":false,"cart":{"items":{"totalCount":0}}},"loyaltyPointsProgram":{"loyaltyStatus":"NOT_ELIGIBLE","icon":null,"tier":null},"searchContexts":[{"entrypointUri":"/katalog/","icon"
+   "totalCount": node":{"__typename":"Product","id":"ern:product::ZIR03X07X-001","reason":null,"visibility":null}}],"totalCount":1347,"orderedBy":"NEW_IN","facets":[{"__typename":"CollectionDiscreteFacet","key":"brands","label":"Marka","isSelected":true,"groupLabel":
+   "totalCount": (łącznie 5×)
+   "numberOfPages": pageInfo":{"startCursor":"WzEsMTczMTkyNjg4OV0=","endCursor":"Wzg0LDE3MzE5MjY4ODld","currentPage":1,"numberOfPages":17},"categoryPath":[{"shouldPreserveSearchContext":false,"label":"Kobiety","collection":{"id":"ern:collection:cat:categ:kobiety","uri":"ht
+   "infinite": ction_shorts-grid/index-9d34205fd6ae06d433fb.js"},"queriesMeta":[]},{"name":"collection_shorts-grid-infinite","assets":{"jsPath":"https://mosaic02.ztat.net/rnd/ng/collection_shorts-grid-infinite/index-65f29fc4a2e02e513b01.js"},"queriesMeta":[]},{"n
+   "infinite": n_shorts-grid-infinite","assets":{"jsPath":"https://mosaic02.ztat.net/rnd/ng/collection_shorts-grid-infinite/index-65f29fc4a2e02e513b01.js"},"queriesMeta":[]},{"name":"collection_statement-carousel","assets":{"jsPath":"https://mosaic02.ztat.net/rnd
+   "lazy": width: 1024px) calc(25vw - 28px), (min-width: 480px) calc(33vw - 24px), calc(50vw - 30px)" loading="lazy" width="300" height="433" fetchpriority="auto"/></div></div></div></a><div class="KVKCn3 u-C3dd df4QKn _65i7kZ"><div class="hD5J5m"><button
+   "lazy": width: 1024px) calc(25vw - 28px), (min-width: 480px) calc(33vw - 24px), calc(50vw - 30px)" loading="lazy" width="300" height="433" fetchpriority="auto"/></div></div></div></a><div class="KVKCn3 u-C3dd df4QKn _65i7kZ"><div class="hD5J5m"><button
+   "lazy": (łącznie 21×)
+
+adresy wyglądające na API: 2
+   • https://www.zalando.pl/assistant?catalog_context=eyJmaWx0ZXJzIjp7ImRpc2NyZXRlRmlsdGVycyI6W3sia2V5IjoiYnJhbmRzIiwib3B0aW9ucyI6WyJHVTAwIl19LHsia2V5Ijoic2l6ZXMiLCJvcHRpb25zIjpbIjMxIiwiMzIiLCIzMyIsIjQwIiwiNDIiLCI0NCIsIkplZGV…
+   • https://www.zalando.pl/returns/articles?withdrawal=true
+
+========== STRONA 2: https://www.zalando.pl/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/?order=activation_date&p=2 ==========
+title: Guess - Niska cena - Kup online - Zalando - Strona 2
+długość HTML: 1254134
+produkty z parsera: 24 (źródło: dom+blob; kafelki DOM: 24; blob: 24)
+<article>: 24, <li>: 207, <a href*=".html">: 72, <img>: 41, img loading=lazy: 21
+unikalne ID produktów w linkach <a>: 24
+unikalne ID wszędzie w HTML (linki, JSON, obrazki…): 84; poza linkami <a>: 60
+   ID spoza linków: zir043syl-001 → :product::ZIR047AZB-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR043SYL-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR0438J9-001","reason"
+   ID spoza linków: zir0438j9-001 → :product::ZIR043SYL-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR0438J9-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR047CM9-001","reason"
+   ID spoza linków: zir047cm9-001 → :product::ZIR0438J9-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR047CM9-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR040HIZ-001","reason"
+   ID spoza linków: zir040hiz-001 → :product::ZIR047CM9-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR040HIZ-001","reason":null,"visibility":null}},{"node":{"__typename":"Product","id":"ern:product::ZIR046PHB-001","reason"
+
+hydratacja:
+   markery: 6, obiekty: 6
+   zarys: {"topLevelKeys":["cache","options"],"cacheEntries":14,"firstCacheKey":"{\"id\":\"7a6f227fa19b0367472de4b99a8d6de13660eb839eae1dc3ce531a3e82ce4834\",\"variables\":{\"rootEntityId\":\"ern:collection:cat:categ:kobiety-odziez-pre-owned\",\"rootEntityQueryFilters\":{\"discreteFilters\":{\"0\":{\"key\":\"brands\",\"options\":{\"0\":\"GU00\"}},\"1\":{\"key\":\"sizes\",\"options\":{\"0\":\"31\",\"1\":\"32\",\"2\":\"33\",\"3\":\"40\",\"4\":\"42\",\"5\":\"44\",\"6\":\"Jeden Rozmiar\",\"7\":\"L\",\"8\":\"M\",\"9\":\"XL\"}}},\"rangeFilters\":null,\"toggleFilters\":null},\"sourceUri\":\"/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/?p=2\"},\"extra\":{}}","firstEntryKeys":["data"],"firstEntryDataKeys":["catalogRedirectResult","entity"]}
+
+duże skrypty (≥3000 znaków): 10
+   • id=re-ph-6qcnu type=js długość=321373 ID-produktów=84 słowa=[endCursor,totalCount,numberOfPages]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+   • id=re-concurrent-data-hydrate type=js długość=249577 ID-produktów=24 słowa=[graphql,totalCount]
+     window.__hydrationDataConsume({"enrichedEntity":{"id":"ern:collection:cat:categ:kobiety-odziez-pre-owned","typ…
+   • id=re-ph-x0cyj type=js długość=164731 ID-produktów=0 słowa=[]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+   • id=re-ph-haag8 type=js długość=134068 ID-produktów=0 słowa=[]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+   • id=re-shell-hydration type=js długość=124481 ID-produktów=0 słowa=[infinite]
+     document.getElementById('re-shell-hydration').remove();window.__recontext={"TEMPORARY_DPS_HACK_CATALOG_QUERY_V…
+   • id=z-stt-glados-props type=application/json długość=11884 ID-produktów=0 słowa=[]
+     <![CDATA[{"props":{"footerData":[{"title":"Trendy","links":[{"href":"https://www.zalando.pl/wszystkie/adidas/?…
+   • id=re-ph-6d1j5 type=js długość=4558 ID-produktów=0 słowa=[]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+   • id=z-coast-mini_cart-translations type=application/json długość=4177 ID-produktów=0 słowa=[]
+     {"main.save":"Zapisz","main.free":"za darmo","customer.phone.express.note":"Możliwość kontaktu w sprawie przes…
+   • id=- type=js długość=3468 ID-produktów=0 słowa=[]
+     window.TailorPipe=function(e,n){const t={},o={},r=e.getElementsByTagName("script"),i=[],a=[];let d=!1;const c=…
+   • id=re-ph-2r4kb type=js długość=3172 ID-produktów=0 słowa=[totalCount]
+     require(["https://mosaic02.ztat.net/rnd/ng/runtime-concurrent-3b4cd383b2e840e61f94.js"], function(runtime) { c…
+
+słowa kluczowe (po max 2 konteksty):
+   "graphql": :null%2C%22toggleFilters%22:null%7D%2C%22after%22:%22Wzg0LDE3MzE5MjY4ODld%22%2C%22first%22:84%7D"},"graphqlCache":{"{\"id\":\"56101dd21771604ceeed97d5bc1e950e56ffaf38d7ac267894777a4a457dcafd\",\"variables\":{\"displayContext\":{\"module\":\"PRODUC
+   "endCursor": ostawy.","onboarding":null}],"hiddenFilters":null,"pageInfo":{"startCursor":"Wzg1LDE3MzE5MjY4ODld","endCursor":"WzE2OCwxNzMxOTI2ODg5XQ==","currentPage":2,"numberOfPages":17},"categoryPath":[{"shouldPreserveSearchContext":false,"label":"Kobiety","col
+   "totalCount": andLogo":null,"customer":{"languagePreference":null,"isSizeProfileEligible":false,"cart":{"items":{"totalCount":0}}},"loyaltyPointsProgram":{"loyaltyStatus":"NOT_ELIGIBLE","icon":null,"tier":null},"searchContexts":[{"entrypointUri":"/katalog/","icon"
+   "totalCount": node":{"__typename":"Product","id":"ern:product::ZIR03RRD7-001","reason":null,"visibility":null}}],"totalCount":1347,"orderedBy":"NEW_IN","facets":[{"__typename":"CollectionDiscreteFacet","key":"brands","label":"Marka","isSelected":true,"groupLabel":
+   "totalCount": (łącznie 5×)
+   "numberOfPages": Info":{"startCursor":"Wzg1LDE3MzE5MjY4ODld","endCursor":"WzE2OCwxNzMxOTI2ODg5XQ==","currentPage":2,"numberOfPages":17},"categoryPath":[{"shouldPreserveSearchContext":false,"label":"Kobiety","collection":{"id":"ern:collection:cat:categ:kobiety","uri":"ht
+   "infinite": ction_shorts-grid/index-9d34205fd6ae06d433fb.js"},"queriesMeta":[]},{"name":"collection_shorts-grid-infinite","assets":{"jsPath":"https://mosaic02.ztat.net/rnd/ng/collection_shorts-grid-infinite/index-65f29fc4a2e02e513b01.js"},"queriesMeta":[]},{"n
+   "infinite": n_shorts-grid-infinite","assets":{"jsPath":"https://mosaic02.ztat.net/rnd/ng/collection_shorts-grid-infinite/index-65f29fc4a2e02e513b01.js"},"queriesMeta":[]},{"name":"collection_statement-carousel","assets":{"jsPath":"https://mosaic02.ztat.net/rnd
+   "lazy": width: 1024px) calc(25vw - 28px), (min-width: 480px) calc(33vw - 24px), calc(50vw - 30px)" loading="lazy" width="300" height="433" fetchpriority="auto"/></div></div></div></a><div class="KVKCn3 u-C3dd df4QKn _65i7kZ"><div class="hD5J5m"><button
+   "lazy": width: 1024px) calc(25vw - 28px), (min-width: 480px) calc(33vw - 24px), calc(50vw - 30px)" loading="lazy" width="300" height="433" fetchpriority="auto"/></div></div></div></a><div class="KVKCn3 u-C3dd df4QKn _65i7kZ"><div class="hD5J5m"><button
+   "lazy": (łącznie 21×)
+
+adresy wyglądające na API: 2
+   • https://www.zalando.pl/assistant?catalog_context=eyJmaWx0ZXJzIjp7ImRpc2NyZXRlRmlsdGVycyI6W3sia2V5IjoiYnJhbmRzIiwib3B0aW9ucyI6WyJHVTAwIl19LHsia2V5Ijoic2l6ZXMiLCJvcHRpb25zIjpbIjMxIiwiMzIiLCIzMyIsIjQwIiwiNDIiLCI0NCIsIkplZGV…
+   • https://www.zalando.pl/returns/articles?withdrawal=true
+
+---------- GraphQL z hydratacji ----------
+wpisów cache: 53 (obiektów hydratacji: 6)
+• obj0 id=7a6f227fa19b produkty=0 zNazwą=0 rozmiar=221 klucze=[data]
+    variables: {"rootEntityId":"ern:collection:cat:categ:kobiety-odziez-pre-owned","rootEntityQueryFilters":{"discreteFilters":{"0":{"key":"brands","options":{"0":"GU00"}},"1":{"key":"sizes","options":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}}},"rangeFilters":null,"toggleFilters":null},"sourceUri":"/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/"}
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=6538 klucze=[data]
+    variables: {"keys":{"0":"catalog.notification.search_fallback.message","1":"search.result.headline.notfound","2":"search.result.headline.brandreplacement","3":"catalog.article.notAvailable","4":"search.context.notification.emptycontext","5":"link.catalog","6":"catalog.brand.family.all","7":"catalog.onboarding.entrypoint.add","8":"catalog.onboarding.entrypoint.headline","9":"catalog.onboarding.entrypoint.message","10":"catalog.onboarding.entrypoint.trylater","11":"filter.description.allsizes","12":"filter.description.yoursizes…
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=587 klucze=[data]
+    variables: {"keys":{"0":"brand.follow.notification","1":"wishlist.add.notification","2":"main.goToTop","3":"zalando.outfits.getthelook.creators.following_message","4":"browser_compatibility.deprecated.message","5":"browser_compatibility.deprecated.link_label"}}
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=4489 klucze=[data]
+    variables: {"keys":{"0":"shop.selector.a11y.label","1":"cms.page.classification.category.living","2":"web.wardrobe.sharing.list.items","3":"web.wardrobe.sharing.list.item","4":"user-account.navigation-section.overview","5":"header.navi.wishlist.label","6":"zalando.cart.ajax.header","7":"re.customer_genderSplitView.cta.annotation.sell_button","8":"re.customer_genderSplitView.cta.label.sell_button","9":"loyalty-points.opt_in_desktop.morewithplus","10":"loyalty_points.accounts.loyaltyentry","11":"search.historyEmpty.hint","12":"…
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=1169 klucze=[data]
+    variables: {"keys":{"0":"header.usp.chat.title","1":"header.usp.chat","2":"header.usp.shipping.title","3":"header.usp.shipping.AbTest","4":"header.usp.retour.title","5":"header.usp.retour","6":"header.usp.giftcards.title","7":"header.usp.giftcards","8":"main.close"}}
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=480 klucze=[data]
+    variables: {"keys":{"0":"re.error.not-found.headline","1":"re.error.server.headline","2":"re.error.not-found.body","3":"re.error.server.body","4":"re.error.home-button","5":"re.error.server.button"}}
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=259 klucze=[data]
+    variables: {"keys":{"0":"main.close","1":"download.app.banner.cta","2":"download.app.banner.alt.cta"}}
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=3531 klucze=[data]
+    variables: {"keys":{"0":"label.close","1":"size_and_fit.body_measurement.desktop_entry_core_cx.qr_screen.title","2":"size_and_fit.body_measurement.desktop_entry_core_cx.qr_screen.text","3":"size_and_fit.body_measurement.desktop_entry_core_cx.qr_screen.qr_text","4":"size_and_fit.body_measurement.desktop_entry_core_cx.qr_screen.having_trouble","5":"size_and_fit.body_measurement.desktop_entry_core_cx.qr_screen.having_trouble_description","6":"size_and_fit.body_measurement.mweb_entry_core_cx.qr_screen.text_ios","7":"size_and_fit.…
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=494 klucze=[data]
+    variables: {"keys":{"0":"label.close","1":"a11y.main.loading","2":"Sponsored.modal.cta.view_product","3":"recommendation_preferences.modal.close.button","4":"recommendation_preferences.modal.error.title","5":"recommendation_preferences.modal.error.text","6":"recommendation_preferences.modal.error.close"}}
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=6455 klucze=[data]
+    variables: {"keys":{"0":"boards.saved.success","1":"boards.saved.add.cta","2":"moderation.outcome.close_button","3":"moderation.outcome.headline","4":"moderation.outcome.body.description","5":"moderation.outcome.body.result","6":"moderation.outcome.body.next_step","7":"moderation.outcome.link.community_guidelines","8":"moderation.outcome.error.general","9":"moderation.appeal.form.introduction.headline","10":"moderation.outcome.appeal.link","11":"moderation.appeal.form.introduction.body.introductory","12":"moderation.appeal.fo…
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=216 klucze=[data]
+    variables: {"keys":{"0":"a11y.navigation.skip","1":"a11y.navigation.skip.to.search","2":"a11y.navigation.skip.to.zalando.assistant"}}
+• obj0 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=413 klucze=[data]
+    variables: {"keys":{"0":"label.close","1":"checkout.returnRestriction.modal.title","2":"checkout.returnRestriction.modal.description","3":"checkout.returnRestriction.modal.cta.text"}}
+• obj0 id=? produkty=0 zNazwą=0 rozmiar=525 klucze=[data]
+    variables: "{\"operation\":{\"cacheRef\":\"header-config\"}}"
+• obj0 id=? produkty=0 zNazwą=0 rozmiar=121039 klucze=[data]
+    variables: "{\"operation\":{\"cacheRef\":\"header-translations\"}}"
+• obj1 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=2107 klucze=[data]
+    variables: {"keys":{"0":"incentives.couponcard.apply","1":"incentives.couponcard.cta","2":"incentives.couponcard.removing","3":"incentives.couponcard.remove","4":"incentives.legal_terms.info_icon.aria_label","5":"notification_centre.your_vouchers","6":"incentives.couponcard.expiry","7":"voucher.copy.clipboard.success.notification","8":"incentives.couponcard.toast.apply","9":"incentives.couponcard.toast.remove","10":"message.error.temporarily","11":"a11y.main.close","12":"notification_centre.your_orders","13":"notification_cen…
+• obj2 id=? produkty=0 zNazwą=0 rozmiar=132459 klucze=[data]
+    variables: "{\"operation\":{\"cacheRef\":\"header-static-data\"}}"
+• obj2 id=f46ecf174505 produkty=0 zNazwą=0 rozmiar=35 klucze=[data]
+    variables: {"navigationTargetGroup":"WOMEN","url":"https://www.zalando.pl/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/"}
+• obj3 id=0ad2eb26d17e produkty=0 zNazwą=0 rozmiar=1763 klucze=[data,errors]
+    variables: {"blockCustomerDependencies":false,"disableCartCount":false,"disableCustomerFirstName":true,"disableTradeInItems":true,"disableWishlistCount":true,"uri":"https://www.zalando.pl/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/"}
+• obj4 id=7e1b853f12ef produkty=252 zNazwą=0 rozmiar=303136 klucze=[data]
+    variables: {"fetchDesktopSpan":false,"fetchExperience":false,"fetchScsSeoContents":true,"filters":{"discreteFilters":{"0":{"key":"brands","options":{"0":"GU00"}},"1":{"key":"sizes","options":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}}},"rangeFilters":null,"toggleFilters":null},"first":84,"forcedEntities":{"0":null},"height":1000,"id":"ern:collection:cat:categ:kobiety-odziez-pre-owned","isLoggedIn":false,"isPaginationRequest":false,"subSli":"server","uri":"/kobiety-odzi…
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=63 klucze=[data]
+    variables: {"keys":{"0":"a11y.categories.label"}}
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=4408 klucze=[data]
+    variables: {"keys":{"0":"catalog.brand.family.all","1":"catalog.onboarding.entrypoint.add","2":"catalog.onboarding.entrypoint.headline","3":"catalog.onboarding.entrypoint.message","4":"catalog.onboarding.entrypoint.trylater","5":"filter.description.allsizes","6":"filter.description.yoursizes","7":"filter.description.yoursizes.error.message","8":"filter.description.yoursizes.message.variant.singular","9":"filter.description.yoursizes.on.cta","10":"filter.description.yoursizes.on.message","11":"mobile.app.catalog.sort.highest.p…
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=1134 klucze=[data]
+    variables: {"keys":{"0":"mobile.app.catalog.sort.most.popular","1":"mobile.app.catalog.sort.newest","2":"mobile.app.catalog.sort.lowest.price","3":"mobile.app.catalog.sort.highest.price","4":"mobile.app.catalog.sort.sale","5":"catalog.filter.product_standard.minimum_percentage","6":"mobile.app.catalog.suggestedfilter.headline","7":"membership.banner.logo.alttext","8":"catalog.filters.all","9":"catalog.topchoices.filter.notification.title","10":"catalog.topchoices.filter.notification.subtitle","11":"filter.price.from","12":"fi…
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=1106 klucze=[data]
+    variables: {"keys":{"0":"mobile.app.catalog.button.filter","1":"mobile.app.filter.reset.all","2":"catalog.a11y.suggested.filter_single","3":"catalog.a11y.suggested.filter_multiple","4":"mobile.app.filter.showNumberOfResults","5":"mobile.app.filter.showAllresults","6":"label.close","7":"mobile.web.navigation.back.label","8":"catalog.filter.product_standard.minimum_percentage","9":"membership.banner.logo.alttext","10":"catalog.sort.by","11":"a11y.filter.label","12":"mobile.app.main.reset","13":"main.save","14":"catalog.size_fil…
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=393 klucze=[data]
+    variables: {"keys":{"0":"seo.url.parameter.size","1":"link.catalog","2":"search.reset.searchterm","3":"catalog.search.strike.results","4":"catalog.search.strike.resultsfound","5":"catalog.search.checkSearchPlaceholder","6":"catalog.headline.category.in"}}
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=96 klucze=[data]
+    variables: {"keys":{"0":"main.back","1":"catalog.a11y.breadcrumbs"}}
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=152 klucze=[data]
+    variables: {"keys":{"0":"recommendation_preferences.icon.helptext.a12y","1":"catalog.title.numFound"}}
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=463 klucze=[data]
+    variables: {"keys":{"0":"chat.fashion.assistant.ui.zalando.assistant","1":"chat.fashion.assistant.cta.button.primary","2":"chat.fashion.assistant.cta.button.cancel","3":"main.close","4":"chat.fashion.assistant.cta.title","5":"chat.fashion.assistant.cta.text"}}
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=597 klucze=[data]
+    variables: {"keys":{"0":"zalando.prodpres.price.from","1":"validation.severalSizesAvailable","2":"zalando.prodpres.size.headline","3":"product.pdp.add.to.wishlist","4":"product.pdp.remove.from.wishlist","5":"product.similar.items.accessibility.button","6":"zalando.livestream.a11y.advertising.sponsored_info","7":"productcard.reviews.anotation","8":"catalog.flag.sponsored","9":"catalog.flag.zalando.extended.offer"}}
+• obj4 id=459263cffc84 produkty=0 zNazwą=0 rozmiar=220 klucze=[data]
+    variables: {"keys":{"0":"a11y.pagination.previous","1":"a11y.pagination.next","2":"a11y.pagination.title","3":"catalog.pagination.pageNumberFrom"}}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=7777 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR042CWD-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=9611 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03U55G-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=8840 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03V4WR-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=9152 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03V4UV-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=10871 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR041W8U-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=8915 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03SSKS-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=11012 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03PGO2-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=11078 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03P5FU-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=11317 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03UHNN-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=9780 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03XLZ3-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=6483 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03U7WG-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=11072 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR040ETJ-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=8708 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03ZGTU-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=9854 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03PTLT-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=8834 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03UHUP-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=6595 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR043069-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=11380 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR04826V-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=8941 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03OERA-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=9599 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03TSI4-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=7722 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03VDHV-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=9604 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03Q88E-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=11362 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03W4V2-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=6160 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR03ZYP8-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+• obj5 id=56101dd21771 produkty=0 zNazwą=0 rozmiar=8789 klucze=[data]
+    variables: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR04654H-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":{"0":"31","1":"32","2":"33","3":"40","4":"42","5":"44","6":"Jeden Rozmiar","7":"L","8":"M","9":"XL"}},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+
+---------- Karty produktów przez GraphQL ----------
+szablon: id=56101dd21771…, zmienne: {"displayContext":{"module":"PRODUCT_CARD_WITH_HOVER"},"id":"ern:product::ZIR042CWD-001","isCatalogView":true,"isRatingEnabled":true,"isSustainabilityProductScoreEnabled":false,"moduleInput":{"module":"PRODUCT_CARD_WITH_HOVER","selectedSizes":["31","32","33","40","42","44","Jeden Rozmiar","L","M","XL"]},"shouldLoadGallery":true,"skipHoverData":false,"version":1}
+ceny DOM vs blob: zgodne 24, różne 0
+• ukryty zir03wc64-001: OK (HTTP 200, 10837 znaków)
+    sparsowane: {"id":"zir03wc64-001","name":"Guess - Spódnica ołówkowa","description":"Kobieta ubrana w czarną prążkowaną spódnicę midi, różowy krótki top i beżowe botki, stojąca na tle jednolitego jasnego tła.","url":"https://www.zalando.pl/guess-spodnica-olowkowa-black-zir03wc64-001.html","price":132,"size":"XL","image":"…"}
+    surowa odpowiedź: {"data":{"product":{"id":"ern:product::ZIR03WC64-001","sku":"ZIR03WC64-001","name":"Spódnica ołówkowa","navigationTargetGroup":"WOMEN","silhouette":"SKIRT","supplierName":"Spódnica ołówkowa","shortDes…
+    pola produktu: id,sku,name,navigationTargetGroup,silhouette,supplierName,shortDescription,brandRestriction,gallery,presentation,brand,condition,displayPriceModule,displayPrice,simples,defaultMediaInfo,smallDefaultMedia,mediumDefaultMedia,largeDefaultMedia,extraLargeDefaultMedia,packshotImageInfo,smallPackshotImage,mediumPackshotImage,largePackshotImage,extraLargePackshotImage,hoverMediaInfo,smallHoverMedia,mediumHoverMedia,largeHoverMedia,extraLargeHoverMedia,experienceWatermarkLarge,experienceWatermarkMedium,experienceWatermarkSmall,productFlags,uri,inWishlist,benefits,deliveryHighlights,reason,familyRating,visibility
+    simples: [{"size":"XL","sku":"ZIR03WC64-0010000001"}]
+    condition: {"kind":"PRE_OWNED","label":"Pre-owned"}
+    brand: {"id":"ern:brand::GU1","name":"Guess"}
+    displayPrice: {"trackingCurrentAmount":132,"trackingDiscountAmount":null,"promotional":null,"original":{"amount":13200,"currency":"PLN"},"displayMode":"BLACK_PRICE"}
+    presentation: [{"__typename":"ProductHorizontalCardPresentation"},{"__typename":"ProductVerticalCardPresentation","preferredImageKind":null},{"__typename":"ProductGalleryPresentation"},{"__typename":"ProductDetailPresentation"},{"__typename":"ProductDeliveryPresentation"},{"__typename":"ProductUSPPresentation"},{"__typename":"ProductFulfillmentPresentation"},{"_…
+    $.data.product.displayPriceModule.prices.0.__typename = ProductZDSText
+    $.data.product.displayPriceModule.prices.0.block.__typename = ProductZDSTextBlockParagraph
+    $.data.product.displayPriceModule.prices.0.block.content.0.__typename = ProductZDSTextInlineText
+    $.data.product.displayPriceModule.prices.0.block.content.0.text = 132,00 zł
+    $.data.product.displayPriceModule.trackingKey = price_mode:BLACK|||price_experience_id:V001|||price_range:132-132
+    $.data.product.displayPrice.trackingCurrentAmount = 132
+    $.data.product.displayPrice.original.amount = 13200
+    $.data.product.displayPrice.original.currency = PLN
+    $.data.product.displayPrice.displayMode = BLACK_PRICE
+• ukryty zir03tn8z-001: OK (HTTP 200, 10913 znaków)
+    sparsowane: {"id":"zir03tn8z-001","name":"Guess - Sukienka letnia","description":"Kobieta w sukience w poziome czarno-białe paski z rękawami do łokcia i falbaną na dole.","url":"https://www.zalando.pl/guess-sukienka-letnia-black-zir03tn8z-001.html","price":215,"size":"M","image":"…"}
+    surowa odpowiedź: {"data":{"product":{"id":"ern:product::ZIR03TN8Z-001","sku":"ZIR03TN8Z-001","name":"Sukienka letnia","navigationTargetGroup":"WOMEN","silhouette":"DRESS","supplierName":"Sukienka letnia","shortDescrip…
+• ukryty zir03sl2s-001: OK (HTTP 200, 11327 znaków)
+    sparsowane: {"id":"zir03sl2s-001","name":"MARCIANO BY GUESS - Sukienka koktajlowa","description":"Kobieta w białej marszczonej mini sukience z kolorowym kwiatowym wzorem i cienkimi ramiączkami, w połączeniu z cielistymi butami na wysokim obcasie.","url":"https://www.zalando.pl/marciano-by-guess-sukienka-koktajlowa-multi-coloured-zir03sl2s-001.html","price":362,"size":"40","image":"…"}
+    surowa odpowiedź: {"data":{"product":{"id":"ern:product::ZIR03SL2S-001","sku":"ZIR03SL2S-001","name":"Sukienka koktajlowa","navigationTargetGroup":"WOMEN","silhouette":"DRESS","supplierName":"Sukienka koktajlowa","shor…
+• widoczny zir042cwd-001: OK (HTTP 200, 7727 znaków)
+    sparsowane: {"id":"zir042cwd-001","name":"Guess - Bluzka z długim rękawem","description":"Modelka ma na sobie dopasowaną białą koszulę z długimi rękawami, z połyskującym logo Guess i napisem „Est. 1981”, zestawioną z czarnymi spodniami.","url":"https://www.zalando.pl/guess-bluzka-z-dlugim-rekawem-white-zir042cwd-001.html","price":100,"size":"XS","image":"…"} | cena z kafelka: 100
+    surowa odpowiedź: {"data":{"product":{"id":"ern:product::ZIR042CWD-001","sku":"ZIR042CWD-001","name":"Bluzka z długim rękawem","navigationTargetGroup":"WOMEN","silhouette":"T_SHIRT_TOP","supplierName":"Bluzka z długim …
+    pola produktu: id,sku,name,navigationTargetGroup,silhouette,supplierName,shortDescription,brandRestriction,gallery,presentation,brand,condition,displayPriceModule,displayPrice,simples,defaultMediaInfo,smallDefaultMedia,mediumDefaultMedia,largeDefaultMedia,extraLargeDefaultMedia,packshotImageInfo,smallPackshotImage,mediumPackshotImage,largePackshotImage,extraLargePackshotImage,hoverMediaInfo,smallHoverMedia,mediumHoverMedia,largeHoverMedia,extraLargeHoverMedia,experienceWatermarkLarge,experienceWatermarkMedium,experienceWatermarkSmall,productFlags,uri,inWishlist,benefits,deliveryHighlights,reason,familyRating,visibility
+    simples: [{"size":"XS","sku":"ZIR042CWD-0010000001"}]
+    condition: {"kind":"PRE_OWNED","label":"Pre-owned"}
+    brand: {"id":"ern:brand::GU1","name":"Guess"}
+    displayPrice: {"trackingCurrentAmount":100,"trackingDiscountAmount":null,"promotional":null,"original":{"amount":10000,"currency":"PLN"},"displayMode":"BLACK_PRICE"}
+    presentation: [{"__typename":"ProductHorizontalCardPresentation"},{"__typename":"ProductVerticalCardPresentation","preferredImageKind":null},{"__typename":"ProductGalleryPresentation"},{"__typename":"ProductDetailPresentation"},{"__typename":"ProductDeliveryPresentation"},{"__typename":"ProductUSPPresentation"},{"__typename":"ProductFulfillmentPresentation"},{"_…
+    $.data.product.displayPriceModule.prices.0.__typename = ProductZDSText
+    $.data.product.displayPriceModule.prices.0.block.__typename = ProductZDSTextBlockParagraph
+    $.data.product.displayPriceModule.prices.0.block.content.0.__typename = ProductZDSTextInlineText
+    $.data.product.displayPriceModule.prices.0.block.content.0.text = 100,00 zł
+    $.data.product.displayPriceModule.trackingKey = price_mode:BLACK|||price_experience_id:V001|||price_range:100-100
+    $.data.product.displayPrice.trackingCurrentAmount = 100
+    $.data.product.displayPrice.original.amount = 10000
+    $.data.product.displayPrice.original.currency = PLN
+    $.data.product.displayPrice.displayMode = BLACK_PRICE
+
+wspólne ID stron 1 i 2 (linki): 0 z 24
