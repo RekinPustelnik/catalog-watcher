@@ -70,13 +70,14 @@ const dayOf = (date) => date.toISOString().slice(0, 10);
  * @param {{ label: string, kind: string, alerts: string[] }} watch
  * @param {Array<{ id: string, name: string, url: string|null, price: number|null, size: string|null, image: string|null }>} items
  * @param {Date} now
- * @param {{ hiddenItems?: number, pagesFetched?: number, undetailedIds?: string[] }} [opts]
+ * @param {{ hiddenItems?: number, pagesFetched?: number, undetailedIds?: string[], attemptedIds?: string[] }} [opts]
  *   pagesFetched — ile stron listy faktycznie dało produkty w tym runie (domyślnie watch.pages albo 1)
  *   undetailedIds — ID produktów z listy, dla których HTML nie ma nazwy ani ceny. Zapisujemy je jako znane,
  *   żeby produkt, który później przesunie się do widocznej części strony, nie wyglądał na nowy.
+ *   attemptedIds — ID, dla których w tym runie próbowano dociągnąć szczegóły (kolejka sprawdzania cen).
  * @returns {{ next: object, alerts: object[], seeding: boolean, widened: boolean, gap: boolean }}
  */
-export function diffWatch(prev, watch, items, now, { hiddenItems = 0, pagesFetched, undetailedIds = [] } = {}) {
+export function diffWatch(prev, watch, items, now, { hiddenItems = 0, pagesFetched, undetailedIds = [], attemptedIds = [] } = {}) {
   const day = dayOf(now);
   const cutoff = dayOf(new Date(now.getTime() - RETAIN_DAYS * 86_400_000));
   const wanted = watch.pages ?? 1;
@@ -109,6 +110,7 @@ export function diffWatch(prev, watch, items, now, { hiddenItems = 0, pagesFetch
         size: item.size,
         firstSeen: day,
         lastSeen: day,
+        pricedAt: day,
       };
       if (!seeding && watch.alerts.includes('new')) alerts.push({ type: 'new', item });
       continue;
@@ -125,13 +127,17 @@ export function diffWatch(prev, watch, items, now, { hiddenItems = 0, pagesFetch
       price: item.price ?? old.price,
       size: item.size ?? old.size,
       lastSeen: day,
+      pricedAt: day,
     };
   }
 
   // Same ID: bez alertów (bez nazwy i ceny nie ma co pokazać), ale od teraz produkt jest znany.
+  // pricedAt = kiedy ostatnio widzieliśmy (lub próbowaliśmy zobaczyć) cenę: porządkuje kolejkę sprawdzania.
+  const attempted = new Set(attemptedIds);
   for (const id of undetailedIds) {
     const old = nextItems[id];
-    nextItems[id] = old ? { ...old, lastSeen: day } : { firstSeen: day, lastSeen: day };
+    const pricedAt = attempted.has(id) ? day : old?.pricedAt;
+    nextItems[id] = { ...(old ?? { firstSeen: day }), lastSeen: day, ...(pricedAt ? { pricedAt } : {}) };
   }
 
   alerts.sort((a, b) => (a.type === b.type ? 0 : a.type === 'new' ? -1 : 1));

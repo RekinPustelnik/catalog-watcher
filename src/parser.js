@@ -315,6 +315,18 @@ function priceFromBlob(o) {
   return pool.length ? Math.min(...pool.map((f) => f.amount)) : null;
 }
 
+/** Cena z pola displayPrice karty produktu: aktualna (też promocyjna) kwota w zł. */
+function priceFromDisplayPrice(dp) {
+  if (!dp || typeof dp !== 'object') return null;
+  const current = Number(dp.trackingCurrentAmount);
+  if (Number.isFinite(current) && current > 0) return current;
+  for (const key of ['promotional', 'original']) {
+    const cents = Number(dp[key]?.amount);
+    if (Number.isFinite(cents) && cents > 0) return cents / 100; // kwoty w groszach
+  }
+  return null;
+}
+
 function blobCandidate(o, baseUrl) {
   if (typeof o.name !== 'string' || !o.name.trim()) return null;
 
@@ -344,10 +356,23 @@ function blobCandidate(o, baseUrl) {
     }
   }
 
-  const size = typeof o.size === 'string' && o.size.trim() ? o.size.trim() : null;
-  const image = httpsOrNull(o.imageUrl ?? o.image, baseUrl);
+  // Pre-owned ma jeden wariant ("simples": [{ size }]) — to rozmiar sztuki.
+  const simple = Array.isArray(o.simples) && o.simples.length === 1 ? o.simples[0]?.size : null;
+  const rawSize = typeof o.size === 'string' ? o.size : simple;
+  const size = typeof rawSize === 'string' && rawSize.trim() ? rawSize.trim() : null;
+  const photo = Array.isArray(o.gallery) ? o.gallery[0]?.galleryMedium : null;
+  const image = httpsOrNull(o.imageUrl ?? o.image ?? photo?.uri, baseUrl);
+  const description = typeof photo?.alternativeText === 'string' ? collapse(photo.alternativeText) : null;
 
-  return { id, name: name.slice(0, 200), url, price: priceFromBlob(o), size, image };
+  return {
+    id,
+    name: name.slice(0, 200),
+    description,
+    url,
+    price: priceFromDisplayPrice(o.displayPrice) ?? priceFromBlob(o),
+    size,
+    image,
+  };
 }
 
 export function collectBlobProducts(objects, baseUrl) {
@@ -392,12 +417,36 @@ function mergeItem(dom, blob) {
   return {
     id: dom.id,
     name: dom.name || blob?.name || dom.id,
-    description: dom.description ?? null,
+    description: dom.description ?? blob?.description ?? null,
     url: dom.url || blob?.url || null,
     price: dom.price ?? blob?.price ?? null,
     size: dom.size ?? blob?.size ?? null,
     image: dom.image ?? blob?.image ?? null,
   };
+}
+
+/**
+ * Filtry wpisu: "match" (URL produktu musi zawierać tekst) i "exclude" (odrzuca produkty, których NAZWA
+ * ze sluga w adresie zawiera podany fragment; celowo nie sprawdzamy opisu zdjęcia, bo wspomina o dodatkach).
+ * @returns {{ items: object[], excluded: number }}
+ */
+export function applyFilters(items, options = {}) {
+  let out = items;
+  if (options.match) {
+    const needle = options.match.toLowerCase();
+    out = out.filter((it) => (it.url ?? '').toLowerCase().includes(needle));
+  }
+  let excluded = 0;
+  const needles = (options.exclude ?? []).map(foldText).filter(Boolean);
+  if (needles.length > 0) {
+    const before = out.length;
+    out = out.filter((it) => {
+      const haystack = foldText(`${it.name} ${it.url ?? ''}`);
+      return !needles.some((needle) => haystack.includes(needle));
+    });
+    excluded = before - out.length;
+  }
+  return { items: out, excluded };
 }
 
 /**
@@ -433,23 +482,9 @@ export function parseListing(html, baseUrl, options = {}) {
   const listedIds = connectionIds(html);
   const undetailedIds = listedIds.filter((id) => !detailed.has(id));
 
-  if (options.match) {
-    const needle = options.match.toLowerCase();
-    items = items.filter((it) => (it.url ?? '').toLowerCase().includes(needle));
-  }
-
-  // "exclude": odrzuca produkty, których NAZWA (ze sluga w adresie) zawiera podany fragment.
-  // Celowo nie sprawdzamy opisu zdjęcia, bo wspomina o dodatkach ("modelka z torebką").
-  let excluded = 0;
-  const needles = (options.exclude ?? []).map(foldText).filter(Boolean);
-  if (needles.length > 0) {
-    const before = items.length;
-    items = items.filter((it) => {
-      const haystack = foldText(`${it.name} ${it.url ?? ''}`);
-      return !needles.some((needle) => haystack.includes(needle));
-    });
-    excluded = before - items.length;
-  }
+  const filtered = applyFilters(items, options);
+  items = filtered.items;
+  const excluded = filtered.excluded;
 
   return {
     items,

@@ -61,3 +61,30 @@ test('fetchProductCard: wysyła POST z ciałem zapytania i zwraca sparsowany pro
   const boom = await fetchProductCard({ template: tpl, productId: 'zir047n09-001', baseUrl: BASE, client: { fetch: async () => { throw new Error('sieć'); } } });
   assert.deepEqual([boom.ok, boom.error], [false, 'sieć']);
 });
+
+test('parseCardResponse: karta pre-owned z displayPrice, simples i galerią (kształt odpowiedzi Zalando)', () => {
+  const product = {
+    id: 'ern:product::ZIR03WC64-001', sku: 'ZIR03WC64-001', name: 'Spódnica ołówkowa',
+    brand: { id: 'ern:brand::GU1', name: 'Guess' }, condition: { kind: 'PRE_OWNED' },
+    simples: [{ size: 'XL', sku: 'ZIR03WC64-0010000001' }],
+    displayPrice: { trackingCurrentAmount: 132, trackingDiscountAmount: null, promotional: null, original: { amount: 13200, currency: 'PLN' } },
+    gallery: [{ galleryMedium: { uri: 'https://img01.ztat.net/article/x.jpg?imwidth=400', alternativeText: 'Kobieta w czarnej spódnicy' } }],
+  };
+  const url = 'https://www.zalando.pl/guess-spodnica-olowkowa-black-zir03wc64-001.html';
+  const item = parseCardResponse({ data: { product: { ...product, urlKey: 'guess-spodnica-olowkowa-black-zir03wc64-001' } } }, 'zir03wc64-001', 'https://www.zalando.pl/');
+  assert.equal(item.price, 132);
+  assert.equal(item.size, 'XL');
+  assert.equal(item.url, url);
+  assert.equal(item.name, 'Guess - Spódnica ołówkowa');
+  assert.match(item.image, /^https:\/\/img01\.ztat\.net\//);
+  assert.equal(item.description, 'Kobieta w czarnej spódnicy');
+});
+
+test('parseCardResponse: cena promocyjna i brak trackingCurrentAmount (kwoty w groszach)', () => {
+  const mk = (displayPrice, simples) => ({ data: { product: { sku: 'ZIR03WC64-001', name: 'X', urlKey: 'x-zir03wc64-001', displayPrice, simples } } });
+  assert.equal(parseCardResponse(mk({ trackingCurrentAmount: 99.99 }), 'zir03wc64-001', 'https://www.zalando.pl/').price, 99.99);
+  assert.equal(parseCardResponse(mk({ promotional: { amount: 8900 }, original: { amount: 13200 } }), 'zir03wc64-001', 'https://www.zalando.pl/').price, 89);
+  assert.equal(parseCardResponse(mk({ original: { amount: 13200 } }), 'zir03wc64-001', 'https://www.zalando.pl/').price, 132);
+  // kilka wariantów (katalog) → rozmiar nieznany
+  assert.equal(parseCardResponse(mk({ trackingCurrentAmount: 10 }, [{ size: 'S' }, { size: 'M' }]), 'zir03wc64-001', 'https://www.zalando.pl/').size, null);
+});

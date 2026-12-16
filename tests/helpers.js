@@ -51,3 +51,17 @@ export function connectionScript(ids) {
   const edges = ids.map((id) => `{"node":{"__typename":"Product","id":"ern:product::${id.toUpperCase()}","reason":null,"visibility":null}}`);
   return `<script id="re-ph-test">require(["x"], function(r){ r.hydratePartial({"edges":[${edges.join(',')}],"totalCount":${ids.length}}) })</script>`;
 }
+
+/** Definicja zapytania o kartę produktu w hydratacji (tak jak na stronie Zalando). */
+export function cardTemplateScript() {
+  const key = JSON.stringify({
+    id: 'abc123def456',
+    variables: {
+      displayContext: { module: 'PRODUCT_CARD_WITH_HOVER' },
+      id: 'ern:product::ZIR047N09-001',
+      moduleInput: { module: 'PRODUCT_CARD_WITH_HOVER', selectedSizes: { 0: '38' } },
+      version: 1,
+    },
+  });
+  return `<script>window.__hydrationDataConsume(${JSON.stringify({ cache: { [key]: { data: {} } } })})</script>`;
+}

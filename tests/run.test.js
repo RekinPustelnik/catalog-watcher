@@ -6,7 +6,7 @@ import path from 'node:path';
 import { run } from '../src/index.js';
 import { fetchHtml } from '../src/http.js';
 import { loadWatchlist, normalizeWatch } from '../src/config.js';
-import { tile, listingHtml, PREOWNED, silentLog, fakeFetch, connectionScript } from './helpers.js';
+import { tile, listingHtml, PREOWNED, silentLog, fakeFetch, connectionScript, cardTemplateScript } from './helpers.js';
 
 const WEBHOOK = 'https://discord.com/api/webhooks/123/secret-token';
 const PREOWNED_URL = 'https://www.zalando.pl/kobiety-obuwie-pre-owned/jeffrey-campbell/';
@@ -270,6 +270,83 @@ test('paginacja z ukrytymi produktami: przesunięcie listy nie robi fałszywych 
   } finally {
     await rm(paths.dir, { recursive: true, force: true });
   }
+});
+
+test('sweep: dociąga szczegóły ukrytych produktów, wykrywa obniżki i nowości, respektuje budżet', async () => {
+  const paths = await setup([{ label: 'JC', url: PREOWNED_URL, kind: 'preowned', sweep: 2 }]);
+  try {
+    const hidden = ['hhhhhhhh1-001', 'hhhhhhhh2-002', 'hhhhhhhh3-003'];
+    const prices = { 'hhhhhhhh1-001': 100, 'hhhhhhhh2-002': 200, 'hhhhhhhh3-003': 50 };
+    const calls = [];
+    const fetchCard = async ({ productId }) => {
+      calls.push(productId);
+      return { ok: true, item: { id: productId, name: `Ukryty ${productId}`, price: prices[productId], url: `https://www.zalando.pl/ukryty-${productId}.html`, size: 'M', image: null } };
+    };
+    const body = connectionScript(['zir047f7l-001', ...hidden]) + cardTemplateScript();
+    const page = () => listingHtml([PREOWNED.a], { extraBody: body });
+    const day = (d) => ({ now: () => new Date(`2026-12-${d}T10:00:00Z`), fetchCard });
+
+    // run 1: zasiew — budżet 2 bierze dwa pierwsze nieznane
+    const o1 = opts(paths, page(), day(14));
+    await run(o1);
+    assert.deepEqual(calls.splice(0), ['hhhhhhhh1-001', 'hhhhhhhh2-002']);
+    assert.equal(o1._discord.calls.length, 0);
+    let st = (await readState(paths.statePath)).watches[KEY].items;
+    assert.equal(st['hhhhhhhh1-001'].price, 100);
+    assert.equal('price' in st['hhhhhhhh3-003'], false);
+
+    // run 2 (kolejny dzień): h1 potaniał; kolejka: nieznane/niesprawdzone h3 najpierw, potem najstarszy (h1)
+    prices['hhhhhhhh1-001'] = 80;
+    const o2 = opts(paths, page(), day(15));
+    const summary = await run(o2);
+    assert.deepEqual(calls.splice(0), ['hhhhhhhh3-003', 'hhhhhhhh1-001']);
+    assert.equal(summary[0].alerts, 1);
+    const embed = o2._discord.calls[0].embeds[0];
+    assert.match(embed.title, /📉/);
+    assert.match(embed.title, /Ukryty hhhhhhhh1-001/);
+    st = (await readState(paths.statePath)).watches[KEY].items;
+    assert.equal(st['hhhhhhhh1-001'].price, 80);
+    assert.equal(st['hhhhhhhh3-003'].price, 50, 'pierwsze szczegóły znanego ID — bez alertu');
+    assert.equal(st['hhhhhhhh2-002'].price, 200);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('sweep: nowy produkt ukryty na liście dostaje alert "new" ze szczegółami z karty', async () => {
+  const paths = await setup([{ label: 'JC', url: PREOWNED_URL, kind: 'preowned', sweep: 5 }]);
+  try {
+    const fetchCard = async ({ productId }) => ({ ok: true, item: { id: productId, name: 'Nowa sukienka', price: 120, url: `https://www.zalando.pl/nowa-${productId}.html`, size: 'S', image: null } });
+    const tpl = cardTemplateScript();
+    await run(opts(paths, listingHtml([PREOWNED.a], { extraBody: connectionScript(['zir047f7l-001']) + tpl }), { fetchCard }));
+
+    // 30 nowych na górze: widoczny tylko a, a nowy ukryty n1 (ID nieznane stanowi)
+    const o = opts(paths, listingHtml([PREOWNED.a], { extraBody: connectionScript(['zir047f7l-001', 'nnnnnnnn1-001']) + tpl }), { fetchCard });
+    const summary = await run(o);
+    assert.equal(summary[0].alerts, 1);
+    assert.match(o._discord.calls[0].embeds[0].title, /🆕/);
+    assert.match(o._discord.calls[0].embeds[0].title, /Nowa sukienka/);
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('sweep: brak szablonu zapytania w HTML nie psuje runu', async () => {
+  const paths = await setup([{ label: 'JC', url: PREOWNED_URL, kind: 'preowned', sweep: 5 }]);
+  try {
+    const o = opts(paths, listingHtml([PREOWNED.a], { extraBody: connectionScript(['zir047f7l-001', 'hhhhhhhh1-001']) }), { fetchCard: async () => { throw new Error('nie powinno być wywołane'); } });
+    const summary = await run(o);
+    assert.equal(summary[0].status, 'ok');
+  } finally {
+    await rm(paths.dir, { recursive: true, force: true });
+  }
+});
+
+test('config: "sweep" od 0 do 200', () => {
+  assert.equal(normalizeWatch({ url: PREOWNED_URL }, 0).sweep, 0);
+  assert.equal(normalizeWatch({ url: PREOWNED_URL, sweep: 60 }, 0).sweep, 60);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, sweep: 201 }, 0), /od 0 do 200/);
+  assert.throws(() => normalizeWatch({ url: PREOWNED_URL, sweep: -1 }, 0), /od 0 do 200/);
 });
 
 test('config: "pages" do 20, powyżej błąd', async () => {

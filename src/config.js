@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 export const KINDS = ['catalog', 'preowned'];
 export const ALERT_TYPES = ['new', 'price_drop'];
 export const MAX_PAGES = 20;
+export const MAX_SWEEP = 200;
 export const SORT_NEWEST = 'activation_date'; // Zalando: ?order=activation_date = sortuj od najnowszych
 
 const ZALANDO_HOST = /(^|\.)zalando\.[a-z]{2,3}(\.[a-z]{2})?$/i;
@@ -58,6 +59,13 @@ export function normalizeWatch(raw, index) {
     throw new Error(`${where}: "pages" musi być liczbą całkowitą od 1 do ${MAX_PAGES}`);
   }
 
+  // "sweep": ile produktów bez szczegółów w HTML (ukrytych na stronie) dociągnąć w jednym runie, żeby
+  // sprawdzić ich cenę. 0 = wyłączone.
+  const sweep = raw.sweep ?? 0;
+  if (!Number.isInteger(sweep) || sweep < 0 || sweep > MAX_SWEEP) {
+    throw new Error(`${where}: "sweep" musi być liczbą całkowitą od 0 do ${MAX_SWEEP}`);
+  }
+
   const match = raw.match ?? null;
   if (match !== null && (typeof match !== 'string' || !match.trim())) {
     throw new Error(`${where}: "match" musi być niepustym tekstem`);
@@ -78,6 +86,7 @@ export function normalizeWatch(raw, index) {
     kind,
     alerts,
     pages,
+    sweep,
     match: match ? match.trim() : null,
     exclude: exclude.map((e) => e.trim()),
   };

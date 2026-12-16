@@ -18,6 +18,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadWatchlist, pageUrl } from './config.js';
 import { fetchHtml } from './http.js';
 import { parseListing } from './parser.js';
+import { findProductCardTemplate } from './graphql.js';
+import { pickSweepIds, sweepDetails } from './sweep.js';
 import {
   loadState, saveState, serializeState, diffWatch, revertFailedDeliveries, markFailure, hoursSince,
 } from './state.js';
@@ -28,6 +30,7 @@ const DEFAULT_FAILURE_ALERT_HOURS = 6;
 
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const defaultDelayMs = () => 2000 + Math.random() * 3000;
+const defaultSweepDelayMs = () => 400 + Math.random() * 500;
 
 function slugify(text) {
   return text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'watch';
@@ -42,6 +45,8 @@ async function scrapeWatch(watch, ctx) {
   let excluded = 0;
   let pagesFetched = 0;
   const listedOnly = new Set(); // ID z listy strony bez szczegółów w HTML
+  let cardTemplate = null; // definicja zapytania o kartę produktu (tylko gdy wpis ma "sweep")
+  let firstUrl = null;
 
   for (let page = 1; page <= watch.pages; page++) {
     if (page > 1) await ctx.sleep(ctx.delayMs());
@@ -77,6 +82,10 @@ async function scrapeWatch(watch, ctx) {
 
     excluded += parsed.stats.excluded;
     for (const id of parsed.undetailedIds) listedOnly.add(id);
+    if (watch.sweep > 0 && !cardTemplate) {
+      cardTemplate = findProductCardTemplate(res.html);
+      firstUrl = url;
+    }
     let added = 0;
     for (const item of parsed.items) {
       if (!all.has(item.id)) {
@@ -93,7 +102,7 @@ async function scrapeWatch(watch, ctx) {
 
   // Produkt bez szczegółów na jednej stronie mógł dostać je na innej (lista przesuwa się między pobraniami).
   const undetailedIds = [...listedOnly].filter((id) => !all.has(id));
-  return { ok: true, items: [...all.values()], undetailedIds, excluded, pagesFetched, pageStats };
+  return { ok: true, items: [...all.values()], undetailedIds, excluded, pagesFetched, pageStats, cardTemplate, firstUrl };
 }
 
 function describeAlert(alert) {
@@ -122,6 +131,8 @@ export async function run(options = {}) {
     log: console,
     sleep: defaultSleep,
     delayMs: defaultDelayMs,
+    sweepDelayMs: defaultSweepDelayMs,
+    fetchCard: undefined,
     now: () => new Date(),
     fetchHtml,
     discordFetch: undefined,
@@ -206,15 +217,45 @@ export async function run(options = {}) {
       continue;
     }
 
+    // ── Ceny ukrytych produktów (opcjonalnie): dociągamy szczegóły przez GraphQL ───
+    let attemptedIds = [];
+    let sweepNote = '';
+    if (watch.sweep > 0 && result.undetailedIds.length > 0) {
+      if (!result.cardTemplate) {
+        log.warn('  ⚠ sweep: w HTML nie ma definicji zapytania o kartę produktu — pomijam sprawdzanie ukrytych produktów');
+      } else {
+        const ids = pickSweepIds(result.undetailedIds, prev?.items ?? {}, watch.sweep);
+        const sw = await sweepDetails({
+          ids,
+          template: result.cardTemplate,
+          baseUrl: result.firstUrl,
+          referer: result.firstUrl,
+          filters: { match: watch.match, exclude: watch.exclude },
+          sleep: o.sleep,
+          delayMs: o.sweepDelayMs,
+          log,
+          fetchCard: o.fetchCard,
+        });
+        const got = new Set(sw.items.map((it) => it.id));
+        result.items.push(...sw.items);
+        result.undetailedIds = result.undetailedIds.filter((id) => !got.has(id));
+        result.excluded += sw.excluded;
+        attemptedIds = sw.attemptedIds;
+        sweepNote = ` (sprawdzono ukryte: ${sw.attemptedIds.length - sw.failures}/${ids.length}`
+          + `${sw.failures ? `, błędów: ${sw.failures}` : ''}${sw.aborted ? ', przerwano po kolejnych błędach' : ''})`;
+      }
+    }
+
     // ── Sukces: diff ze stanem ────────────────────────────────────────────────
     const { next, alerts, seeding, widened, gap } = diffWatch(prev, watch, result.items, now, {
       hiddenItems: result.excluded,
       pagesFetched: result.pagesFetched,
       undetailedIds: result.undetailedIds,
+      attemptedIds,
     });
     log.log(
       `  ✓ Znaleziono produktów: ${result.items.length}`
-      + `${result.undetailedIds.length ? ` (+${result.undetailedIds.length} z samym ID — szczegóły ładuje dopiero przeglądarka)` : ''}`
+      + `${result.undetailedIds.length ? ` (+${result.undetailedIds.length} z samym ID — szczegóły ładuje dopiero przeglądarka)` : ''}${sweepNote}`
       + `${result.excluded ? ` (pominięto przez "exclude": ${result.excluded})` : ''}`
       + `${widened ? ` (zakres rozszerzony do ${result.pagesFetched} stron — zasiewam nowe pozycje, bez alertów)` : seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`,
     );

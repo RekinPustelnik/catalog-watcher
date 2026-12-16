@@ -197,3 +197,15 @@ test('produkty z samym ID są znane: późniejsze wejście do widocznej części
   const drop = diffWatch(r.next, w, [item('h1h1h1h1h-001', 60)], days(2), { pagesFetched: 2 });
   assert.deepEqual(drop.alerts.map((a) => a.type), ['price_drop']);
 });
+
+test('pricedAt: produkty ze szczegółami dostają dzień sprawdzenia, ukryte tylko gdy próbowano je dociągnąć', () => {
+  const first = diffWatch(undefined, watch, [item('aaaaaaaaa-001', 100)], T0, { undetailedIds: ['h1h1h1h1h-001', 'h2h2h2h2h-002'], attemptedIds: ['h1h1h1h1h-001'] });
+  assert.equal(first.next.items['aaaaaaaaa-001'].pricedAt, '2026-12-13');
+  assert.equal(first.next.items['h1h1h1h1h-001'].pricedAt, '2026-12-13');
+  assert.equal('pricedAt' in first.next.items['h2h2h2h2h-002'], false);
+
+  // następnego dnia h2 próbowano, h1 nie → h1 zachowuje starą datę
+  const second = diffWatch(first.next, watch, [item('aaaaaaaaa-001', 100)], days(1), { undetailedIds: ['h1h1h1h1h-001', 'h2h2h2h2h-002'], attemptedIds: ['h2h2h2h2h-002'] });
+  assert.equal(second.next.items['h1h1h1h1h-001'].pricedAt, '2026-12-13');
+  assert.equal(second.next.items['h2h2h2h2h-002'].pricedAt, '2026-12-14');
+});
