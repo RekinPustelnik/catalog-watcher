@@ -14,7 +14,9 @@
     {
       "label": "Guess (pre-owned, moje rozmiary)",
       "url": "https://www.zalando.pl/kobiety-odziez-pre-owned/guess-1__rozmiar-31.32.33.40.42.44.Jeden---Rozmiar.L.M.XL/",
-      "kind": "preowned"
+      "kind": "preowned",
+      "pages": 20,
+      "sweep": 60
     },
     {
       "label": "Converse (pre-owned, rozmiar 37)",
