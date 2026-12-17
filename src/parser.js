@@ -454,7 +454,8 @@ export function applyFilters(items, options = {}) {
  * @param {string} html
  * @param {string} baseUrl
  * @param {{ match?: string|null }} [options] — opcjonalny filtr: URL produktu musi zawierać ten tekst
- * @returns {{ items: object[], source: 'dom'|'dom+blob'|'blob'|'none', stats: object }}
+ * @returns {{ items: object[], found: number, undetailedIds: string[], allIds: string[], filteredIds: string[],
+ *   source: 'dom'|'dom+blob'|'blob'|'none', stats: object }}
  */
 export function parseListing(html, baseUrl, options = {}) {
   const $ = cheerio.load(html);
@@ -475,14 +476,19 @@ export function parseListing(html, baseUrl, options = {}) {
     items = [];
   }
 
-  const found = items.length; // ile produktów było na stronie przed filtrami
+  const found = items.length; // ile produktów ze szczegółami było na stronie przed filtrami
 
   // Produkty z listy strony, dla których HTML nie ma szczegółów (doładowuje je dopiero przeglądarka).
   const detailed = new Set(items.map((it) => it.id));
   const listedIds = connectionIds(html);
   const undetailedIds = listedIds.filter((id) => !detailed.has(id));
+  // Wszystkie ID ze strony (w kolejności listy: najnowsze pierwsze), także te z samym ID.
+  const allIds = [...new Set([...listedIds, ...items.map((it) => it.id)])];
 
   const filtered = applyFilters(items, options);
+  const kept = new Set(filtered.items.map((it) => it.id));
+  // Widoczne produkty odrzucone przez "match"/"exclude": znamy je, ale nie alarmujemy.
+  const filteredIds = items.filter((it) => !kept.has(it.id)).map((it) => it.id);
   items = filtered.items;
   const excluded = filtered.excluded;
 
@@ -490,6 +496,8 @@ export function parseListing(html, baseUrl, options = {}) {
     items,
     found,
     undetailedIds,
+    allIds,
+    filteredIds,
     source,
     stats: {
       excluded,

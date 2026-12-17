@@ -1,9 +1,6 @@
 # catalog-watcher
 
-Obserwuje listy produktów na **Zalando** (zwykły katalog i **pre-owned**) i wysyła na Discorda:
-
-- 🆕 **nowy produkt** (w pre-owned: z rozmiarem, bo jeden kafelek = jedna sztuka w jednym rozmiarze),
-- 📉 **obniżkę ceny** produktu, który już znamy.
+Obserwuje listy produktów na **Zalando** (zwykły katalog i **pre-owned**) i wysyła na Discorda alert 🆕 o każdym **nowym produkcie**: z ceną i rozmiarem (w pre-owned jeden kafelek = jedna sztuka w jednym rozmiarze). Zmian cen nie śledzi.
 
 Działa na GitHub Actions, bez serwera i bez bazy. Stan trzyma w `state.json`, który workflow sam commituje do repo.
 Uruchamiany **tylko na żądanie** (`workflow_dispatch`), np. z cron-job.org.
@@ -25,8 +22,7 @@ Uruchamiany **tylko na żądanie** (`workflow_dispatch`), np. z cron-job.org.
     {
       "label": "Jeffrey Campbell",
       "url": "https://www.zalando.pl/jeffrey-campbell/",
-      "kind": "catalog",
-      "alerts": ["new"]
+      "kind": "catalog"
     }
   ]
 }
@@ -37,14 +33,11 @@ Uruchamiany **tylko na żądanie** (`workflow_dispatch`), np. z cron-job.org.
 | `url` | adres listy na `zalando.*` (https). Filtry ustawione na stronie (rozmiar, kolor, cena) zostają w adresie, więc możesz obserwować tylko swój rozmiar |
 | `label` | nazwa w alercie |
 | `kind` | `preowned` albo `catalog` (domyślnie `catalog`) |
-| `alerts` | `["new", "price_drop"]` (domyślnie oba) |
-| `sweep` | ile **ukrytych** produktów dociągnąć w jednym runie (0–200, domyślnie 0 = wyłączone), żeby sprawdzić ich cenę i wykryć nowości spoza widocznych 24. Patrz „Ceny ukrytych produktów” niżej |
-| `pages` | ile stron pobrać, 1–20 (domyślnie 1; strona 2+ to `?p=2` — to założenie, sprawdź w trybie debug). Każda strona to osobne zapytanie z przerwą 2–5 s, więc 20 stron to ok. 1,5–2 min na jeden wpis |
 | `match` | opcjonalnie: produkt trafia na listę tylko, jeśli jego URL zawiera ten tekst |
 | `exclude` | opcjonalnie: lista fragmentów nazwy; produkty, których nazwa (z adresu produktu, np. „Guess Torebka Black”) zawiera któryś z nich, są pomijane. Wielkość liter i polskie znaki nie mają znaczenia. Przydatne przy filtrze „Jeden rozmiar”, który łapie też torebki i inne akcesoria, np. `["torebk", "torb", "plecak"]` |
 | `autoSort` | `false` wyłącza automatyczne sortowanie (patrz niżej); domyślnie `true` |
 
-**Sortowanie:** domyślnie pobierana jest tylko pierwsza strona, więc lista musi być posortowana od najnowszych. Do każdego adresu z watchlisty skrypt sam dopisuje `order=activation_date` (Sortuj → Nowości), więc w `watchlist.json` wklejasz zwykły link. Jeśli adres ma już własny parametr `order`, zostaje bez zmian. Gdyby Zalando nie przyjęło tego parametru na jakiejś stronie, ustaw w tym wpisie `"autoSort": false`. W logu każdego runu widać adres po tej zmianie.
+**Sortowanie:** nowości szukamy od początku listy, więc musi być posortowana od najnowszych. Do każdego adresu z watchlisty skrypt sam dopisuje `order=activation_date` (Sortuj → Nowości), więc w `watchlist.json` wklejasz zwykły link. Jeśli adres ma już własny parametr `order`, zostaje bez zmian. Gdyby Zalando nie przyjęło tego parametru na jakiejś stronie, ustaw w tym wpisie `"autoSort": false`. W logu każdego runu widać adres po tej zmianie.
 
 ## Jak to działa
 
@@ -52,9 +45,16 @@ Uruchamiany **tylko na żądanie** (`workflow_dispatch`), np. z cron-job.org.
 - Produkt, który zniknął z listy (np. sprzedany), zostaje w stanie jako ślad na 90 dni. Dzięki temu jego powrót na listę nie jest fałszywym „nowym”.
 - **Blokada ze strony Zalando nie kasuje stanu** i nie wywołuje alertów. Wpis jest pomijany. Jeśli problem trwa ponad 6 godzin, dostaniesz jedno ostrzeżenie na Discordzie, a po naprawie informację o powrocie.
 - Jeśli wysyłka na Discord się nie uda, alert nie jest uznany za dostarczony i zostanie ponowiony przy następnym runie.
-- Jedna strona listy Zalando to do **84 produktów**, ale w HTML-u pełne dane (nazwa, cena, link) ma tylko pierwszych **24**. Resztę przeglądarka doładowuje dopiero po przewinięciu, więc bot dostaje dla nich tylko ID. Wpis z `pages: 1` widzi więc 24 najnowsze produkty, a ID pozostałych 60 zapisuje jako znane, żeby produkt, który później wejdzie do widocznej części, nie był fałszywym „nowym”. Jeśli w danym wpisie wszystkie 24 produkty okażą się nowe, na Discordzie pojawi się ostrzeżenie, że część nowości mogła się nie zmieścić. Wtedy uruchamiaj run częściej albo zwiększ w tym wpisie `"pages"`.
-- **Obniżki cen działają domyślnie tylko dla produktów, które w danym runie mają pełne dane**, czyli dla pierwszych 24 z każdej pobranej strony (ok. 29% listy), a nie dla ukrytych 60. Resztę obejmuje opcja `sweep` (niżej). Produkt spoza zakresu `pages` w ogóle nie jest sprawdzany. Nowości wykrywane są poprawnie niezależnie od `pages`, bo lista jest sortowana od najnowszych i nowy produkt zawsze ląduje na górze pierwszej strony. Większe `pages` pilnuje cen większej części listy, ale kosztuje jedno zapytanie do Zalando na stronę i zwiększa ryzyko blokady. Jeśli któraś z dalszych stron się nie pobierze, bot używa tego, co zdążył pobrać.
-- **Zwiększenie `pages` w już zasianym wpisie** nie zasypie Discorda: pierwszy run z szerszym zakresem tylko zasiewa produkty z nowych stron (w `state.json` pojawia się pole `pages`), a alerty o nowościach i obniżkach wracają od następnego runu. W tym jednym runie nie przyjdą więc też alerty o produktach z pierwszej strony.
+- **Stan to zbiór ID produktów.** Produkt jest „nowy”, gdy jego ID nie ma w `state.json`. Dla każdego ID zapisujemy tylko nazwę (jeśli ją znamy) i daty pierwszego i ostatniego zobaczenia. Cen nie zapisujemy ani nie porównujemy, więc obniżek nie ma. Cena jest tylko w alercie nowego produktu.
+- **Jedna strona listy Zalando to do 84 produktów, ale w HTML-u pełne dane (nazwa, cena, link) ma tylko pierwszych 24.** Resztę przeglądarka doładowuje po przewinięciu, więc bot dostaje dla niej tylko ID. Dlatego każdy run robi tak:
+  1. Pobiera pierwszą stronę i porównuje **ID wszystkich jej produktów** (84) ze stanem.
+  2. Nowe produkty z widocznych 24 dostają alert od razu. Dla nowych produktów, które mają tylko ID, bot **dociąga szczegóły po ID** zapytaniem GraphQL o kartę produktu (nazwa, cena, rozmiar, zdjęcie), a potem wysyła alert.
+  3. Jeśli na stronie **nie ma ani jednego znanego produktu** (wszystkie są nowe), bot pobiera kolejną stronę (`?p=2`) i powtarza to, aż trafi na stronę ze znanym produktem. Lista jest posortowana od najnowszych, więc wszystko nad znanym produktem jest nowe.
+  4. Przeglądanie kończy się najpóźniej po **5 stronach** (`MAX_CRAWL_PAGES`). Jeśli i tam nie ma żadnego znanego produktu, na Discordzie pojawia się ostrzeżenie, że część nowości mogła zostać pominięta. Wtedy uruchamiaj run częściej.
+- **Zasiew** (pierwszy run wpisu) pobiera tylko pierwszą stronę i zapisuje wszystkie jej ID po cichu: bez alertów, bez zapytań o karty i bez przechodzenia dalej.
+- **Limity i błędy szczegółów.** Jeden run dociąga najwyżej 60 kart na wpis, z przerwą 0,4–0,9 s. Po 3 porażkach z rzędu bot przerywa (prawdopodobna blokada). Produkt, którego szczegółów nie udało się pobrać, **nie trafia do stanu**, więc następny run spróbuje ponownie i alert nie przepadnie. Jeśli w HTML nie ma definicji zapytania o kartę, nowe produkty bez szczegółów czekają tak samo, a w logu pojawia się ostrzeżenie.
+- Produkty odrzucone przez `match`/`exclude` są zapisywane jako znane (bez alertu), żeby nie pytać o nie w kółko.
+- To **prywatne API Zalando** (używane przez ich własną stronę). Może się zmienić bez uprzedzenia. Wtedy nowe produkty widoczne w HTML (pierwsze 24) nadal będą wykrywane, a te z samym ID czekają, aż zapytanie znów zadziała.
 - Nazwa produktu w alercie pochodzi z adresu produktu (np. „Jeffrey Campbell Pre-owned Botki”), a opis ze zdjęcia jest pokazany pod nią.
 - `state.json` zmienia się tylko, gdy coś się zmieni (data „ostatnio widziany” ma dokładność do dnia), więc nie ma commitów przy każdym runie.
 
@@ -96,14 +96,3 @@ npm run debug       # zapisuje HTML do debug/
 ## Gdy Zalando blokuje Actions
 
 Akamai potrafi blokować adresy IP chmury (w tym GitHub Actions). Skrypt używa `impit` (odcisk TLS/HTTP2 przeglądarki) i ponawia próby z rotacją profilu, ale to nie daje gwarancji. Jeśli blokady będą częste, zmień w `watch.yml` `runs-on: ubuntu-latest` na `runs-on: self-hosted` i uruchom [runner](https://docs.github.com/actions/hosting-your-own-runners) na domowym IP (np. Raspberry Pi).
-
-## Ceny ukrytych produktów (`sweep`)
-
-Zalando renderuje w HTML pełne dane tylko dla ok. 24 z 84 produktów na stronie, a resztę przeglądarka dociąga osobnym zapytaniem GraphQL (jedno na produkt). Definicja tego zapytania jest w hydratacji strony, więc bot może je powtórzyć dla ukrytych ID. Włącza to pole `sweep` we wpisie, np. `"pages": 20, "sweep": 60`:
-
-- Co run bot bierze najwyżej `sweep` ukrytych produktów: **najpierw nieznane** (mogą być nowościami, dostają alert „nowy” ze szczegółami z karty), potem te, których cenę widział **najdawniej** (pole `pricedAt` w `state.json`). Lista jest więc obejmowana po kilku dniach, a pojedynczy run robi tylko kilkadziesiąt zapytań. Przykład: 1000 ukrytych produktów i `sweep: 60` to pełny przegląd co ok. 17 runów.
-- Obniżka wykryta w ten sposób daje zwykły alert 📉. Pierwsze szczegóły produktu znanego dotąd tylko z ID zapisują cenę bez alertu.
-- Zapytania idą z przerwą 0,4–0,9 s. Po 3 porażkach z rzędu bot przerywa sprawdzanie (prawdopodobna blokada), a reszta czeka na następny run. Błąd sprawdzania nigdy nie psuje głównego przebiegu.
-- Jeśli w HTML nie ma definicji zapytania, `sweep` jest pomijany z ostrzeżeniem w logu.
-- To **prywatne API Zalando** (używane przez ich własną stronę). Może się zmienić bez uprzedzenia, wtedy `sweep` przestanie działać, a reszta bota dalej będzie działać jak przed włączeniem tej opcji.
-- Cena z karty (`displayPrice.trackingCurrentAmount`) jest tą samą ceną, którą widać na kafelku; porównanie dla 24 widocznych produktów sprawdza narzędzie diagnostyczne „🔎 Diagnostyka listingu”.

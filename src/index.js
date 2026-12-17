@@ -19,36 +19,49 @@ import { loadWatchlist, pageUrl } from './config.js';
 import { fetchHtml } from './http.js';
 import { parseListing } from './parser.js';
 import { findProductCardTemplate } from './graphql.js';
-import { pickSweepIds, sweepDetails } from './sweep.js';
+import { fetchDetails } from './details.js';
 import {
-  loadState, saveState, serializeState, diffWatch, revertFailedDeliveries, markFailure, hoursSince,
+  loadState, saveState, serializeState, diffWatch, knownIds, revertFailedDeliveries, markFailure, hoursSince,
 } from './state.js';
 import { validateWebhookUrl, sendAlerts, sendNotice, formatPln } from './discord.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_FAILURE_ALERT_HOURS = 6;
+// Ile stron listy przeglądamy najwyżej w jednym runie, szukając znanego produktu (zwykle wystarcza pierwsza).
+export const MAX_CRAWL_PAGES = 5;
 
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const defaultDelayMs = () => 2000 + Math.random() * 3000;
-const defaultSweepDelayMs = () => 400 + Math.random() * 500;
+const defaultDetailDelayMs = () => 400 + Math.random() * 500;
 
 function slugify(text) {
   return text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'watch';
 }
 
 /**
- * Pobiera i parsuje listing (1..watch.pages stron). Zwraca produkty bez duplikatów.
+ * Pobiera listing od pierwszej strony i szuka nowych produktów.
+ *
+ *  - Porównujemy ID wszystkich produktów strony (84, z czego tylko ~24 ma szczegóły w HTML) ze stanem.
+ *  - Jeśli na stronie nie ma ani jednego znanego produktu, wszystkie są nowe i idziemy na następną stronę
+ *    (do MAX_CRAWL_PAGES). Pierwszy run (zasiew) bierze tylko pierwszą stronę.
+ *  - Nowe produkty bez szczegółów w HTML dociągamy po ID zapytaniem GraphQL o kartę produktu.
  */
-async function scrapeWatch(watch, ctx) {
-  const all = new Map();
-  const pageStats = [];
-  let excluded = 0;
-  let pagesFetched = 0;
-  const listedOnly = new Set(); // ID z listy strony bez szczegółów w HTML
-  let cardTemplate = null; // definicja zapytania o kartę produktu (tylko gdy wpis ma "sweep")
-  let firstUrl = null;
+async function scrapeWatch(watch, prev, ctx) {
+  const seeding = !prev?.seededAt;
+  const known = knownIds(prev, ctx.now);
 
-  for (let page = 1; page <= watch.pages; page++) {
+  const details = new Map(); // id → produkt ze szczegółami (po filtrach), z HTML lub z zapytania o kartę
+  const seenIds = new Set();
+  const allIds = []; // wszystkie ID z przeglądanych stron, w kolejności listy
+  const hiddenIds = new Set(); // ID bez szczegółów w HTML
+  const filteredIds = new Set(); // widoczne produkty odrzucone przez "match"/"exclude"
+  const pageStats = [];
+  let cardTemplate = null;
+  let cardUrl = null;
+  let pagesFetched = 0;
+  let capped = false;
+
+  for (let page = 1; ; page++) {
     if (page > 1) await ctx.sleep(ctx.delayMs());
 
     const url = pageUrl(watch.url, page);
@@ -65,10 +78,10 @@ async function scrapeWatch(watch, ctx) {
     }
 
     const parsed = parseListing(res.html, url, { match: watch.match, exclude: watch.exclude });
-    pageStats.push({ page, url, source: parsed.source, items: parsed.items.length, ...parsed.stats });
+    pageStats.push({ page, url, source: parsed.source, items: parsed.items.length, ids: parsed.allIds.length, ...parsed.stats });
 
-    // Pusta strona to dopiero brak kafelków w ogóle; same odfiltrowane produkty to normalna sytuacja.
-    if (parsed.found === 0) {
+    // Pusta strona = brak jakichkolwiek produktów (same odfiltrowane to normalna sytuacja).
+    if (parsed.allIds.length === 0) {
       if (page === 1) {
         return {
           ok: false,
@@ -80,38 +93,92 @@ async function scrapeWatch(watch, ctx) {
       break;
     }
 
-    excluded += parsed.stats.excluded;
-    for (const id of parsed.undetailedIds) listedOnly.add(id);
-    if (watch.sweep > 0 && !cardTemplate) {
-      cardTemplate = findProductCardTemplate(res.html);
-      firstUrl = url;
-    }
-    let added = 0;
-    for (const item of parsed.items) {
-      if (!all.has(item.id)) {
-        all.set(item.id, item);
-        added++;
-      }
-    }
-    if (added === 0 && page > 1) {
-      ctx.log.warn(`  ⚠ Strona ${page} nie zawiera nowych produktów (parametr ?p= może nie działać) — przerywam paginację`);
+    const fresh = parsed.allIds.filter((id) => !seenIds.has(id));
+    if (fresh.length === 0 && page > 1) {
+      ctx.log.warn(`  ⚠ Strona ${page} nie zawiera nowych produktów (parametr ?p= może nie działać) — przerywam`);
       break;
     }
+    for (const id of fresh) {
+      seenIds.add(id);
+      allIds.push(id);
+    }
+    for (const item of parsed.items) if (!details.has(item.id)) details.set(item.id, item);
+    for (const id of parsed.undetailedIds) hiddenIds.add(id);
+    for (const id of parsed.filteredIds) filteredIds.add(id);
     pagesFetched = page;
+
+    if (!seeding && !cardTemplate && parsed.undetailedIds.some((id) => !known.has(id))) {
+      cardTemplate = findProductCardTemplate(res.html);
+      cardUrl = url;
+    }
+
+    if (seeding) break; // zasiew: tylko pierwsza strona, wszystko zapisujemy po cichu
+    if (parsed.allIds.some((id) => known.has(id))) break; // jest znany produkt → nowsze są wyżej
+    if (page >= MAX_CRAWL_PAGES) {
+      capped = true;
+      break;
+    }
   }
 
-  // Produkt bez szczegółów na jednej stronie mógł dostać je na innej (lista przesuwa się między pobraniami).
-  const undetailedIds = [...listedOnly].filter((id) => !all.has(id));
-  return { ok: true, items: [...all.values()], undetailedIds, excluded, pagesFetched, pageStats, cardTemplate, firstUrl };
+  // Nowe produkty bez szczegółów (nieznane, a nie dostały ich z HTML żadnej strony): dociągamy po ID.
+  const pendingIds = seeding ? [] : allIds.filter((id) => hiddenIds.has(id) && !details.has(id) && !known.has(id));
+  let fetchedInfo = { fetched: 0, failedIds: [], notTriedIds: [], aborted: false, noTemplate: false };
+  let detailFilteredIds = [];
+  if (pendingIds.length > 0) {
+    if (!cardTemplate) {
+      fetchedInfo = { ...fetchedInfo, failedIds: pendingIds, noTemplate: true };
+    } else {
+      const det = await fetchDetails({
+        ids: pendingIds,
+        template: cardTemplate,
+        baseUrl: cardUrl,
+        referer: cardUrl,
+        filters: { match: watch.match, exclude: watch.exclude },
+        sleep: ctx.sleep,
+        delayMs: ctx.detailDelayMs,
+        log: ctx.log,
+        fetchCard: ctx.fetchCard,
+      });
+      for (const item of det.items) details.set(item.id, item);
+      detailFilteredIds = det.filteredIds;
+      fetchedInfo = {
+        fetched: det.items.length + det.filteredIds.length,
+        failedIds: det.failedIds,
+        notTriedIds: det.notTriedIds,
+        aborted: det.aborted,
+        noTemplate: false,
+      };
+    }
+  }
+
+  // Produkty bez szczegółów, których nie udało się dociągnąć, zostają "nowe" (następny run spróbuje ponownie).
+  const unresolved = new Set([...fetchedInfo.failedIds, ...fetchedInfo.notTriedIds]);
+  const rank = new Map(allIds.map((id, i) => [id, i]));
+  const items = [...details.values()].sort((a, b) => rank.get(a.id) - rank.get(b.id));
+  const idOnlyIds = allIds.filter((id) => !details.has(id) && !unresolved.has(id));
+
+  return {
+    ok: true,
+    items,
+    idOnlyIds,
+    listed: allIds.length,
+    hidden: hiddenIds.size,
+    filtered: filteredIds.size + detailFilteredIds.length,
+    fetched: fetchedInfo.fetched,
+    unresolved: [...unresolved],
+    aborted: fetchedInfo.aborted,
+    noTemplate: fetchedInfo.noTemplate,
+    pagesFetched,
+    capped,
+    seeding,
+    pageStats,
+  };
 }
 
 function describeAlert(alert) {
   const { item } = alert;
   const price = item.price != null ? formatPln(item.price) : 'brak ceny';
   const size = item.size ? `, rozmiar ${item.size}` : '';
-  if (alert.type === 'price_drop') {
-    return `📉 ${item.name} — ${formatPln(alert.oldPrice)} → ${price}${size}\n     ${item.url ?? ''}`;
-  }
   return `🆕 ${item.name} — ${price}${size}\n     ${item.url ?? ''}`;
 }
 
@@ -131,7 +198,7 @@ export async function run(options = {}) {
     log: console,
     sleep: defaultSleep,
     delayMs: defaultDelayMs,
-    sweepDelayMs: defaultSweepDelayMs,
+    detailDelayMs: defaultDetailDelayMs,
     fetchCard: undefined,
     now: () => new Date(),
     fetchHtml,
@@ -170,10 +237,14 @@ export async function run(options = {}) {
 
     log.log(`\n▶ ${watch.label} [${watch.kind}]\n  ${watch.url}`);
 
-    const result = await scrapeWatch(watch, {
+    const prev = state.watches[watch.url];
+    const result = await scrapeWatch(watch, prev, {
       fetchHtml: (url) => o.fetchHtml(url),
+      fetchCard: o.fetchCard,
       sleep: o.sleep,
       delayMs: o.delayMs,
+      detailDelayMs: o.detailDelayMs,
+      now,
       debugDir: o.debug ? o.debugDir : null,
       slug: `${String(i + 1).padStart(2, '0')}-${slugify(watch.label)}`,
       log,
@@ -184,11 +255,9 @@ export async function run(options = {}) {
       if (result.ok) {
         for (const item of result.items.slice(0, 5)) log.log(`  • ${JSON.stringify(item)}`);
       }
-      summary.push({ label: watch.label, status: result.ok ? 'ok' : 'failed', items: result.items?.length ?? 0 });
+      summary.push({ label: watch.label, status: result.ok ? 'ok' : 'failed', items: result.listed ?? 0 });
       continue;
     }
-
-    const prev = state.watches[watch.url];
 
     // ── Porażka: stan zostaje, alarmujemy dopiero po dłuższej awarii ──────────
     if (!result.ok) {
@@ -217,48 +286,25 @@ export async function run(options = {}) {
       continue;
     }
 
-    // ── Ceny ukrytych produktów (opcjonalnie): dociągamy szczegóły przez GraphQL ───
-    let attemptedIds = [];
-    let sweepNote = '';
-    if (watch.sweep > 0 && result.undetailedIds.length > 0) {
-      if (!result.cardTemplate) {
-        log.warn('  ⚠ sweep: w HTML nie ma definicji zapytania o kartę produktu — pomijam sprawdzanie ukrytych produktów');
-      } else {
-        const ids = pickSweepIds(result.undetailedIds, prev?.items ?? {}, watch.sweep);
-        const sw = await sweepDetails({
-          ids,
-          template: result.cardTemplate,
-          baseUrl: result.firstUrl,
-          referer: result.firstUrl,
-          filters: { match: watch.match, exclude: watch.exclude },
-          sleep: o.sleep,
-          delayMs: o.sweepDelayMs,
-          log,
-          fetchCard: o.fetchCard,
-        });
-        const got = new Set(sw.items.map((it) => it.id));
-        result.items.push(...sw.items);
-        result.undetailedIds = result.undetailedIds.filter((id) => !got.has(id));
-        result.excluded += sw.excluded;
-        attemptedIds = sw.attemptedIds;
-        sweepNote = ` (sprawdzono ukryte: ${sw.attemptedIds.length - sw.failures}/${ids.length}`
-          + `${sw.failures ? `, błędów: ${sw.failures}` : ''}${sw.aborted ? ', przerwano po kolejnych błędach' : ''})`;
-      }
-    }
-
     // ── Sukces: diff ze stanem ────────────────────────────────────────────────
-    const { next, alerts, seeding, widened, gap } = diffWatch(prev, watch, result.items, now, {
-      hiddenItems: result.excluded,
-      pagesFetched: result.pagesFetched,
-      undetailedIds: result.undetailedIds,
-      attemptedIds,
-    });
+    const { next, alerts, seeding } = diffWatch(prev, watch, result.items, now, { idOnlyIds: result.idOnlyIds });
     log.log(
-      `  ✓ Znaleziono produktów: ${result.items.length}`
-      + `${result.undetailedIds.length ? ` (+${result.undetailedIds.length} z samym ID — szczegóły ładuje dopiero przeglądarka)` : ''}${sweepNote}`
-      + `${result.excluded ? ` (pominięto przez "exclude": ${result.excluded})` : ''}`
-      + `${widened ? ` (zakres rozszerzony do ${result.pagesFetched} stron — zasiewam nowe pozycje, bez alertów)` : seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`,
+      `  ✓ Produktów na liście: ${result.listed}`
+      + ` (ze szczegółami: ${result.items.length}${result.hidden ? `, tylko ID: ${result.hidden}` : ''})`
+      + `${result.pagesFetched > 1 ? `, przejrzano stron: ${result.pagesFetched}` : ''}`
+      + `${result.fetched ? `, dociągnięto szczegóły po ID: ${result.fetched}` : ''}`
+      + `${result.filtered ? `, pominięto przez filtry: ${result.filtered}` : ''}`
+      + `${seeding ? ' (pierwszy run — zasiewam stan, bez alertów)' : ''}`,
     );
+
+    if (result.unresolved.length > 0) {
+      const why = result.noTemplate
+        ? 'w HTML nie ma definicji zapytania o kartę produktu'
+        : result.aborted ? 'przerwano po kolejnych błędach' : 'nie udało się lub limit na run';
+      const warning = `nie dociągnięto szczegółów ${result.unresolved.length} nowych produktów (${why}) — spróbuję przy następnym runie`;
+      log.warn(`  ⚠ ${warning}`);
+      log.log(`::warning title=${watch.label}::${warning}`);
+    }
 
     let delivered = alerts;
     if (alerts.length > 0) {
@@ -275,18 +321,14 @@ export async function run(options = {}) {
       log.log('  ✓ Bez zmian');
     }
 
-    // Wszystkie produkty z pobranej strony są nowe: między runami mogło ich przybyć więcej,
-    // niż mieści strona, więc część nowości mogła nas ominąć.
-    if (gap) {
-      const warning = `wszystkie ${result.items.length} produktów z pobranej strony są nowe, więc część nowości mogła się nie zmieścić na liście`;
+    // Nawet po MAX_CRAWL_PAGES stronach nie trafiliśmy na znany produkt: nowości było więcej,
+    // niż przeglądamy w jednym runie, więc starsze mogły nas ominąć.
+    if (result.capped) {
+      const warning = `na ${result.pagesFetched} przejrzanych stronach nie ma żadnego znanego produktu, więc część nowości mogła zostać pominięta`;
       log.warn(`  ⚠ ${warning}`);
       log.log(`::warning title=${watch.label}::${warning}`);
       if (!o.dryRun) {
-        await sendNotice(
-          webhookUrl,
-          `⚠️ **${watch.label}** — ${warning}. Uruchamiaj częściej albo zwiększ w tym wpisie \`"pages"\`.`,
-          discordOpts,
-        );
+        await sendNotice(webhookUrl, `⚠️ **${watch.label}** — ${warning}. Uruchamiaj częściej.`, discordOpts);
       }
     }
 
@@ -297,7 +339,7 @@ export async function run(options = {}) {
 
     if (!o.dryRun) state.watches[watch.url] = next;
     await persist();
-    summary.push({ label: watch.label, status: 'ok', items: result.items.length, alerts: delivered.length, seeded: seeding, gap });
+    summary.push({ label: watch.label, status: 'ok', items: result.listed, alerts: delivered.length, seeded: seeding, capped: result.capped });
   }
 
   return summary;

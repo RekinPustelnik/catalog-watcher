@@ -3,11 +3,10 @@ import assert from 'node:assert/strict';
 import { validateWebhookUrl, buildEmbed, sendAlerts, sendNotice, MAX_ALERTS_PER_WATCH } from '../src/discord.js';
 import { silentLog } from './helpers.js';
 
-const watch = { label: 'JC pre-owned', kind: 'preowned', alerts: ['new', 'price_drop'] };
-const mk = (n, type = 'new') => ({
-  type,
+const watch = { label: 'JC pre-owned', kind: 'preowned' };
+const mk = (n) => ({
+  type: 'new',
   item: { id: `id${n}`, name: `Botki ${n}`, url: `https://www.zalando.pl/x-${n}.html`, price: 189, size: '38', image: 'https://img01.ztat.net/a.jpg' },
-  ...(type === 'price_drop' ? { oldPrice: 250 } : {}),
 });
 const WEBHOOK = 'https://discord.com/api/webhooks/123/secret-token';
 
@@ -34,17 +33,14 @@ test('validateWebhookUrl akceptuje discord.com i odrzuca resztę, bez ujawniania
   }
 });
 
-test('buildEmbed: nowy produkt i spadek ceny', () => {
+test('buildEmbed: nowy produkt z ceną, rozmiarem i zdjęciem', () => {
   const n = buildEmbed(mk(1), watch);
   assert.match(n.title, /🆕 Botki 1/);
   assert.equal(n.url, 'https://www.zalando.pl/x-1.html');
   assert.equal(n.thumbnail.url, 'https://img01.ztat.net/a.jpg');
   assert.equal(n.fields.find((f) => f.name === 'Rozmiar').value, '38');
   assert.equal(n.footer.text, 'JC pre-owned');
-
-  const d = buildEmbed(mk(2, 'price_drop'), watch);
-  assert.match(d.title, /📉/);
-  assert.match(d.fields[0].value, /−24%/);
+  assert.match(n.fields.find((f) => f.name === 'Cena').value, /189/);
 });
 
 test('sendAlerts: 12 alertów to dwie wiadomości (10 + 2), z nagłówkiem tylko w pierwszej', async () => {

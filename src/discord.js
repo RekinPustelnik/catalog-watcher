@@ -7,7 +7,7 @@ const EMBEDS_PER_MESSAGE = 10; // limit Discorda
 const MAX_RATE_LIMIT_RETRIES = 3;
 
 const WEBHOOK_HOSTS = new Set(['discord.com', 'discordapp.com', 'canary.discord.com', 'ptb.discord.com']);
-const COLORS = { new: 0x2ecc71, price_drop: 0xe67e22 };
+const NEW_COLOR = 0x2ecc71;
 
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -38,23 +38,12 @@ export function buildEmbed(alert, watch) {
   const { item } = alert;
   const fields = [];
 
-  if (item.price != null) {
-    if (alert.type === 'price_drop' && alert.oldPrice) {
-      const pct = Math.round((1 - item.price / alert.oldPrice) * 100);
-      fields.push({
-        name: 'Cena',
-        value: `~~${formatPln(alert.oldPrice)}~~ → **${formatPln(item.price)}** (−${pct}%)`,
-        inline: true,
-      });
-    } else {
-      fields.push({ name: 'Cena', value: `**${formatPln(item.price)}**`, inline: true });
-    }
-  }
+  if (item.price != null) fields.push({ name: 'Cena', value: `**${formatPln(item.price)}**`, inline: true });
   if (item.size) fields.push({ name: 'Rozmiar', value: truncate(item.size, 100), inline: true });
 
   const embed = {
-    title: truncate(`${alert.type === 'new' ? '🆕' : '📉'} ${item.name}`, 256),
-    color: COLORS[alert.type] ?? COLORS.new,
+    title: truncate(`🆕 ${item.name}`, 256),
+    color: NEW_COLOR,
     footer: { text: truncate(watch.label, 200) },
   };
   if (item.description) embed.description = truncate(item.description, 300);
@@ -91,12 +80,7 @@ async function postJson(webhookUrl, payload, { fetchImpl, sleep }) {
 }
 
 function headline(watch, alerts, shown) {
-  const nNew = alerts.filter((a) => a.type === 'new').length;
-  const nDrop = alerts.filter((a) => a.type === 'price_drop').length;
-  const parts = [];
-  if (nNew) parts.push(`nowe: ${nNew}`);
-  if (nDrop) parts.push(`obniżki: ${nDrop}`);
-  let text = `**${watch.label}** — ${parts.join(', ')}`;
+  let text = `**${watch.label}** — nowe: ${alerts.length}`;
   if (shown < alerts.length) text += ` (pokazano ${shown} z ${alerts.length}, resztę zobaczysz w katalogu)`;
   return truncate(text, 1900);
 }

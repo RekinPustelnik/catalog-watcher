@@ -5,9 +5,8 @@
 import { readFile } from 'node:fs/promises';
 
 export const KINDS = ['catalog', 'preowned'];
-export const ALERT_TYPES = ['new', 'price_drop'];
-export const MAX_PAGES = 20;
-export const MAX_SWEEP = 200;
+// Pola z wcześniejszych wersji: zamiast je po cichu ignorować, zgłaszamy błąd z wyjaśnieniem.
+const REMOVED_FIELDS = ['alerts', 'pages', 'sweep'];
 export const SORT_NEWEST = 'activation_date'; // Zalando: ?order=activation_date = sortuj od najnowszych
 
 const ZALANDO_HOST = /(^|\.)zalando\.[a-z]{2,3}(\.[a-z]{2})?$/i;
@@ -35,7 +34,7 @@ export function normalizeWatch(raw, index) {
   url.hash = '';
 
   // Do każdego adresu dopisujemy sortowanie od najnowszych (chyba że adres ma już własne "order"
-  // albo wpis ma "autoSort": false). Pobieramy tylko pierwszą stronę, więc kolejność ma znaczenie.
+  // albo wpis ma "autoSort": false). Nowości szukamy od początku listy, więc kolejność ma znaczenie.
   const autoSort = raw.autoSort ?? true;
   if (typeof autoSort !== 'boolean') {
     throw new Error(`${where}: "autoSort" musi być true albo false`);
@@ -49,21 +48,13 @@ export function normalizeWatch(raw, index) {
     throw new Error(`${where}: "kind" musi być jednym z: ${KINDS.join(', ')}`);
   }
 
-  const alerts = raw.alerts ?? ['new', 'price_drop'];
-  if (!Array.isArray(alerts) || alerts.length === 0 || alerts.some((a) => !ALERT_TYPES.includes(a))) {
-    throw new Error(`${where}: "alerts" musi być niepustą tablicą z: ${ALERT_TYPES.join(', ')}`);
-  }
-
-  const pages = raw.pages ?? 1;
-  if (!Number.isInteger(pages) || pages < 1 || pages > MAX_PAGES) {
-    throw new Error(`${where}: "pages" musi być liczbą całkowitą od 1 do ${MAX_PAGES}`);
-  }
-
-  // "sweep": ile produktów bez szczegółów w HTML (ukrytych na stronie) dociągnąć w jednym runie, żeby
-  // sprawdzić ich cenę. 0 = wyłączone.
-  const sweep = raw.sweep ?? 0;
-  if (!Number.isInteger(sweep) || sweep < 0 || sweep > MAX_SWEEP) {
-    throw new Error(`${where}: "sweep" musi być liczbą całkowitą od 0 do ${MAX_SWEEP}`);
+  for (const field of REMOVED_FIELDS) {
+    if (field in raw) {
+      throw new Error(
+        `${where}: pole "${field}" nie jest już obsługiwane (obniżki cen zostały usunięte, a lista jest przeglądana `
+        + 'automatycznie, aż do znanych produktów) — usuń je z watchlist.json',
+      );
+    }
   }
 
   const match = raw.match ?? null;
@@ -84,9 +75,6 @@ export function normalizeWatch(raw, index) {
     label,
     url: url.href,
     kind,
-    alerts,
-    pages,
-    sweep,
     match: match ? match.trim() : null,
     exclude: exclude.map((e) => e.trim()),
   };
