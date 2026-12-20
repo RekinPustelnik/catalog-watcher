@@ -2,8 +2,12 @@
 // discord.js — powiadomienia przez webhook Discorda
 // =============================================================================
 
-export const MAX_ALERTS_PER_WATCH = 20;
+// Bezpiecznik, a nie realne ograniczenie: jeden przebieg zwraca najwyżej ok. 200 nowych produktów
+// (MAX_CRAWL_PAGES × 84 na stronę, szczegóły ukrytych ID ograniczone osobnym limitem).
+export const MAX_ALERTS_PER_WATCH = 250;
 const EMBEDS_PER_MESSAGE = 10; // limit Discorda
+const MAX_EMBED_CHARS_PER_MESSAGE = 5500; // limit Discorda: 6000 znaków w embedach jednej wiadomości
+const PAUSE_BETWEEN_MESSAGES_MS = 700; // webhooki mają limit ok. 5 żądań / 2 s
 const MAX_RATE_LIMIT_RETRIES = 3;
 
 const WEBHOOK_HOSTS = new Set(['discord.com', 'discordapp.com', 'canary.discord.com', 'ptb.discord.com']);
@@ -53,6 +57,32 @@ export function buildEmbed(alert, watch) {
   return embed;
 }
 
+/** Liczba znaków, którą Discord wlicza do limitu 6000 na wiadomość. */
+export function embedLength(embed) {
+  let n = (embed.title?.length ?? 0) + (embed.description?.length ?? 0) + (embed.footer?.text?.length ?? 0);
+  for (const f of embed.fields ?? []) n += f.name.length + f.value.length;
+  return n;
+}
+
+/** Dzieli embedy na wiadomości: do 10 sztuk i do 5500 znaków łącznie. */
+function chunkEmbeds(entries) {
+  const chunks = [];
+  let current = [];
+  let chars = 0;
+  for (const entry of entries) {
+    const len = embedLength(entry.embed);
+    if (current.length && (current.length >= EMBEDS_PER_MESSAGE || chars + len > MAX_EMBED_CHARS_PER_MESSAGE)) {
+      chunks.push(current);
+      current = [];
+      chars = 0;
+    }
+    current.push(entry);
+    chars += len;
+  }
+  if (current.length) chunks.push(current);
+  return chunks;
+}
+
 async function postJson(webhookUrl, payload, { fetchImpl, sleep }) {
   for (let attempt = 0; attempt <= MAX_RATE_LIMIT_RETRIES; attempt++) {
     const response = await fetchImpl(webhookUrl, {
@@ -86,9 +116,9 @@ function headline(watch, alerts, shown) {
 }
 
 /**
- * Wysyła alerty (po maks. 10 embedów w wiadomości, maks. MAX_ALERTS_PER_WATCH na wpis).
- * Alerty ponad limit są streszczone w nagłówku i liczone jako dostarczone,
- * jeśli udała się pierwsza wiadomość.
+ * Wysyła wszystkie alerty (wiadomości po maks. 10 embedów i 5500 znaków, z krótką przerwą
+ * między wiadomościami). Ponad MAX_ALERTS_PER_WATCH (bezpiecznik) nadmiar jest streszczony
+ * w nagłówku i liczony jako dostarczony, jeśli udała się pierwsza wiadomość.
  *
  * @returns {Promise<{ sent: object[], failed: object[] }>}
  */
@@ -102,21 +132,24 @@ export async function sendAlerts(webhookUrl, watch, alerts, options = {}) {
   const failed = [];
   let firstBatchOk = false;
 
-  for (let i = 0; i < visible.length; i += EMBEDS_PER_MESSAGE) {
-    const batch = visible.slice(i, i + EMBEDS_PER_MESSAGE);
+  const chunks = chunkEmbeds(visible.map((alert) => ({ alert, embed: buildEmbed(alert, watch) })));
+
+  for (let i = 0; i < chunks.length; i++) {
+    const batch = chunks[i];
     const payload = {
       username: 'Catalog Watcher',
       allowed_mentions: { parse: [] },
-      embeds: batch.map((alert) => buildEmbed(alert, watch)),
+      embeds: batch.map((entry) => entry.embed),
     };
     if (i === 0) payload.content = headline(watch, alerts, visible.length);
+    if (i > 0) await ctx.sleep(PAUSE_BETWEEN_MESSAGES_MS);
 
     try {
       await postJson(webhookUrl, payload, ctx);
-      sent.push(...batch);
+      sent.push(...batch.map((entry) => entry.alert));
       if (i === 0) firstBatchOk = true;
     } catch (err) {
-      failed.push(...batch);
+      failed.push(...batch.map((entry) => entry.alert));
       log.error(`  ✗ Nie udało się wysłać alertów na Discord: ${err.message}`);
     }
   }

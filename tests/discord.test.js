@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateWebhookUrl, buildEmbed, sendAlerts, sendNotice, MAX_ALERTS_PER_WATCH } from '../src/discord.js';
+import { validateWebhookUrl, buildEmbed, sendAlerts, sendNotice, embedLength, MAX_ALERTS_PER_WATCH } from '../src/discord.js';
 import { silentLog } from './helpers.js';
 
 const watch = { label: 'JC pre-owned', kind: 'preowned' };
@@ -66,6 +66,33 @@ test('sendAlerts: nadmiar ponad limit jest streszczony i liczony jako dostarczon
   const embeds = fetchImpl.calls.reduce((n, c) => n + c.body.embeds.length, 0);
   assert.equal(embeds, MAX_ALERTS_PER_WATCH);
   assert.match(fetchImpl.calls[0].body.content, new RegExp(`pokazano ${MAX_ALERTS_PER_WATCH} z ${total}`));
+});
+
+test('sendAlerts: 37 alertów trafia na Discord w całości (4 wiadomości, z przerwami), bez „pokazano”', async () => {
+  const fetchImpl = recorder();
+  const waits = [];
+  const alerts = Array.from({ length: 37 }, (_, i) => mk(i));
+  const { sent, failed } = await sendAlerts(WEBHOOK, watch, alerts, { fetchImpl, sleep: async (ms) => waits.push(ms), log: silentLog });
+  assert.equal(sent.length, 37);
+  assert.equal(failed.length, 0);
+  assert.deepEqual(fetchImpl.calls.map((c) => c.body.embeds.length), [10, 10, 10, 7]);
+  assert.match(fetchImpl.calls[0].body.content, /nowe: 37$/);
+  assert.equal(waits.length, 3);
+});
+
+test('sendAlerts: długie embedy są dzielone tak, by wiadomość nie przekroczyła 6000 znaków', async () => {
+  const fetchImpl = recorder();
+  const long = (n) => ({ type: 'new', item: { ...mk(n).item, description: 'x'.repeat(300), name: 'N'.repeat(240) } });
+  const { sent, failed } = await sendAlerts(WEBHOOK, watch, Array.from({ length: 12 }, (_, i) => long(i)), { fetchImpl, sleep: async () => {}, log: silentLog });
+  assert.equal(sent.length, 12);
+  assert.equal(failed.length, 0);
+  assert.ok(fetchImpl.calls.length >= 2, "powinny być co najmniej 2 wiadomości (12 embedów po ok. 580 znaków)");
+  for (const call of fetchImpl.calls) {
+    const chars = call.body.embeds.reduce((n, e) => n + embedLength(e), 0);
+    assert.ok(chars <= 6000, `wiadomość ma ${chars} znaków`);
+    assert.ok(call.body.embeds.length <= 10);
+  }
+  assert.equal(fetchImpl.calls.reduce((n, c) => n + c.body.embeds.length, 0), 12);
 });
 
 test('sendAlerts: 429 jest ponawiane po retry_after', async () => {
