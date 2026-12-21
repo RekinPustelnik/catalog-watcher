@@ -272,7 +272,8 @@
           "firstSeen": "2026-12-15",
           "lastSeen": "2026-12-21"
         }
-      }
+      },
+      "failingSince": "2026-12-21T11:01:27.636Z"
     },
     "https://www.zalando.pl/kobiety-obuwie-pre-owned/converse__rozmiar-37/?order=activation_date": {
       "label": "Converse (pre-owned, rozmiar 37)",
@@ -416,7 +417,8 @@
         },
         "zir03rqwq-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-21"
+          "lastSeen": "2026-12-21",
+          "name": "Converse Sneakersy Niskie Black"
         },
         "zir03ikcf-001": {
           "firstSeen": "2026-12-15",
