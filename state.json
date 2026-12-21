@@ -141,8 +141,7 @@
           "firstSeen": "2026-12-20",
           "lastSeen": "2026-12-21"
         }
-      },
-      "failingSince": "2026-12-21T17:01:25.713Z"
+      }
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
@@ -545,6 +544,31 @@
           "name": "Converse Sneakersy Niskie White",
           "firstSeen": "2026-12-15",
           "lastSeen": "2026-12-19"
+        },
+        "zir03ptpp-001": {
+          "name": "Converse Sneakersy Niskie White",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-21"
+        },
+        "zir03o36m-001": {
+          "name": "Converse Sneakersy Wysokie Black",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-21"
+        },
+        "zir03pth5-001": {
+          "name": "Converse Sneakersy Niskie Yellow",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-21"
+        },
+        "zir03r5nh-001": {
+          "name": "Converse Sneakersy Niskie Gold Coloured",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-21"
+        },
+        "zir03keht-001": {
+          "name": "Converse Sneakersy Wysokie Brown",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-21"
         }
       }
     },
@@ -645,6 +669,11 @@
         },
         "zir040aru-001": {
           "name": "Ivy Park Bluza Mottled Grey",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-21"
+        },
+        "zir040tda-001": {
+          "name": "Ivy Park Bluza Black",
           "firstSeen": "2026-12-21",
           "lastSeen": "2026-12-21"
         }
