@@ -141,7 +141,8 @@
           "firstSeen": "2026-12-20",
           "lastSeen": "2026-12-21"
         }
-      }
+      },
+      "failingSince": "2026-12-21T17:01:25.713Z"
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
@@ -271,9 +272,13 @@
         "je711b035-d11": {
           "firstSeen": "2026-12-15",
           "lastSeen": "2026-12-21"
+        },
+        "je711n079-q11": {
+          "name": "Jeffrey Campbell Texarkana Kowbojki I Obuwie Motocyklowe Blackblue",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-21"
         }
-      },
-      "failingSince": "2026-12-21T11:01:27.636Z"
+      }
     },
     "https://www.zalando.pl/kobiety-obuwie-pre-owned/converse__rozmiar-37/?order=activation_date": {
       "label": "Converse (pre-owned, rozmiar 37)",
@@ -416,9 +421,9 @@
           "lastSeen": "2026-12-21"
         },
         "zir03rqwq-001": {
+          "name": "Converse Sneakersy Niskie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-21",
-          "name": "Converse Sneakersy Niskie Black"
+          "lastSeen": "2026-12-21"
         },
         "zir03ikcf-001": {
           "firstSeen": "2026-12-15",
@@ -636,6 +641,11 @@
         "zir04896o-001": {
           "name": "Ivy Park Bluza Dark Blue",
           "firstSeen": "2026-12-20",
+          "lastSeen": "2026-12-21"
+        },
+        "zir040aru-001": {
+          "name": "Ivy Park Bluza Mottled Grey",
+          "firstSeen": "2026-12-21",
           "lastSeen": "2026-12-21"
         }
       }
