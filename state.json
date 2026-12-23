@@ -277,8 +277,7 @@
           "firstSeen": "2026-12-21",
           "lastSeen": "2026-12-23"
         }
-      },
-      "failingSince": "2026-12-23T11:01:27.837Z"
+      }
     },
     "https://www.zalando.pl/kobiety-obuwie-pre-owned/converse__rozmiar-37/?order=activation_date": {
       "label": "Converse (pre-owned, rozmiar 37)",
@@ -498,9 +497,9 @@
           "lastSeen": "2026-12-23"
         },
         "zir03yrmt-001": {
+          "name": "Converse Sneakersy Wysokie White",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-23",
-          "name": "Converse Sneakersy Wysokie White"
+          "lastSeen": "2026-12-23"
         },
         "zir03r8cv-001": {
           "name": "Converse Sneakersy Niskie Black",
@@ -516,9 +515,9 @@
           "lastSeen": "2026-12-23"
         },
         "zir03h02j-001": {
+          "name": "Converse Sneakersy Niskie Beige",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-23",
-          "name": "Converse Sneakersy Niskie Beige"
+          "lastSeen": "2026-12-23"
         },
         "zir03w4rf-001": {
           "firstSeen": "2026-12-15",
