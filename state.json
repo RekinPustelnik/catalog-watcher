@@ -145,9 +145,13 @@
           "name": "Jeffrey Campbell Botki Na Platformie Red",
           "firstSeen": "2026-12-24",
           "lastSeen": "2026-12-24"
+        },
+        "zir03f1yw-001": {
+          "name": "Jeffrey Campbell Botki Sznurowane Blue",
+          "firstSeen": "2026-12-24",
+          "lastSeen": "2026-12-24"
         }
-      },
-      "failingSince": "2026-12-24T11:01:38.653Z"
+      }
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
@@ -716,8 +720,7 @@
           "firstSeen": "2026-12-21",
           "lastSeen": "2026-12-24"
         }
-      },
-      "failingSince": "2026-12-24T11:01:50.826Z"
+      }
     }
   }
 }
