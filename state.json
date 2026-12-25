@@ -151,7 +151,8 @@
           "firstSeen": "2026-12-24",
           "lastSeen": "2026-12-25"
         }
-      }
+      },
+      "failingSince": "2026-12-25T23:01:28.257Z"
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
