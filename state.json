@@ -288,7 +288,8 @@
           "firstSeen": "2026-12-21",
           "lastSeen": "2026-12-25"
         }
-      }
+      },
+      "failingSince": "2026-12-26T05:01:23.408Z"
     },
     "https://www.zalando.pl/kobiety-obuwie-pre-owned/converse__rozmiar-37/?order=activation_date": {
       "label": "Converse (pre-owned, rozmiar 37)",
@@ -629,7 +630,8 @@
           "firstSeen": "2026-12-24",
           "lastSeen": "2026-12-25"
         }
-      }
+      },
+      "failingSince": "2026-12-26T05:01:27.283Z"
     },
     "https://www.zalando.pl/kobiety-odziez-pre-owned/ivy-park/?order=activation_date": {
       "label": "Ivy Park (pre-owned)",
@@ -639,37 +641,37 @@
         "zir044b1g-001": {
           "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir045fvs-001": {
           "name": "Ivy Park Spodnie Dresowe Mottled Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir0436vp-001": {
           "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir040851-001": {
           "name": "Ivy Park Bluza Olive",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir03phkd-001": {
           "name": "Ivy Park Bluza Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir03hteg-001": {
           "name": "Ivy Park Koszulka Sportowa Dark Blue",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir040qmp-001": {
           "name": "Ivy Park T Shirt Z Nadrukiem Mottled Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir03uqhj-001": {
           "name": "Ivy Park T Shirt Z Nadrukiem Silver Coloured",
@@ -679,52 +681,52 @@
         "zir03qph2-001": {
           "name": "Ivy Park Bluza Mottled Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir03z1w4-001": {
           "name": "Ivy Park Bluza Mottled Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir03q8l1-001": {
           "name": "Ivy Park Szorty Coral",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir039le8-001": {
           "name": "Ivy Park Top Multi Coloured",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir037bjs-001": {
           "name": "Ivy Park Koszulka Sportowa Dark Blue",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir03u4d1-001": {
           "name": "Ivy Park Bluza Mottled Light Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir03omrp-001": {
           "name": "Ivy Park Bluza Mottled Light Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir046jf0-001": {
           "name": "Ivy Park Bluza Yellow",
           "firstSeen": "2026-12-18",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir047vx5-001": {
           "name": "Ivy Park Bluza Z Kapturem Black",
           "firstSeen": "2026-12-20",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir04896o-001": {
           "name": "Ivy Park Bluza Dark Blue",
           "firstSeen": "2026-12-20",
-          "lastSeen": "2026-12-25"
+          "lastSeen": "2026-12-26"
         },
         "zir040aru-001": {
           "name": "Ivy Park Bluza Mottled Grey",
