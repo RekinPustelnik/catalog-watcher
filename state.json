@@ -161,7 +161,8 @@
           "firstSeen": "2026-12-28",
           "lastSeen": "2026-12-28"
         }
-      }
+      },
+      "failingSince": "2026-12-28T23:01:35.041Z"
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
@@ -778,6 +779,11 @@
         "zir048aql-001": {
           "name": "Ivy Park Spodnie Dresowe Mottled Light Grey",
           "firstSeen": "2026-12-26",
+          "lastSeen": "2026-12-28"
+        },
+        "zir03ww9e-001": {
+          "name": "Ivy Park Bluza Mottled Grey",
+          "firstSeen": "2026-12-28",
           "lastSeen": "2026-12-28"
         }
       }
