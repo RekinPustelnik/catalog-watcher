@@ -166,7 +166,8 @@
           "firstSeen": "2026-12-29",
           "lastSeen": "2026-12-29"
         }
-      }
+      },
+      "failingSince": "2026-12-29T23:01:31.718Z"
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
@@ -303,7 +304,8 @@
           "lastSeen": "2026-12-29"
         }
       },
-      "failingSince": "2026-12-29T11:01:33.914Z"
+      "failingSince": "2026-12-29T11:01:33.914Z",
+      "failureNotified": true
     },
     "https://www.zalando.pl/kobiety-obuwie-pre-owned/converse__rozmiar-37/?order=activation_date": {
       "label": "Converse (pre-owned, rozmiar 37)",
@@ -674,8 +676,7 @@
           "firstSeen": "2026-12-27",
           "lastSeen": "2026-12-29"
         }
-      },
-      "failingSince": "2026-12-29T17:01:34.347Z"
+      }
     },
     "https://www.zalando.pl/kobiety-odziez-pre-owned/ivy-park/?order=activation_date": {
       "label": "Ivy Park (pre-owned)",
@@ -791,9 +792,18 @@
           "name": "Ivy Park Bluza Mottled Grey",
           "firstSeen": "2026-12-28",
           "lastSeen": "2026-12-29"
+        },
+        "zir0425a3-001": {
+          "name": "Ivy Park Spodnie Dresowe Mottled Light Grey",
+          "firstSeen": "2026-12-29",
+          "lastSeen": "2026-12-29"
+        },
+        "zir03axu7-001": {
+          "name": "Ivy Park Bluzka Z Dlugim Rekawem Black",
+          "firstSeen": "2026-12-29",
+          "lastSeen": "2026-12-29"
         }
-      },
-      "failingSince": "2026-12-29T17:01:39.778Z"
+      }
     }
   }
 }
