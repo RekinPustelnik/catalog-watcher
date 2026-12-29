@@ -166,7 +166,8 @@
           "firstSeen": "2026-12-29",
           "lastSeen": "2026-12-29"
         }
-      }
+      },
+      "failingSince": "2026-12-29T11:01:32.315Z"
     },
     "https://www.zalando.pl/jeffrey-campbell/?order=activation_date": {
       "label": "Jeffrey Campbell",
@@ -302,7 +303,8 @@
           "firstSeen": "2026-12-21",
           "lastSeen": "2026-12-29"
         }
-      }
+      },
+      "failingSince": "2026-12-29T11:01:33.914Z"
     },
     "https://www.zalando.pl/kobiety-obuwie-pre-owned/converse__rozmiar-37/?order=activation_date": {
       "label": "Converse (pre-owned, rozmiar 37)",
@@ -312,47 +314,47 @@
         "zir04674u-001": {
           "name": "Converse Sneakersy Wysokie Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03wn8v-001": {
           "name": "Converse Sneakersy Niskie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03z6v9-001": {
           "name": "Converse Sneakersy Wysokie Off White",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03xzgv-001": {
           "name": "Converse Sneakersy Niskie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03xvaz-001": {
           "name": "Converse Sneakersy Niskie White",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir046btq-001": {
           "name": "Converse Sneakersy Wysokie Orange",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03udod-001": {
           "name": "Converse Sneakersy Niskie Light Pink",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ys26-001": {
           "name": "Converse Sneakersy Wysokie Off White",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03viy7-001": {
           "name": "Converse Sneakersy Wysokie Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03zabg-001": {
           "name": "Converse Sneakersy Wysokie Black",
@@ -362,191 +364,191 @@
         "zir045mb1-001": {
           "name": "Converse Sneakersy Wysokie Beige",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03zlsx-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03wj5p-001": {
           "name": "Converse Sneakersy Wysokie Bordeaux",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ob5v-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03u4im-001": {
           "name": "Converse Sneakersy Wysokie Pink",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir043kio-001": {
           "name": "Converse Sneakersy Niskie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03reai-001": {
           "name": "Converse Sneakersy Wysokie White",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03wkqz-001": {
           "name": "Converse Czolenka Na Platformie Brown",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ybaj-001": {
           "name": "Converse Sneakersy Wysokie Light Pink",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03jsu3-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ykn9-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03zcvl-001": {
           "name": "Converse Sneakersy Wysokie Red",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ji3f-001": {
           "name": "Converse Sneakersy Wysokie Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03owvx-001": {
           "name": "Converse Sneakersy Wysokie Beige",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03zs29-001": {
           "name": "Converse Sneakersy Wysokie Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03vtsy-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03owvw-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03rqwq-001": {
           "name": "Converse Sneakersy Niskie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ikcf-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03hfoo-001": {
           "name": "Converse Sneakersy Wysokie Pink",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03re8e-001": {
           "name": "Converse Sneakersy Wysokie Light Pink",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03syt1-001": {
           "name": "Converse Sneakersy Wysokie Sand",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir0343jq-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03cbjq-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir0425p7-001": {
           "name": "Converse Sneakersy Wysokie Beige",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir031s9g-001": {
           "name": "Converse Sneakersy Niskie Dark Blue",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03z4z5-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03cm2q-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03x5xe-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir02m94a-001": {
           "name": "Converse Sneakersy Niskie Dark Grey",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ohnd-001": {
           "name": "Converse Sneakersy Niskie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03z4r8-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir034gm6-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03u7c0-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03yrmt-001": {
           "name": "Converse Sneakersy Wysokie White",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03r8cv-001": {
           "name": "Converse Sneakersy Niskie Black",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03g8u3-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ojbe-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03h02j-001": {
           "name": "Converse Sneakersy Niskie Beige",
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03w4rf-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03l148-001": {
           "firstSeen": "2026-12-15",
@@ -554,19 +556,19 @@
         },
         "zir03qs5e-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03a6cm-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir035xwb-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03fkuc-001": {
           "firstSeen": "2026-12-15",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ukq8-001": {
           "name": "Converse Sneakersy Niskie White",
@@ -581,17 +583,17 @@
         "zir03o36m-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-21",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03pth5-001": {
           "name": "Converse Sneakersy Niskie Yellow",
           "firstSeen": "2026-12-21",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03r5nh-001": {
           "name": "Converse Sneakersy Niskie Gold Coloured",
           "firstSeen": "2026-12-21",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03keht-001": {
           "name": "Converse Sneakersy Wysokie Brown",
@@ -601,12 +603,12 @@
         "zir03q6j8-001": {
           "name": "Converse Sneakersy Niskie White",
           "firstSeen": "2026-12-22",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03s95o-001": {
           "name": "Converse Sneakersy Wysokie Black",
           "firstSeen": "2026-12-24",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03u8s8-001": {
           "name": "Converse Sneakersy Wysokie Berry",
@@ -616,65 +618,64 @@
         "zir03s24n-001": {
           "name": "Converse Sneakersy Wysokie White",
           "firstSeen": "2026-12-24",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03rwze-001": {
           "name": "Converse Sneakersy Niskie White",
           "firstSeen": "2026-12-24",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03u1xx-001": {
           "name": "Converse Sneakersy Niskie Green",
           "firstSeen": "2026-12-24",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03ul8z-001": {
           "name": "Converse Sneakersy Niskie Bordeaux",
           "firstSeen": "2026-12-24",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03wozz-001": {
           "name": "Converse Baleriny Z Paskiem Wokol Kostki Multi Coloured",
           "firstSeen": "2026-12-24",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir03vprp-001": {
           "name": "Converse Sneakersy Niskie Light Green",
           "firstSeen": "2026-12-24",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir043xjy-001": {
           "name": "Converse Sneakersy Wysokie Purple",
           "firstSeen": "2026-12-26",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir043rb3-001": {
           "name": "Converse Sneakersy Wysokie Copper",
           "firstSeen": "2026-12-26",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir043qit-001": {
           "name": "Converse Sneakersy Niskie Off White",
           "firstSeen": "2026-12-26",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir043eml-001": {
           "name": "Converse Sneakersy Wysokie Light Pink",
           "firstSeen": "2026-12-26",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir047up9-001": {
           "name": "Converse Sneakersy Niskie Blue",
           "firstSeen": "2026-12-27",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         },
         "zir0473kx-001": {
           "name": "Converse Sneakersy Wysokie Beige",
           "firstSeen": "2026-12-27",
-          "lastSeen": "2026-12-28"
+          "lastSeen": "2026-12-29"
         }
-      },
-      "failingSince": "2026-12-29T05:01:52.788Z"
+      }
     },
     "https://www.zalando.pl/kobiety-odziez-pre-owned/ivy-park/?order=activation_date": {
       "label": "Ivy Park (pre-owned)",
