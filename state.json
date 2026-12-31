@@ -308,7 +308,8 @@
           "lastSeen": "2026-12-30"
         }
       },
-      "failingSince": "2026-12-31T05:01:28.799Z"
+      "failingSince": "2026-12-31T05:01:28.799Z",
+      "failureNotified": true
     },
     "https://www.zalando.pl/kobiety-obuwie-pre-owned/converse__rozmiar-37/?order=activation_date": {
       "label": "Converse (pre-owned, rozmiar 37)",
