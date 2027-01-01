@@ -683,7 +683,8 @@
           "firstSeen": "2026-12-30",
           "lastSeen": "2027-01-01"
         }
-      }
+      },
+      "failingSince": "2027-01-01T23:01:53.723Z"
     },
     "https://www.zalando.pl/kobiety-odziez-pre-owned/ivy-park/?order=activation_date": {
       "label": "Ivy Park (pre-owned)",
